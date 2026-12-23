@@ -42,6 +42,13 @@ Everything in these files can be read by anyone who opens the website. Never put
 - `qr.js` draws the scan codes
 - `tools/` how the shirt shape was made: `mesh.py` cuts the pattern, `sim.c` drapes it, `pack.py` writes `tee.js`
 
-AI drawing works only inside Claude. On this website the box stays hidden until a server is added for it.
+## AI drawing while testing
+
+The website has no server, so for testing it uses your own Claude API key:
+
+1. Make a key at https://platform.claude.com and set a low spending limit.
+2. On the website go to **Make your own print**, open **Connect AI for testing**, paste the key, press **Save key**.
+
+The key is kept in that one browser. **Never put it in a file in this repo.** Before real customers come, set `AI_TEST` to `false` in `shop-data.js` and use a small server that holds the key.
 
 See `THIRD-PARTY.md` for the parts made by others.
