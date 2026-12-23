@@ -15,6 +15,7 @@ const REVIEWS=[];
 /* Group prices: from this many shirts, this % off (sample figures) */
 const GROUP_OFF=[[5,10],[10,15]];
 
-/* AI drawing on this website, for testing only. true: the page shows a box where you paste your own Claude API key.
-   The key stays in that one browser and is never written into these files. Set to false before real customers come. */
+/* AI drawing on this website, for testing only. true: drawings come free from Pollinations, with no key.
+   You can paste your own Claude API key on the page for cleaner drawings; it stays in that one browser, never in these files.
+   Set to false before real customers come. */
 const AI_TEST=true, AI_MODEL="claude-sonnet-5-6";

@@ -44,11 +44,10 @@ Everything in these files can be read by anyone who opens the website. Never put
 
 ## AI drawing while testing
 
-The website has no server, so for testing it uses your own Claude API key:
+Drawings come free from [Pollinations](https://pollinations.ai), with no key and no account. It allows about one picture every 45 seconds, up to 768 x 768 pixels, sometimes with a watermark. That is fine for testing but too small for a sharp print. The description a visitor types is sent to Pollinations.
 
-1. Make a key at https://platform.claude.com and set a low spending limit.
-2. On the website go to **Make your own print**, open **Connect AI for testing**, paste the key, press **Save key**.
+For cleaner drawings you can paste your own paid Claude API key on the page, under **Make your own print**. It is kept in that one browser. **Never put a key in a file in this repo.**
 
-The key is kept in that one browser. **Never put it in a file in this repo.** Before real customers come, set `AI_TEST` to `false` in `shop-data.js` and use a small server that holds the key.
+Before real customers come, set `AI_TEST` to `false` in `shop-data.js` and use a small server with a paid image service.
 
 See `THIRD-PARTY.md` for the parts made by others.
