@@ -71,7 +71,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 #half{position:absolute;top:2%;bottom:6px;left:50%;border-left:3px dashed var(--dark);pointer-events:none}
 #half b{position:absolute;bottom:0;background:var(--dark);color:#fff;padding:2px 10px;border-radius:8px;white-space:nowrap;font-size:15px}
 #half b:first-child{right:10px}#half b:last-child{left:8px}
-.modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fff;border-radius:16px;padding:5px;gap:3px;position:relative}
+.modes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border-radius:16px;padding:5px;gap:3px;position:relative}
 .modes button{border:0;background:none;min-height:48px;border-radius:12px;font-weight:700;padding:2px 4px;color:var(--dark)}
 .modes button:hover{background:#22122b14}.modes button[aria-pressed=true]{background:var(--dark);color:#fff}
 .ctl{min-height:158px;padding-top:12px;position:relative}
@@ -95,7 +95,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 body.lock{overflow:hidden}
 .night .view:not(.full){color:#fff}.night .word{color:#ffffff12}.night .ctl .chips button{color:#fff;background:none;border-color:#fff8}.night .ctl .chips button[aria-pressed=true]{background:#fff;color:var(--dark)}
 @media(max-width:940px){#stage>div.in:not(.word){grid-template-columns:minmax(0,1fr);gap:20px}#cv{height:clamp(340px,56vh,560px)}.word i{font-size:84px}}
-@media(max-width:560px){.lead{text-align:center;padding-top:10px}.modes button{font-size:14px;padding:2px 0;min-height:46px}#cv{height:clamp(300px,calc(100vh - 430px),520px)}.box::before{display:none}.ctl .mid{display:flex;justify-content:center;margin-bottom:10px}.ctl .sw button{background:var(--c)!important;border:2px solid #22122b55!important}.ctl .sw button[aria-pressed=true]{border:3px solid var(--dark)!important;box-shadow:inset 0 0 0 3px #fff}.ctl .file{border:2px solid var(--dark);background:var(--dark);color:#fff;border-radius:12px;padding:6px 18px;font-weight:700}.ctl .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.lead{text-align:center;padding-top:10px}.modes{padding:4px 2px;gap:0}.modes button{font-size:13.5px;padding:2px 0;min-height:46px}#cv{height:clamp(300px,calc(100vh - 490px),520px)}.box::before{display:none}.ctl .mid{display:flex;justify-content:center;margin-bottom:10px}.ctl .sw button{background:var(--c)!important;border:2px solid #22122b55!important}.ctl .sw button[aria-pressed=true]{border:3px solid var(--dark)!important;box-shadow:inset 0 0 0 3px #fff}.ctl .file{border:2px solid var(--dark);background:var(--dark);color:#fff;border-radius:12px;padding:6px 18px;font-weight:700}.ctl .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctl .row:not(.three){grid-template-columns:minmax(0,1fr)}.buy{padding:20px}}
 </style>
 <main>
@@ -115,10 +115,11 @@ body.lock{overflow:hidden}
     <div><h2 id="nm">Mango season</h2><p id="ds"></p><p class="price" id="pr"></p></div>
     <div><span class="lab">Shirt colour: <span id="cn"></span></span><div class="chips sw" id="cols"></div></div>
     <div><span class="lab">Size</span><div class="chips" id="szs"></div><button class="link" id="findSz">See it on you: your body or your photo</button></div>
-    <div><span class="lab">Print goes on</span><div class="chips" id="plc"></div></div>
-    <div class="scanbox"><label class="swi"><input type="checkbox" id="qrOn"><span><b>Add a scan code to the back</b><small>Free. People point their phone at your shirt and read your message.</small></span></label>
+    <div><span class="lab">Print goes on</span><div class="chips" id="plc"></div><button class="link" id="mvGo" type="button">Move, resize or turn it yourself</button></div>
+    <div id="nmBox"><label class="lab" for="nmT">Add a name or words</label><input class="ta" id="nmT" maxlength="24" placeholder="Rahul 07" autocomplete="off"><div id="nmO" hidden style="margin-top:10px;display:grid;gap:10px"><div class="chips" id="nmF"></div><div class="chips sw" id="nmI"></div></div></div>
+    <div class="scanbox"><label class="swi"><input type="checkbox" id="qrOn"><span><b>Add a scan code</b><small>Free. People point their phone at your shirt and read your message.</small></span></label>
       <div id="qrBox" hidden><label class="lab" for="qMsg">Your message</label><textarea id="qMsg" rows="2" maxlength="40" placeholder="If you can read this, you owe me a chai"></textarea><p class="fine" id="qLeft">Leave it empty to show the story of the print. It is printed, so it can't be changed later.</p>
-      <span class="lab" style="margin-top:10px">Code goes on</span><div class="chips" id="qPos"></div><button class="link" id="qSee" type="button">See what opens when it's scanned</button></div></div>
+      <span class="lab" style="margin-top:10px">Code goes on</span><div class="chips" id="qPos"></div><button class="link" id="qMv" type="button">Put it anywhere you like</button><br><button class="link" id="qSee" type="button">See what opens when it's scanned</button></div></div>
     <div class="acts"><button class="btn" id="add">Add to bag</button><button class="btn go" id="now">Buy now</button></div>
     <div class="acts"><button class="btn thin" id="gOpen">Order for a group</button><a class="btn thin" id="ask" target="_blank" rel="noopener">Ask a friend</a></div>
     <p class="fine" id="dl"></p>
@@ -172,7 +173,7 @@ body.lock{overflow:hidden}
 @media(max-width:700px){#scanme .in{grid-template-columns:minmax(0,1fr)}.tag{max-width:270px;margin:auto}}
 </style>
 <section class="band" id="scanme"><div class="in"><div>
-  <h2>A shirt that talks back</h2><p>Add a small code to the back. Anyone who points a phone at it sees your message, and the story behind the print. No app needed.</p>
+  <h2>A shirt that talks back</h2><p>Add a small code anywhere on it. Anyone who points a phone at it sees your message, and the story behind the print. No app needed.</p>
   <div class="chips"><button class="btn go" id="sTry">Put one on my shirt</button><button class="btn" id="sShow">See a scan</button></div></div>
   <div class="tag"><canvas id="sq" width="600" height="600" role="img" aria-label="Sample scan code"></canvas>Try it with your phone</div>
 </div></section>
@@ -422,7 +423,7 @@ const ART={}, K="#241c2c", W="#fff6e6";
   for(const[x,h]of[[700,0],[750,-30],[800,0]])P(c,0,`M${x} ${690+h}c-30-36 30-52 0-92`,"#f7b8c8",15);
   P(c,W,"M650 720H850L826 930H674Z",K,16);P(c,"#c8692b","M662 740H838L834 775H666Z");P(c,"#e2412f","M664 800H836L828 880H672Z");T(c,W,"KARAK",750,860,54,"b",140)};
  const own={text:"Bas ek aur chai",font:"Modak",ink:"#ff3d86",img:null};
- ART.OWN=own;ART.own=c=>{const o=own,ls=[];let top=60,h=880;if(o.img){const m=o.text.trim()?600:900,s=Math.min(900/o.img.width,m/o.img.height),w=o.img.width*s,H=o.img.height*s;c.drawImage(o.img,500-w/2,50,w,H);top=70+H;h=960-top}
+ ART.OWN=own;ART.own=c=>{const o=own,ls=[];let top=60,h=880;if(o.img){const m=o.text.trim()&&!o.only?600:900,s=Math.min(900/o.img.width,m/o.img.height),w=o.img.width*s,H=o.img.height*s;c.drawImage(o.img,500-w/2,o.only?500-H/2:50,w,H);if(o.only)return;top=70+H;h=960-top}
   c.fillStyle=o.ink;c.textAlign="center";c.textBaseline="middle";const F=s=>c.font=o.font=="Modak"?`400 ${s}px Modak,"Baloo 2"`:o.font=="Baloo 2"?`800 ${s}px "Baloo 2"`:`700 ${s}px Mukta`;
   const ws=o.text.trim().split(/\s+/).filter(Boolean);if(!ws.length)return;F(100);const full=c.measureText(ws.join(" ")).width,n=Math.min(ws.length,Math.max(1,Math.round(Math.sqrt(full/100*h/900)*.95)||1)),t=full/n;let l="";
   for(const w of ws){const q=l?l+" "+w:w;if(l&&ls.length<n-1&&c.measureText(q).width>t*1.15){ls.push(l);l=w}else l=q}ls.push(l);
@@ -441,6 +442,9 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#
 const save=(k,v)=>{try{localStorage.setItem("jhk_"+k,JSON.stringify(v))}catch{}},read=(k,d)=>{try{return JSON.parse(localStorage.getItem("jhk_"+k))??d}catch{return d}};
 const OWN={id:"own",name:"Your print",line:"One of one. Made by you.",g:"#ff5f9e",cols:["White","Black","Navy","Sport Grey"],AE:SHOP.own.AE,IN:SHOP.own.IN};
 const CAMEL={id:"camel",name:"Karak camel",line:"Limited: this week's print.",g:"#8fd6b5",cols:["White","Black","Navy","Sport Grey"],AE:69,IN:1149,drop:1};
+/* where each thing sits on the shirt, in cm */
+const FRONT={x:0,y:-27.9,h:13.5,a:0,s:1},SPOT={front:FRONT,chest:{x:9.7,y:-19.1,h:4.1,a:0,s:1},back:{x:0,y:-23,h:14.4,a:0,s:-1}},CODE={"Middle of back":{x:0,y:-29,h:4.2,a:0,s:-1},"Lower back":{x:0,y:-49,h:4.2,a:0,s:-1}};
+const LY={print:{...FRONT},name:{x:0,y:-46,h:10,a:0,s:1},code:{...CODE["Middle of back"]}};let nameMoved=false,pick1="print";
 let co=read("co","AE"),bag=read("bag",[]);if(!SHOP[co])co="AE";if(!Array.isArray(bag))bag=[];
 let cur=D[0],col=cur.cols[0],size=read("size","M"),pl="front",mode="turn",meth=0,wash=50,light="Day",body=read("body",{h:172,w:70}),who="A body like mine",skin=read("skin",4),shot=null,ease=10,mcol="White",tag="All";if(!SZ[size])size="M";
 const money=n=>SHOP[co].cur+n.toLocaleString("en-IN");
@@ -451,32 +455,63 @@ const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTim
 /* ----- product panel ----- */
 let tex=null;
 function ground(){const n=mode=="light"&&light=="Night";document.documentElement.style.setProperty("--g",cur.g);G3?.U.ground.value.setStyle(cur.g);$("stage").classList.toggle("night",n);$("stage").style.background=n?"#332e63":""}
-function setTex(){if(!G3)return;tex?.dispose();tex=G3.mkTex(cur.id);G3.U.tex.value=tex;G3.U.glow.value=cur.glow?1:0}
+const split=()=>cur==OWN&&!!ART.OWN.img&&!!ART.OWN.text.trim();
+let nmFont="Modak",nmInk="Rani";const nameNow=()=>split()?{t:ART.OWN.text.trim().replace(/\s+/g," "),f:ART.OWN.font,c:ART.OWN.ink}:{t:$("nmT").value.trim(),f:nmFont,c:INK[nmInk]};
+function drawName(){if(!G3)return;const{t,f,c}=nameNow();$("nmBox").hidden=split();$("nmO").style.display=t?"grid":"none";if(!t){G3.name(null);if(pick1=="name")pick1="print";return}const k=document.createElement("canvas");k.width=k.height=1024;const x=k.getContext("2d"),F=s=>x.font=`${f=="Modak"?400:f=="Mukta"?700:800} ${s}px ${f=="Modak"?'Modak,"Baloo 2"':'"'+f+'"'}`;F(100);const s=Math.min(100*980/x.measureText(t).width,420);F(s);x.textAlign="center";x.textBaseline="middle";x.fillStyle=c;x.fillText(t,512,512);G3.name(k);
+ if(!nameMoved)LY.name={x:LY.print.x*(LY.print.h<6?0:1),y:Math.max(-64,LY.print.h<6?-34:LY.print.y-LY.print.h-4.5),h:10,a:0,s:LY.print.s};G3.layer("name",LY.name)}
+function setTex(){if(!G3)return;tex?.dispose();ART.OWN.only=split();tex=G3.mkTex(cur.id);ART.OWN.only=false;G3.U.tex.value=tex;G3.layer("print",LY.print);drawName();G3.U.glow.value=cur.glow?1:0}
 function show(d,c){cur=d;col=c||d.cols[0];$("nm").textContent=d.name;$("ds").textContent=d.line;swatch($("cols"),d.cols.map(n=>[n,COL[n]]),col,v=>{col=v;paint();links()});setTex();links();drawCode();paint();ground();prices()}
 function paint(){$("cn").textContent=col;if(G3){G3.U.col.value.setStyle(COL[col]);G3.U.mel.value=STOCK[col].mel||0}wake()}
 function prices(){const s=SHOP[co];$("cur").textContent=co=="AE"?"UAE, AED":"India, ₹";$("pr").textContent=$("bp").textContent=money(cur[co]);$("bn").textContent=cur.name;$("mkp").textContent=money(SHOP.own[co]);$("dPrice").textContent=money(CAMEL[co]);
  $("dl").textContent=`Ring-spun cotton, about 150 gsm. Delivery ${money(s.ship)}, free over ${money(s.free)}.`;$("freeT").textContent=`Over ${money(s.free)}. Below that, delivery is ${money(s.ship)}.`;
  document.querySelectorAll("[data-p]").forEach(e=>e.textContent=money(D.find(d=>d.id==e.dataset.p)[co]))}
 const sizes=()=>chips($("szs"),Object.keys(SZ),size,v=>{size=v;save("size",v);prices();if(mode=="me")fit()},$("barSz").innerHTML=Object.keys(SZ).map(z=>`<option${z==size?" selected":""}>${z}</option>`).join(""));
-function places(){const L={Front:"front",Chest:"chest",Back:"back"},k=Object.keys(L);chips($("plc"),k,k.find(x=>L[x]==pl),v=>{pl=L[v];G3?.place(pl);if(pl=="back"&&qPos=="Middle of back"){qSpot("Lower back");drawCode()}if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.3:pl=="chest"?-.2:-.35)})}
+const movedPrint=()=>JSON.stringify(LY.print)!=JSON.stringify(SPOT[pl]);
+function places(){const L={Front:"front",Chest:"chest",Back:"back"},k=Object.keys(L);chips($("plc"),k,movedPrint()?"":k.find(x=>L[x]==pl),v=>{pl=L[v];LY.print={...SPOT[pl]};G3?.layer("print",LY.print);drawName();if(pl=="back"&&qPos=="Middle of back"){qSpot("Lower back");drawCode()}if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.3:pl=="chest"?-.2:-.35)})}
 const step=n=>{const i=D.indexOf(cur);show(D[(i+n+D.length)%D.length]);if(!G3?.S.photo)turnTo((pl=="back"?Math.PI:0)-.35,1)};
 $("next").onclick=()=>step(1);$("prev").onclick=()=>step(-1);
 $("cur").onclick=()=>{co=co=="AE"?"IN":"AE";save("co",co);prices();drawBag();cards();toast(co=="AE"?"Prices in AED, delivery in the UAE":"Prices in ₹, delivery in India")};
 
 /* ----- ways to check the shirt ----- */
-const MODES=[["turn","Turn"],["pull","Stretch"],["zoom","Zoom in"],["wash","Wash"],["me","On me"],["light","Light"]];
+const MODES=[["turn","Turn"],["place","Move"],["pull","Stretch"],["zoom","Zoom"],["wash","Wash"],["me","On me"],["light","Light"]];
 $("modes").innerHTML=MODES.map(([k,n])=>`<button data-m="${k}" aria-pressed="false">${n}</button>`).join("");
-$("modes").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)};
+$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m,same=m==mode;if(!same)setMode(m);again(m,same)};
+/* pressing a test always shows something, and pressing it again shows the next thing */
+let pullT=0;const stopPull=()=>{if(pullT){cancelAnimationFrame(pullT);pullT=0;if(G3&&!drag)G3.S.grab=false}};
+function again(m,same){if(!G3)return;stopPull();const nextChip=id=>{const c=[...$(id).children],i=c.findIndex(x=>x.getAttribute("aria-pressed")=="true");c[(i+1)%c.length].click()};
+ if(m=="turn"){G3.S.ty+=Math.PI/2;G3.S.tp=.02;wake()}
+ if(m=="pull")pullDemo();
+ if(m=="zoom"&&same)nextChip("sp");if(m=="light"&&same)nextChip("lt");
+ if(m=="wash"){const t0=performance.now(),f=t=>{if(mode!="wash")return pullT=0;const k=Math.min(1,Math.max(0,t-t0)/2600);wash=Math.max(1,Math.round(50*k));if($("wr"))$("wr").value=wash;doWash();pullT=k<1?requestAnimationFrame(f):0};if(!calm)pullT=requestAnimationFrame(f)}}
+function pullDemo(){const t0=performance.now()+(calm?0:450);let n=-1;const f=t=>{if(mode!="pull")return stopPull();const s=(t-t0)/1000,c=Math.floor(s/2.3),q=s-c*2.3;if(c>1){pullT=0;G3.S.grab=false;wake();return}
+  if(s>=0){if(c!=n&&q<1.35){n=c;G3.hands()}const S=G3.S;if(q<1.35)S.to.set((c?11:9)*Math.min(1,q/.6)**.7,-2*Math.min(1,q/.6),0);else if(S.grab)S.grab=false}wake();pullT=requestAnimationFrame(f)};pullT=requestAnimationFrame(f)}
+/* ----- move mode: drag the print, the name or the code anywhere on the shirt ----- */
+const NAMES={print:"Print",name:"Name",code:"Code"},LIM={print:[3,17],name:[3,17],code:[3.6,7]},has=k=>k=="print"||k=="name"&&!!nameNow().t||k=="code"&&$("qrOn").checked;
+const sideOf=(l)=>l.s<0?"back":"front";
+/* plain directions for the printer, as you look at the shirt */
+const where=l=>{const x=Math.round(l.x*l.s*2)/2;return`${sideOf(l)}, ${x?Math.abs(x)+" cm "+(x<0?"left":"right")+" of the middle":"in the middle"}, centre ${Math.round(-l.y)} cm below the shoulder, ${Math.round(l.h*2)} cm wide${l.a?`, turned ${Math.abs(l.a)}° ${l.a>0?"left":"right"}`:""}`};
+const codeOk=l=>l.s<0&&Math.abs(l.x)<=6&&l.y<=-24&&l.y>=-51&&l.h>=4&&Math.abs(l.a)<=15;
+function apply(k){const l=LY[k];if(k=="name")nameMoved=true;G3?.layer(k,l);if(mode=="place")G3?.layer("sel",LY[pick1]);if(k=="print"){pl=sideOf(l);places()}if(k=="code"){for(const b of $("qPos").children)b.setAttribute("aria-pressed",JSON.stringify(CODE[b.dataset.v])==JSON.stringify(l));qPos=""}note();wake()}
+function note(){if(!$("mvN"))return;const l=LY[pick1];$("mvN").textContent=pick1!="code"?(l.h>=6&&(Math.abs(l.x)+l.h*(pick1=="name"?.95*Math.abs(Math.cos(l.a/57.3)):.85)>26.5||-l.y+l.h*(pick1=="name"?.3:.9)>72)?"Part of it goes past the edge and will be cut off. Move it in or make it smaller.":"Drag it on the shirt. Drag beside it to turn the shirt."):codeOk(l)?"Good spot. Phones read the code well here.":"A phone may not read it here. The middle of the back works best.";$("mvS").value=l.h*20;$("mvA").value=l.a}
+function placePanel(){if(!has(pick1))pick1="print";const c=$("ctl"),K=Object.keys(NAMES).filter(has);c.innerHTML=`<div class="chips" id="mvK"></div><div class="row three" style="margin-top:10px"><div><label for="mvS">Size</label><input type="range" id="mvS" min="${LIM[pick1][0]*20}" max="${LIM[pick1][1]*20}"></div><div><label for="mvA">Turn</label><input type="range" id="mvA" min="-180" max="180"></div><div style="display:grid;align-content:end"><button class="btn" id="mvR" type="button" style="min-height:44px;padding:4px">Reset</button></div></div><p id="mvN" role="status"></p>`;
+ chips($("mvK"),[...K.map(k=>NAMES[k]),"Other side"],NAMES[pick1],v=>{if(v=="Other side"){turnTo(G3.S.ty+Math.PI);return placePanel()}pick1=Object.keys(NAMES).find(k=>NAMES[k]==v);turnTo(LY[pick1].s<0?Math.PI:0);placePanel()});
+ $("mvS").oninput=e=>{LY[pick1].h=e.target.value/20;apply(pick1)};$("mvA").oninput=e=>{const a=+e.target.value;LY[pick1].a=Math.abs(a)<6?0:a;apply(pick1)};
+ $("mvR").onclick=()=>{const k=pick1;if(k=="name"){nameMoved=false;drawName();G3.layer("sel",LY.name)}else{LY[k]=k=="print"?{...SPOT[pl]}:{...CODE[pl=="back"?"Lower back":"Middle of back"]};apply(k)}turnTo(LY[k].s<0?Math.PI:0);note()};
+ G3?.layer("sel",LY[pick1]);note();wake()}
+/* which thing is under the finger */
+let gx=0,gy=0;const under=h=>{if(!h?.uv)return"";const x=h.uv.x*36,y=(h.uv.y-1)*36,sd=Math.sign(G3.side[h.face.a]+G3.side[h.face.b]+G3.side[h.face.c]);for(const k of["code","name","print"]){const l=LY[k];if(!has(k)||l.s!=sd)continue;const a=l.a/57.2958,X=(x-l.x)*l.s,Y=y-l.y,u=X*Math.cos(a)+Y*Math.sin(a),v=-X*Math.sin(a)+Y*Math.cos(a),hv=k=="name"?Math.max(2.4,l.h*.4):l.h;if(Math.abs(u)<l.h&&Math.abs(v)<hv){gx=x-l.x;gy=y-l.y;return k}}return""};
+function slide(h){if(!h?.uv)return;const l=LY[pick1],sd=Math.sign(G3.side[h.face.a]+G3.side[h.face.b]+G3.side[h.face.c]);if(sd&&sd!=l.s){l.s=sd;gx=0}const m=l.h<6?37:26;l.x=Math.max(-m,Math.min(m,h.uv.x*36-gx));l.y=Math.max(-69,Math.min(-4,(h.uv.y-1)*36-gy));if(Math.abs(l.x)<.7)l.x=0;apply(pick1)}
 const SPOTS={Print:[0,-24,1,.62,"Look at the ink edge sitting on the cotton."],Threads:[11,-46,1,.17,"Single jersey knit. Each V is one loop of yarn."],Collar:[0,-7.5,1,.62,"Ribbed collar, about 2 cm deep."],Sleeve:[37,-19,1,.62,"Two rows of stitching on the cuff."],Hem:[-9,-69.5,1,.62,"Double-stitched hem, so it won't curl open."],Shoulder:[21.8,-10,1,.7,"The sleeve is set in along this seam."]};
 function turnTo(y,now){if(!G3)return;const S=G3.S;y+=Math.round((S.yaw-y)/6.2832)*6.2832;S.ty=y;S.tp=.02;if(now)S.yaw=y-1.5;wake()}
 function spot(k){const[x,y,sd,d,t]=SPOTS[k];$("tip").textContent=t;if(!G3)return;const S=G3.S,q=G3.spot(x,y,sd),yaw=-Math.atan2(q.n[0],q.n[2])*.85,c=Math.cos(yaw),s=Math.sin(yaw);S.ty=Math.round(S.yaw/6.2832)*6.2832+yaw;S.tp=k=="Collar"?.32:0;const Y=q.p[1],Z=-q.p[0]*s+q.p[2]*c;S.tt.set(q.p[0]*c+q.p[2]*s,Y*Math.cos(S.tp)-Z*Math.sin(S.tp),Y*Math.sin(S.tp)+Z*Math.cos(S.tp));S.td=d*S.fit/5.1*1.25;$("zr").value=Math.log(S.fit/S.td)*100;wake()}
-function setMode(m){mode=m;for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==m);const c=$("ctl"),S=G3?.S,U=G3?.U;$("half").hidden=m!="wash";$("cv").classList.toggle("pull",m=="pull"||m=="zoom"||(m=="me"&&who=="My photo"&&!!shot));
+function setMode(m){mode=m;for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==m);const c=$("ctl"),S=G3?.S,U=G3?.U;$("half").hidden=m!="wash";$("cv").classList.toggle("pull",m=="pull"||m=="zoom"||m=="place"||(m=="me"&&who=="My photo"&&!!shot));
  if(S){S.tt.set(0,m=="me"?.05:-.06,0);S.td=S.fit*(m=="me"?1.5:1);S.tp=.02;if(m!="turn"&&m!="light"&&m!="wash")S.ty=Math.round(S.yaw/6.2832)*6.2832-(m=="me"?.3:.12);U.wash.value=0;U.split.value=-1;U.night.value=m=="light"&&light=="Night"?1:0;U.warm.value=m=="light"&&light=="Shop"?1:0;G3.bo.visible=m=="me";if(m!="me"){isFull=false;full(false);leavePhoto()}if(m!="me"){G3.grp.scale.set(1,1,1);G3.grp.position.y=0;G3.fit(1.128,74)}U.meth.value=meth}
- if(m=="turn"){c.innerHTML=`<div class="chips" id="vw"></div><p>Drag the shirt to turn it.</p>`;chips($("vw"),["Front","Side","Back","Inside collar"],"",v=>{if(v=="Inside collar"){turnTo(0);if(S)S.tp=.72}else turnTo({Front:0,Side:-1.35,Back:Math.PI}[v])})}
- if(m=="pull")c.innerHTML=`<p>Grab the cloth anywhere and pull. Let go and it falls back.</p>`;
+ if(m=="turn"){c.innerHTML=`<div class="chips" id="vw"></div><p>Press Turn again, or drag the shirt.</p>`;chips($("vw"),["Front","Side","Back","Inside collar"],"",v=>{if(v=="Inside collar"){turnTo(0);if(S)S.tp=.72}else turnTo({Front:0,Side:-1.35,Back:Math.PI}[v])})}
+ if(m=="pull")c.innerHTML=`<p>Now you: grab the shirt with your finger and pull. Let go and it springs back.</p>`;
  if(m=="zoom"){c.innerHTML=`<div class="chips" id="sp"></div><p id="tip">Tap any spot on the shirt to fly in.</p><input type="range" id="zr" min="0" max="320" value="0" aria-label="Zoom">`;chips($("sp"),Object.keys(SPOTS),"Print",spot);$("zr").oninput=e=>{if(S){S.td=S.fit/Math.exp(e.target.value/100);if(S.tt.length()<.1)S.tt.set(0,.2,.36);if(+e.target.value<8)S.tt.set(0,-.06,0);wake()}};spot("Print")}
  if(m=="wash"){c.innerHTML=`<label for="wr">Washes: <span id="wn"></span></label><input type="range" id="wr" min="1" max="50" value="${wash}"><div class="chips" id="mt"></div><p id="wt"></p>`;const N=["Screen print","DTF","DTG"];chips($("mt"),N,N[meth],v=>{meth=N.indexOf(v);doWash()});$("wr").oninput=e=>{wash=+e.target.value;doWash()};doWash();turnTo(pl=="back"?Math.PI:0)}
  if(m=="me")mePanel();
+ if(G3&&m!="place")G3.layer("sel",null);if(m=="place")placePanel();
  if(m=="light"){c.innerHTML=`<div class="chips" id="lt"></div><p id="lp"></p>`;const f=v=>{light=v;if(U){U.night.value=v=="Night"?1:0;U.warm.value=v=="Shop"?1:0}ground();$("lp").textContent=v=="Night"?(cur.glow?"This print holds light and glows green.":"Street light only. Try Night bloom, it glows."):v=="Shop"?"Warm indoor bulbs shift colours towards yellow.":"Neutral daylight, the truest colour.";wake()};chips($("lt"),["Day","Shop","Night"],light,f);f(light)}
  ground();wake()}
 function doWash(){const w=wash/50,wear=[.16,.20,.42][meth];$("wn").textContent=wash;$("halfT").textContent=`After ${wash}`;$("wt").textContent=`Shirt colour about ${Math.round(100-w*18)}%, print about ${Math.round(100-w*wear*100-(meth==1?w*10:0))}%, length ${(w*1.8).toFixed(1)} cm shorter. Simulation.`;if(G3){G3.U.wash.value=w;G3.U.meth.value=meth}wake()}
@@ -587,19 +622,21 @@ function tick(t){raf=0;if(!vis)return;const dt=Math.min(.033,(t-last)/1000||.016
  const air=calm||mode=="zoom"?0:Math.max(0,1-(t-awake)/9000);if(calm&&!S.grab)G3.still();else G3.cloth(dt,calm?0:S.yaw-y0,air);
  U.split.value=mode=="wash"?G3.re.domElement.width/2:-1;G3.draw();
  idle=Math.abs(S.ty-S.yaw)+Math.abs(S.tp-S.pitch)+Math.abs(S.td-S.dist)+S.tgt.distanceTo(S.tt)<.003&&!S.grab&&!air&&(calm||S.move<.05)?idle+1:0;if(idle<4)raf=requestAnimationFrame(tick)}
-cv.addEventListener("pointerdown",e=>{if(!G3||e.button)return;px=e.clientX;py=e.clientY;mv=0;drag="turn";if(G3.S.photo&&$("cv").classList.contains("brush"))brush(e);if(mode=="pull"){const h=G3.hit(e);if(h){drag="pull";pd=h.distance;G3.pin(h)}}cv.setPointerCapture(e.pointerId);wake()});
+cv.addEventListener("pointerdown",e=>{if(!G3||e.button)return;stopPull();px=e.clientX;py=e.clientY;mv=0;drag="turn";if(mode=="place"){const k=under(G3.hit(e));if(k){if(k!=pick1){pick1=k;placePanel()}drag="slide"}}if(G3.S.photo&&$("cv").classList.contains("brush"))brush(e);if(mode=="pull"){const h=G3.hit(e);if(h){drag="pull";pd=h.distance;G3.pin(h)}}cv.setPointerCapture(e.pointerId);wake()});
 cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py,S=G3.S;mv+=Math.abs(dx)+Math.abs(dy);px=e.clientX;py=e.clientY;const u=2*G3.HF*(drag=="pull"?pd:S.dist)/cv.clientHeight;
  if(S.photo&&$("cv").classList.contains("brush")){brush(e);return}
  if(S.photo){shot.dx+=dx/shot.z;shot.dy+=dy/shot.z;lay();return}
+ if(drag=="slide"){slide(G3.hit(e));return}
  if(drag=="pull"){const v=new G3.T.Vector3(dx*u,-dy*u,Math.hypot(dx,dy)*u*.35).applyQuaternion(G3.grp.quaternion.clone().invert()).multiplyScalar(36);S.to.add(v);if(S.to.length()>24)S.to.setLength(24)}
  else if(mode=="zoom"&&S.td<S.fit*.7){S.tt.x=Math.max(-1,Math.min(1,S.tt.x-dx*u));S.tt.y=Math.max(-1.1,Math.min(1.05,S.tt.y+dy*u))}
  else{S.ty+=dx*.011;if(e.pointerType=="mouse")S.tp=Math.max(-.3,Math.min(.75,S.tp+dy*.004))}wake()});
 const up=e=>{if(drag&&mode=="zoom"&&mv<8&&e.type=="pointerup"){const h=G3.hit(e);if(h){const S=G3.S;S.tt.copy(h.point);S.td=Math.min(S.td,S.fit/9);$("zr").value=Math.log(S.fit/S.td)*100;$("tip").textContent="Drag to look around. Use the slider to go closer or back out."}}drag="";if(G3)G3.S.grab=false;wake()};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
-cv.addEventListener("keydown",e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];if(G3?.S.photo&&e.key.startsWith("Arrow")){e.preventDefault();shot.dx+=(d||0)*12/shot.z;shot.dy+=({ArrowUp:-4,ArrowDown:4}[e.key]||0)/shot.z;lay()}else if(d&&G3){e.preventDefault();G3.S.ty+=d;wake()}});
+cv.addEventListener("keydown",e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];if(G3?.S.photo&&e.key.startsWith("Arrow")){e.preventDefault();shot.dx+=(d||0)*12/shot.z;shot.dy+=({ArrowUp:-4,ArrowDown:4}[e.key]||0)/shot.z;lay()}else if(mode=="place"&&G3&&/^Arrow/.test(e.key)){e.preventDefault();const l=LY[pick1];l.x=Math.max(-37,Math.min(37,l.x+(d||0)/.3*l.s));l.y=Math.max(-69,Math.min(-4,l.y+({ArrowUp:1,ArrowDown:-1}[e.key]||0)));apply(pick1)}else if(d&&G3){e.preventDefault();G3.S.ty+=d;wake()}});
 
 /* ----- shop grid ----- */
 const flat=(c,id,colr,bg)=>{const x=c.getContext("2d"),n=c.width;x.clearRect(0,0,n,n);if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n)}x.save();x.scale(n/100,n/100);x.fillStyle=COL[colr];x.fill(new Path2D("M36 14Q50 26 64 14L82 22 95 44 82 52 76 44V90H24V44L18 52 5 44 18 22Z"));x.drawImage(sheet(id),32,32,36,36);x.restore()};
+function snapLive(c,bg){G3.shot.col=COL[col];G3.shot.mel=STOCK[col].mel;G3.shot(c,tex,"live",undefined,bg,bg)}
 function snap(c,id,colr,p,bg){if(!G3)return flat(c,id,colr,bg);const t=G3.mkTex(id);G3.shot.col=COL[colr];G3.shot.mel=STOCK[colr].mel;G3.shot(c,t,p,undefined,bg,bg||cur.g);t.dispose()}
 $("grid").innerHTML=D.map(d=>`<article class="card" data-id="${d.id}" style="--g:${d.g}"><button aria-label="Look at ${d.name}"><canvas width="480" height="480"></canvas></button><div class="meta"><div><h3>${d.name}</h3><span data-p="${d.id}"></span></div><button class="btn">Quick add</button></div></article>`).join("");
 $("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=D.find(x=>x.id==b.closest(".card").dataset.id);const C=b.closest(".card");if(b.dataset.z){size=b.dataset.z;save("size",size);sizes();prices();addTo(d,d.cols[0],size,"front",0);C.querySelector(".pick").remove();C.querySelector(".meta .btn").hidden=false}
@@ -618,11 +655,12 @@ $("nopic").onclick=()=>{ART.OWN.img=null;$("nopic").hidden=true;$("fn").textCont
 $("see").onclick=()=>{if(!ART.OWN.text.trim()&&!ART.OWN.img){$("picE").textContent="Type some words or choose a picture first.";return}show(OWN,mcol);if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.2:-.35,1);$("stage").scrollIntoView()};
 
 /* ----- bag and checkout ----- */
-function addTo(d,c,z,p,withCode=$("qrOn").checked,more={}){if(d.drop&&!dropOpen())return toast("This drop has ended");const qr=withCode?{msg:$("qMsg").value.trim(),pos:qPos,url:scanUrl(d,c,$("qMsg").value)}:null;
- const note=d==OWN?ART.OWN.text.trim()+(ART.OWN.img?" (with picture)":""):"",key=[d.id,c,z,p,note,qr?qr.pos+qr.msg:"",more.g||"",d==OWN&&ART.OWN.img?Date.now():""].join("|"),o=bag.find(x=>x.key==key);if(o)o.n++;else{const k=document.createElement("canvas");k.width=k.height=170;snap(k,d.id,c,p,d.g);bag.push({key,id:d.id,name:d.name,note,c,z,p,n:1,AE:d.AE,IN:d.IN,qr,...more,im:k.toDataURL("image/jpeg",.8)})}drawBag();toast(`${d.name}, ${z}, added to bag`)}
+function addTo(d,c,z,p,withCode=$("qrOn").checked,more={}){if(d.drop&&!dropOpen())return toast("This drop has ended");const qr=withCode?{msg:$("qMsg").value.trim(),pos:where(LY.code),url:scanUrl(d,c,$("qMsg").value)}:null;
+ const live=G3&&withCode!==0&&d==cur,nm=live&&!split()?nameNow().t:"",at=live?{print:where(LY.print),...(nameNow().t?{name:where(LY.name)}:{})}:null;if(live)p=sideOf(LY.print);
+ const note=d==OWN?ART.OWN.text.trim()+(ART.OWN.img?" (with picture)":""):"",key=[d.id,c,z,p,note,qr?qr.pos+qr.msg:"",nm,JSON.stringify(at),more.g||"",d==OWN&&ART.OWN.img?Date.now():""].join("|"),o=bag.find(x=>x.key==key);if(o)o.n++;else{const k=document.createElement("canvas");k.width=k.height=170;live?snapLive(k,d.g):snap(k,d.id,c,p,d.g);bag.push({key,id:d.id,name:d.name,note,c,z,p,n:1,AE:d.AE,IN:d.IN,qr,nm,at,...more,im:k.toDataURL("image/jpeg",.8)})}drawBag();toast(`${d.name}, ${z}, added to bag`)}
 const tot=()=>{const s=SHOP[co],t=bag.reduce((a,b)=>a+b[co]*b.n,0),sh=t>=s.free?0:s.ship;return{t,sh,all:t+sh,left:s.free-t}};
 function drawBag(){save("bag",bag);{const n=bag.reduce((a,b)=>a+b.n,0);$("bagN").textContent=$("bagT").textContent=n;$("bagT").hidden=!n}const q=tot();
- $("items").innerHTML=bag.length?bag.map((b,i)=>`<div class="it"><img src="${esc(b.im)}" alt=""><div><b>${esc(b.name)}</b><br>${esc(b.c)}, ${esc(b.z)}, ${esc(b.p)} print${b.note?`<br>“${esc(b.note)}”`:""}${b.qr?`<br>Scan code, ${esc(b.qr.pos.toLowerCase())}${b.qr.msg?`: “${esc(b.qr.msg)}”`:""}`:""}${b.g?`<br>${esc(b.g)}: ${esc(b.who)}`:""}<br>${money(b[co]*b.n)}</div>${b.g?`<div class="qty"><button data-i="${i}" data-d="-999" style="width:auto;padding:0 10px" aria-label="Remove ${esc(b.g)} size ${esc(b.z)}">Remove</button></div>`:`<div class="qty"><button data-i="${i}" data-d="-1" aria-label="One less ${esc(b.name)}">−</button><span>${b.n}</span><button data-i="${i}" data-d="1" aria-label="One more ${esc(b.name)}">+</button></div>`}</div>`).join(""):`<p>Nothing here yet. Pick a print and it will wait for you in this bag.</p>`;
+ $("items").innerHTML=bag.length?bag.map((b,i)=>`<div class="it"><img src="${esc(b.im)}" alt=""><div><b>${esc(b.name)}</b><br>${esc(b.c)}, ${esc(b.z)}, ${esc(b.p)} print${b.note?`<br>“${esc(b.note)}”`:""}${b.nm?`<br>Name: “${esc(b.nm)}”`:""}${b.qr?`<br>Scan code, ${esc(b.qr.pos.toLowerCase().split(",")[0])}${b.qr.msg?`: “${esc(b.qr.msg)}”`:""}`:""}${b.g?`<br>${esc(b.g)}: ${esc(b.who)}`:""}<br>${money(b[co]*b.n)}</div>${b.g?`<div class="qty"><button data-i="${i}" data-d="-999" style="width:auto;padding:0 10px" aria-label="Remove ${esc(b.g)} size ${esc(b.z)}">Remove</button></div>`:`<div class="qty"><button data-i="${i}" data-d="-1" aria-label="One less ${esc(b.name)}">−</button><span>${b.n}</span><button data-i="${i}" data-d="1" aria-label="One more ${esc(b.name)}">+</button></div>`}</div>`).join(""):`<p>Nothing here yet. Pick a print and it will wait for you in this bag.</p>`;
  $("sum").innerHTML=bag.length?`<span>Shirts</span><span>${money(q.t)}</span><span>Delivery</span><span>${q.sh?money(q.sh):"Free"}</span><span class="t">Total</span><span class="t">${money(q.all)}</span>${q.sh?`<span class="fine" style="grid-column:1/-1">Add ${money(q.left)} more for free delivery.</span>`:""}`:"";
  $("toPay").textContent=bag.length?"Go to checkout":"Browse shirts";$("place").textContent=`Place order, ${money(q.all)}`;
  const s=SHOP[co],r=$("fReg").value;$("regL").textContent=s.regL;$("fReg").innerHTML=s.regs.map(x=>`<option>${x}</option>`).join("");if(s.regs.includes(r))$("fReg").value=r;$("fTel").placeholder=co=="AE"?"05X XXX XXXX":"98XXX XXXXX";
@@ -637,12 +675,12 @@ const check=([k,f,m])=>{const i=$("f"+k),ok=f(i.value);i.setAttribute("aria-inva
 for(const n of need)$("f"+n[0]).addEventListener("input",()=>{if($("f"+n[0]).getAttribute("aria-invalid")=="true")check(n)});
 $("s1").onsubmit=e=>{e.preventDefault();if(!bag.length)return sheetStep(0);const bad=need.filter(n=>!check(n));if(bad.length)return $("f"+bad[0][0]).focus();const q=tot(),pay=document.querySelector("[name=pay]:checked").value;
  const gift=$("gfOn").checked,no="FW-"+[...crypto.getRandomValues(new Uint8Array(6))].map(v=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[v%32]).join("");$("oNo").textContent=no;{const o=read("orders",[]);o.unshift({no,at:Date.now(),n:bag.reduce((a,b)=>a+b.n,0)});save("orders",o.slice(0,20))}
- const txt=`Order ${no}\n`+bag.map(b=>`${b.n} x ${b.name}${b.note?` "${b.note}"`:""}: ${b.c}, ${b.z}, ${b.p} print, ${money(b[co]*b.n)}${STOCK[b.c]?`\n   Shirt to buy: ${BLANK}, ${b.c} ${STOCK[b.c].code}, size ${b.z}`:""}${b.qr?`\n   Scan code on ${b.qr.pos.toLowerCase()}, opens: ${b.qr.url}`:""}${b.g?`\n   ${b.g}: ${b.who}`:""}`).join("\n")+`${gift?`\n\nGIFT, no prices in the parcel\nFrom: ${$("gfFrom").value.trim()||"not given"}\nNote: ${$("gfMsg").value.trim()||"none"}\n`:""}\nDelivery: ${q.sh?money(q.sh):"free"}\nTotal: ${money(q.all)}\nPay with: ${pay}\n\n${$("fName").value.trim()}\n${$("fTel").value.trim()}\n${$("fAdr").value.trim()}, ${$("fReg").value}`;
+ const txt=`Order ${no}\n`+bag.map(b=>`${b.n} x ${b.name}${b.note?` "${b.note}"`:""}: ${b.c}, ${b.z}, ${b.p} print, ${money(b[co]*b.n)}${STOCK[b.c]?`\n   Shirt to buy: ${BLANK}, ${b.c} ${STOCK[b.c].code}, size ${b.z}`:""}${b.at?`\n   Print: ${b.at.print}`:""}${b.nm?`\n   Name "${b.nm}"`:b.at?.name?"\n   Words":""}${b.at?.name?`: ${b.at.name}`:""}${b.qr?`\n   Scan code: ${b.qr.pos}, opens: ${b.qr.url}`:""}${b.g?`\n   ${b.g}: ${b.who}`:""}`).join("\n")+`${gift?`\n\nGIFT, no prices in the parcel\nFrom: ${$("gfFrom").value.trim()||"not given"}\nNote: ${$("gfMsg").value.trim()||"none"}\n`:""}\nDelivery: ${q.sh?money(q.sh):"free"}\nTotal: ${money(q.all)}\nPay with: ${pay}\n\n${$("fName").value.trim()}\n${$("fTel").value.trim()}\n${$("fAdr").value.trim()}, ${$("fReg").value}`;
  $("rec").textContent=txt;if(SHOP.whatsapp){$("wa").hidden=false;$("wa").href=`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(txt)}`}bag=[];drawBag();$("s1").reset();giftUI();sheetStep(2)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("rec").textContent);$("copy").textContent="Copied"}catch{getSelection().selectAllChildren($("rec"));$("copy").textContent="Selected, now copy it"}setTimeout(()=>$("copy").textContent="Copy order",2500)};
 
 /* ----- scan code on the shirt ----- the message travels inside the code itself, so nothing is stored anywhere */
-let qPos="Middle of back";const qSpot=v=>{qPos=v;for(const b of $("qPos").children)b.setAttribute("aria-pressed",b.dataset.v==v)};const B32="abcdefghijklmnopqrstuvwxyz234567";
+let qPos="Middle of back";const qSpot=v=>{qPos=v;LY.code={...CODE[v]};for(const b of $("qPos").children)b.setAttribute("aria-pressed",b.dataset.v==v)};const B32="abcdefghijklmnopqrstuvwxyz234567";
 /* one byte per letter for English, Hindi and Arabic, so the code stays coarse enough to read off cloth */
 const SCR={D:0x900,R:0x600};
 const enc=t=>{if(!t)return"";const c=[...t].map(x=>x.codePointAt(0)),k=c.every(x=>x<128)?"D":Object.keys(SCR).find(k=>c.every(x=>x<128||x>=SCR[k]&&x<SCR[k]+128)),B=k?c.map(x=>x<128?x:x-SCR[k]+128):new TextEncoder().encode(t);let b=0,v=0,o="";for(const x of B){v=v<<8|x;b+=8;while(b>4){o+=B32[v>>>b-5&31];b-=5}v&=(1<<b)-1}return((k||"A")+o+(b?B32[v<<5-b&31]:"")).toUpperCase()};
@@ -650,10 +688,10 @@ const dec=t=>{if(!t)return"";const k=t[0].toUpperCase();let b=0,v=0;const o=[];f
 const fits=t=>{t=t.trim();while(enc(t).length>70)t=[...t].slice(0,-1).join("");return t};
 const scanUrl=(d,c,m)=>`${SITE}#w-${d.id}-${Math.max(0,d.cols.indexOf(c))}-${enc(fits(m))}`,shirtUrl=()=>cur==OWN?SITE:`${SITE}#s-${cur.id}-${Math.max(0,cur.cols.indexOf(col))}`;
 function qrCanvas(url,px=12){const q=qrcode(0,"M"),i=url.lastIndexOf("-")+1;q.addData(url.slice(0,i),"Byte");if(i<url.length)q.addData(url.slice(i),"Alphanumeric");q.make();const n=q.getModuleCount(),k=document.createElement("canvas"),pad=2;k.width=k.height=(n+pad*2)*px;const x=k.getContext("2d");x.fillStyle="#fff";x.beginPath();x.roundRect(0,0,k.width,k.width,px*2);x.fill();x.fillStyle="#17101c";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+pad)*px,(r+pad)*px,px,px);return k}
-function drawCode(){if(!G3)return;G3.code($("qrOn").checked?qrCanvas(scanUrl(cur,col,$("qMsg").value)):null,qPos);wake()}
-const showCode=()=>{if(mode!="turn")setMode("turn");turnTo(Math.PI+.12)};
-$("qrOn").onchange=()=>{const on=$("qrOn").checked;if(on&&pl=="back")qSpot("Lower back");$("qrBox").hidden=!on;drawCode();if(on)showCode()};let qt;$("qMsg").oninput=()=>{const long=fits($("qMsg").value)!=$("qMsg").value.trim();$("qLeft").textContent=long?"That is too long for a small code. The end will be cut off.":"It is printed, so it can't be changed later.";clearTimeout(qt);qt=setTimeout(drawCode,250)};
-chips($("qPos"),["Middle of back","Lower back"],qPos,v=>{qPos=v;if(v=="Middle of back"&&pl=="back"){toast("Your print is there, so the code stays lower");qSpot("Lower back")}drawCode();showCode()});
+function drawCode(){if(!G3)return;G3.code($("qrOn").checked?qrCanvas(scanUrl(cur,col,$("qMsg").value)):null);G3.layer("code",LY.code);if(mode=="place")placePanel();wake()}
+const showCode=()=>{if(mode!="turn")setMode("turn");turnTo(LY.code.s<0?Math.PI+.12:-.12)};
+$("qrOn").onchange=()=>{const on=$("qrOn").checked;if(on&&pl=="back"&&qPos=="Middle of back")qSpot("Lower back");$("qrBox").hidden=!on;drawCode();if(on)showCode()};let qt;$("qMsg").oninput=()=>{const long=fits($("qMsg").value)!=$("qMsg").value.trim();$("qLeft").textContent=long?"That is too long for a small code. The end will be cut off.":"It is printed, so it can't be changed later.";clearTimeout(qt);qt=setTimeout(drawCode,250)};
+chips($("qPos"),["Middle of back","Lower back"],qPos,v=>{qSpot(v);if(v=="Middle of back"&&pl=="back"){toast("Your print is there, so the code stays lower");qSpot("Lower back")}drawCode();showCode()});
 const drawScan=(d,c)=>{const k=$("scC");d.id=="own"?k.getContext("2d").clearRect(0,0,800,800):snap(k,d.id,c,"front");k.hidden=d.id=="own"};
 let scanD=null;function openScan(d,c,m){scanD=[d,c];$("scan").style.background=d.g;$("scL").textContent=m?"A message from the person wearing this shirt":"You just scanned a shirt";$("scQ").textContent=m||d.name;$("scS").textContent=(m&&d!=OWN?d.name+". ":"")+(STORY[d.id]||"");drawScan(d,c);if(!$("scan").open)$("scan").showModal()}
 $("qSee").onclick=()=>openScan(cur,col,fits($("qMsg").value));$("scBuy").onclick=()=>{$("scan").close();const[d,c]=scanD;if(d!=OWN)show(d,c);$("stage").scrollIntoView()};
@@ -662,6 +700,10 @@ const HELLO="You owe me a chai";$("sShow").onclick=()=>openScan(D[3],"White",HEL
 {const q=qrCanvas(scanUrl(D[3],"White",HELLO),10),x=$("sq").getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(q,0,0,600,600)}
 function route(){const m=/^#([ws])-([a-z]+)-(\d)(?:-([A-Za-z2-7]*))?$/.exec(location.hash);if(!m)return;const d=m[2]=="own"?OWN:[...D,CAMEL].find(x=>x.id==m[2]);if(!d)return;const c=d.cols[m[3]]||d.cols[0];if(m[1]=="w"){let t="";try{t=dec(m[4]||"").slice(0,60)}catch{}openScan(d,c,t)}else if(d!=OWN)show(d,c)}
 addEventListener("hashchange",route);
+
+$("qMv").onclick=()=>{pick1="code";setMode("place");turnTo(LY.code.s<0?Math.PI:0);$("stage").scrollIntoView()};$("mvGo").onclick=()=>{pick1="print";setMode("place");turnTo(LY.print.s<0?Math.PI:0);$("stage").scrollIntoView()};
+let nt;$("nmT").oninput=()=>{clearTimeout(nt);nt=setTimeout(()=>{drawName();if(mode=="place")placePanel();else if(mode=="turn"&&nameNow().t)turnTo(LY.name.s<0?Math.PI:-.12);wake()},120)};
+chips($("nmF"),Object.keys(FN),"Chubby",v=>{nmFont=FN[v];drawName();wake()});swatch($("nmI"),Object.entries(INK),nmInk,v=>{nmInk=v;drawName();wake()});
 
 /* ----- ask a friend, limited drop ----- */
 const wa=(t,to="")=>`https://wa.me/${to}?text=${encodeURIComponent(t)}`;function links(){$("ask").href=wa(`Should I get this one? ${cur.name}, ${col}\n${shirtUrl()}`)}
@@ -734,7 +776,7 @@ tags();sizes();places();drawBag();show(cur);setMode("turn");route();
  await new Promise(r=>setTimeout(r,30));
  try{G3=build3D(cv)}catch(e){console.warn(e);G3=null}
  $("load").hidden=true;
- if(G3){G3.size();G3.place(pl);G3.S.tgt.y=-.06;show(cur,col);G3.S.dist=G3.S.td=G3.S.fit;const m=mode;setMode(m);
+ if(G3){G3.size();G3.S.tgt.y=-.06;show(cur,col);G3.S.dist=G3.S.td=G3.S.fit;const m=mode;setMode(m);
   const ro=new ResizeObserver(()=>{const f=G3.S.fit;G3.size();G3.S.td*=G3.S.fit/f;if(G3.S.photo){lay()}wake()});ro.observe(cv);
   const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)wake()});io.observe(cv);wake()}
  else{cv.hidden=true;$("modes").hidden=$("ctl").hidden=true;$("load").hidden=false;$("load").textContent="3D needs WebGL, which is off in this browser. You can still shop below."}

@@ -21,7 +21,7 @@ function build3D(cv){
  const c0=new Float32Array(m*3),cp=new Float32Array(m*3),cv_=new Float32Array(m*3),cq=new Float32Array(m*3),hold=new Float32Array(m),pull=new Float32Array(m);
  ids.forEach((v,i)=>{const y=PY[v],x=Math.abs(PX[v]),arm=x>27?1:0;hold[i]=y>-9&&!arm?1500:arm?170:cl(1500*Math.exp((y+9)/7.5),13,1500)});
  /* materials */
- const U={col:{value:new T.Color()},mel:{value:0},tex:{value:null},rect:{value:new T.Vector4()},side:{value:1},wash:{value:0},meth:{value:0},split:{value:-1},night:{value:0},glow:{value:0},warm:{value:0},ground:{value:new T.Color("#ffc21a")},skin:{value:new T.Color("#c99a78")},tint:{value:new T.Vector3(1,1,1)},worn:{value:0},qon:{value:0},qtex:{value:null},qr:{value:new T.Vector4()},qsd:{value:1},sm:{value:null},sM:{value:new T.Matrix4()}};
+ const U={col:{value:new T.Color()},mel:{value:0},tex:{value:null},rect:{value:new T.Vector4()},side:{value:1},wash:{value:0},meth:{value:0},split:{value:-1},night:{value:0},glow:{value:0},warm:{value:0},ground:{value:new T.Color("#ffc21a")},skin:{value:new T.Color("#c99a78")},tint:{value:new T.Vector3(1,1,1)},worn:{value:0},qon:{value:0},qtex:{value:null},qr:{value:new T.Vector4()},qsd:{value:1},non:{value:0},ntex:{value:null},nr:{value:new T.Vector4()},nsd:{value:1},sel:{value:new T.Vector4()},ssd:{value:0},sm:{value:null},sM:{value:new T.Matrix4()}};
  const LD=new T.Vector3(-.62,.72,.95).normalize();
  const vary=`varying vec3 vP,vN,vW;varying float vA,vK,vD;varying vec2 vU;varying vec4 vS;`;
  const vert=`attribute float ao,part,sd;attribute vec2 pt;uniform mat4 sM;${vary}void main(){vP=vec3(pt,0.);vA=ao;vK=part;vD=sd;vU=uv;vec4 q=modelMatrix*vec4(position,1.);vW=q.xyz;vN=mat3(modelMatrix)*normal;vS=sM*vec4(vW+normalize(vN)*.012,1.);gl_Position=projectionMatrix*viewMatrix*q;}`;
@@ -37,11 +37,13 @@ function build3D(cv){
   return o;}
  vec3 film(vec3 c){c=max(c*tint,0.);vec3 h=1.-exp(-(c-.72)*2.6);c=mix(c,.72+.28*h,step(.72,c));return pow(c,vec3(1./2.2));}`;
  const mat=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,extensions:{derivatives:true},vertexShader:vert,fragmentShader:lit+`
- uniform vec3 col;uniform sampler2D tex;uniform vec4 rect;uniform sampler2D qtex;uniform vec4 qr;uniform float qon,qsd;uniform float worn,side,wash,meth,split,glow,mel;
+ uniform vec3 col;uniform sampler2D tex;uniform vec4 rect;uniform sampler2D qtex,ntex;uniform vec4 qr,nr,sel;uniform float qon,qsd,non,nsd,ssd;uniform float worn,side,wash,meth,split,glow,mel;
  float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
  float cr(vec2 p){return ns(p*5.)*.55+ns(p*13.+7.)*.28+ns(p*31.)*.10;}
  float stitch(float d,float t){float w=max(fwidth(d),.0020);return (1.-smoothstep(w*.6,w*1.4,abs(d)))*smoothstep(.12,.28,fract(t*62.))*smoothstep(.97,.82,fract(t*62.));}
  float groove(float d,float w){return 1.-smoothstep(w*.4,w+fwidth(d),abs(d));}
+ vec2 loc(vec4 r,float sd){vec2 d=vP.xy-r.xy;if(sd<0.)d.x=-d.x;float ca=cos(r.w),sa=sin(r.w);return vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca)/(2.*r.z)+.5;}
+ float in1(vec2 w){return step(0.,w.x)*step(w.x,1.)*step(0.,w.y)*step(w.y,1.);}
  void main(){bool shirt=vK<.5;if(worn>.5&&(shirt?!gl_FrontFacing:(vU.x>.515||vU.x<.005)))discard;float X=abs(vP.x);vec2 k=shirt?vP.xy:vec2(vU.x*1.55,vU.y*.055);
   vec3 n=normalize(vN),v=normalize(cameraPosition-vW);bool in_=!gl_FrontFacing;if(in_)n=-n;
   float W=gl_FragCoord.x>split?wash:0.;vec3 c=pow(col,vec3(2.2));float lum=dot(c,vec3(.3,.59,.11));
@@ -54,13 +56,15 @@ function build3D(cv){
   if(mel>.5){float f=ns(k*vec2(170.,900.))*.5+ns(k*vec2(420.,1900.)+4.)*.5;float am=mix(.10,.34,1.-smoothstep(.25,1.6,fwidth(k.x*170.)));c*=1.+am*(smoothstep(.15,.85,f)*2.-1.);c*=.94+.12*ns(k*vec2(40.,150.));}
   c*=.97+.06*ns(k*120.);c=mix(c,vec3(.75),smoothstep(.94-.10*W,.98,ns(k*70.+3.))*W*.22);
   // print, laid on the flat pattern so it bends and stretches with the cloth
-  vec2 u=(vP.xy-rect.xy)/(2.*rect.zw);if(side<0.)u.x=-u.x;u+=.5;float al=0.;vec3 ink=vec3(0.);vec4 t=texture2D(tex,u);
+  vec2 u=loc(rect,side);float al=0.;vec3 ink=vec3(0.);vec4 t=texture2D(tex,u);
   if(shirt&&!in_&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.&&vD*side>.02){al=t.a;ink=pow(t.rgb/max(t.a,.001),vec3(2.2));
    float crk=abs(ns(vP.xy*26.+ns(vP.xy*11.)*3.)-.5)*2.,cw=meth<.5?.05:meth<1.5?.11:0.;al*=mix(1.,smoothstep(0.,.05,crk-cw*W),step(.02,W*cw*9.));
    float wear=meth<.5?.16:meth<1.5?.20:.42;al*=1.-W*wear*(.6+.8*ns(k*70.));ink=mix(ink,vec3(dot(ink,vec3(.33))),W*wear*.5);}
-  if(qon>.5&&shirt&&!in_&&vD*qsd>.02){vec2 d=vP.xy-qr.xy;if(qsd<0.)d.x=-d.x;float ca=cos(qr.w),sa=sin(qr.w);vec2 w=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca)/(2.*qr.z)+.5;if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.){vec4 qt=texture2D(qtex,w);c=mix(c,pow(qt.rgb,vec3(2.2)),qt.a);al=max(al,qt.a);ink=mix(ink,pow(qt.rgb,vec3(2.2)),qt.a);}}
+  if(shirt&&!in_){vec2 w=loc(nr,nsd);vec4 q=texture2D(ntex,w)*non*in1(w)*step(.02,vD*nsd);vec3 nk=pow(q.rgb/max(q.a,.001),vec3(2.2));q.a*=1.-W*.2*(.6+.8*ns(k*70.));c=mix(c,nk,q.a);ink=mix(ink,nk,q.a);al=max(al,q.a);
+   w=loc(qr,qsd);q=texture2D(qtex,w)*qon*in1(w)*step(.02,vD*qsd);nk=pow(q.rgb/max(q.a,.001),vec3(2.2));c=mix(c,nk,q.a);ink=mix(ink,nk,q.a);al=max(al,q.a);}
   float flatInk=meth>1.5?.35:.72;c=mix(c,ink,al*(1.-near*(1.-hgt)*(meth>1.5?.45:.12)));
   c*=mix(1.,.38+.74*hgt,near*(1.-al*flatInk));
+  if(ssd!=0.&&shirt&&!in_&&vD*ssd>.02){vec2 w=(loc(sel,ssd)-.5)*2.*sel.z,q=abs(w);float e=max(q.x,q.y)-sel.z,t=q.x>q.y?w.y:w.x;c=mix(c,vec3(.65,.006,.11),(1.-smoothstep(.004,.004+fwidth(e)*1.2,abs(e)))*step(.4,fract(t*22.)));}
   // seams, hems, ribs
   float occ=1.;
   if(shirt){float hem=vP.y+1.,s=((X-.6167)*.8387-(vP.y-.8722)*.5446),cuff=.5833-s;bool arm=X>.735&&vP.y>.08;
@@ -79,7 +83,7 @@ function build3D(cv){
  /* geometry */
  const at=(g,k,a,s,dyn)=>{const b=new T.BufferAttribute(a,s);if(dyn)b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b);return b},U3=v=>v/36;
  const g=new T.BufferGeometry(),gp=new Float32Array(n*3),pt=new Float32Array(n*2);for(let i=0;i<n;i++){pt[2*i]=PX[i]/36;pt[2*i+1]=1+PY[i]/36}
- const aP=at(g,"position",gp,3,1),aN=at(g,"normal",N,3,1);at(g,"pt",pt,2);at(g,"sd",Float32Array.from(side),1);at(g,"part",new Float32Array(n),1);at(g,"uv",new Float32Array(n*2),2);at(g,"ao",Float32Array.from(ao8,v=>.12+.88*Math.pow(v/255,.9)),1);g.setIndex(new T.BufferAttribute(idx.slice(),1));g.boundingSphere=new T.Sphere(new T.Vector3(),3);
+ const aP=at(g,"position",gp,3,1),aN=at(g,"normal",N,3,1);at(g,"pt",pt,2);at(g,"sd",Float32Array.from(side),1);at(g,"part",new Float32Array(n),1);at(g,"uv",pt,2);at(g,"ao",Float32Array.from(ao8,v=>.12+.88*Math.pow(v/255,.9)),1);g.setIndex(new T.BufferAttribute(idx.slice(),1));g.boundingSphere=new T.Sphere(new T.Vector3(),3);
  /* ribbed collar, swept round the neck opening */
  const NL=loop.length,RN=150,PR=[[.05,-.75],[.30,-.55],[.36,.2],[.33,1.2],[.18,1.75],[-.10,1.85],[-.26,1.4],[-.28,.2],[-.2,-.6]],K=PR.length,rg=new T.BufferGeometry(),rp=new Float32Array((RN+1)*K*3),rn=new Float32Array(rp.length),ru=new Float32Array((RN+1)*K*2),ri=[],ra=new Float32Array((RN+1)*K);
  for(let i=0;i<=RN;i++)for(let j=0;j<K;j++){const q=i*K+j;ru[2*q]=i/RN;ru[2*q+1]=PR[j][1]/2;ra[q]=PR[j][0]<0?.62:j==0?.5:1;if(i<RN){const j2=(j+1)%K,a=q,b=i*K+j2,c=a+K,d=b+K;ri.push(a,c,b,b,c,d)}}
@@ -102,10 +106,10 @@ function build3D(cv){
  const sc=new T.Scene(),grp=new T.Group(),me=new T.Mesh(g,mat),ring=new T.Mesh(rg,mat),bo=new T.Mesh(bg,bmat);me.frustumCulled=ring.frustumCulled=bo.frustumCulled=false;grp.add(bo,me,ring);bo.visible=false;sc.add(grp);const cam=new T.PerspectiveCamera(24,1,.05,30),HF=Math.tan(.2094);
  const sT=new T.WebGLRenderTarget(1024,1024,{minFilter:T.NearestFilter,magFilter:T.NearestFilter}),sC=new T.OrthographicCamera(-1.6,1.6,1.6,-1.6,.5,8),dm=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});U.sm.value=sT.texture;sC.position.copy(LD).multiplyScalar(4);sC.lookAt(0,0,0);sC.updateMatrixWorld();U.sM.value.multiplyMatrices(sC.projectionMatrix,sC.matrixWorldInverse);
  const mkTex=id=>{const t=new T.CanvasTexture(sheet(id));t.premultiplyAlpha=true;t.anisotropy=8;return t};
- const PL={front:[0,.225,.375,1],chest:[.27,.47,.115,1],back:[0,.36,.40,-1]},place=p=>{const[x,y,h,s]=PL[p];U.rect.value.set(x,y,h,h);U.side.value=s};
- /* scan code: x, y, half size, angle on the flat pattern; side */
- const QP={"Middle of back":[0,1-29/36,4.2/36,0,-1],"Lower back":[0,1-49/36,4.2/36,0,-1]}; /* only places where the code still reads on worn cloth from every side */
- function code(canvas,where){U.qtex.value?.dispose();U.qon.value=canvas?1:0;if(!canvas)return;const t=new T.CanvasTexture(canvas);t.anisotropy=8;U.qtex.value=t;const q=QP[where];U.qr.value.set(q[0],q[1],q[2],q[3]);U.qsd.value=q[4]}
+ /* every layer sits on the flat pattern in cm: x from the middle, y down from the shoulder, h half its width, a degrees, s 1 front or -1 back */
+ const LAY={print:["rect","side"],name:["nr","nsd"],code:["qr","qsd"],sel:["sel","ssd"]},layer=(k,l)=>{const[a,b]=LAY[k];if(!l)return U[b].value=0;U[a].value.set(l.x/36,1+l.y/36,l.h/36,l.a/57.2958);U[b].value=l.s};
+ const PL={front:{x:0,y:-27.9,h:13.5,a:0,s:1},chest:{x:9.7,y:-19.1,h:4.1,a:0,s:1},back:{x:0,y:-23,h:14.4,a:0,s:-1}},place=p=>layer("print",PL[p]);
+ const sheet2=(on,tx)=>canvas=>{U[tx].value?.dispose();U[tx].value=null;U[on].value=canvas?1:0;if(!canvas)return;const t=new T.CanvasTexture(canvas);t.premultiplyAlpha=true;t.anisotropy=8;U[tx].value=t},code=sheet2("qon","qtex"),name=sheet2("non","ntex");
  const S={yaw:-.35,ty:-.35,pitch:.02,tp:.02,tgt:new T.Vector3(),tt:new T.Vector3(),dist:5,td:5,fit:5,grab:false,to:new T.Vector3(),move:0};
  /* shape for a size: how roomy it is against the body, and how long */
  const bp0=bp.slice(),JX=17.6,JY=-8.2;
@@ -136,24 +140,26 @@ function build3D(cv){
     cq[j]=x;cq[j+1]=y;cq[j+2]=z;const k=hold[i],d=Math.exp(-(2.2+.16*Math.sqrt(k))*h),v=ids[i]*3,b=breeze*(k<150?1:0)*26*Math.sin(clock*2.1+c0[j]*.09+c0[j+1]*.05)*Math.sin(clock*.7+c0[j+1]*.03);
     vx=(vx+(k*(c0[j]-x)+N0[v]*b)*h)*d;vy=(vy+k*1.4*(c0[j+1]-y)*h)*d;vz=(vz+(k*(c0[j+2]-z)+N0[v+2]*b)*h)*d;cp[j]=x+vx*h;cp[j+1]=y+vy*h;cp[j+2]=z+vz*h}
    for(let r=0;r<5;r++){for(let e=0;e<A.length;e++){const a=A[e]*3,b=B[e]*3,dx=cp[a]-cp[b],dy=cp[a+1]-cp[b+1],dz=cp[a+2]-cp[b+2],l=Math.sqrt(dx*dx+dy*dy+dz*dz)+1e-6,f=(l-L[e])/l*(l>L[e]?.36:.10);cp[a]-=dx*f;cp[a+1]-=dy*f;cp[a+2]-=dz*f;cp[b]+=dx*f;cp[b+1]+=dy*f;cp[b+2]+=dz*f}
-    if(S.grab)for(const[i,w,gx,gy,gz]of S.pins){const j=3*i;cp[j]+=(gx+S.to.x-cp[j])*w;cp[j+1]+=(gy+S.to.y-cp[j+1])*w;cp[j+2]+=(gz+S.to.z-cp[j+2])*w}}
+    if(S.grab)for(const[i,w,gx,gy,gz,sx=1]of S.pins){const j=3*i;cp[j]+=(gx+S.to.x*sx-cp[j])*w;cp[j+1]+=(gy+S.to.y-cp[j+1])*w;cp[j+2]+=(gz+S.to.z-cp[j+2])*w}}
    for(let i=0;i<m;i++){const j=3*i,v=ids[i]*3,dn=(cp[j]-c0[j])*N0[v]+(cp[j+1]-c0[j+1])*N0[v+1]+(cp[j+2]-c0[j+2])*N0[v+2],gap=bo.visible||S.photo?.2:hold[i]>300?.25:hold[i]>100?1.2:2.6;if(dn<-gap){const f=dn+gap;cp[j]-=N0[v]*f;cp[j+1]-=N0[v+1]*f;cp[j+2]-=N0[v+2]*f}
     for(let k=0;k<3;k++){let q=(cp[j+k]-cq[j+k])/h;q=cl(q,-420,420);cv_[j+k]=q;mv+=Math.abs(q)}}}
   write();return S.move=mv/(m*3*SUB)}
  function still(){cp.set(c0);cv_.fill(0);write()}
  function pin(hit){const v=hit.face.a,P=[];ball(v,7.5,(w,d)=>{const i=cOf.get(w);if(i!=null)P.push([i,(1-d/7.5)**1.5*.85,cp[3*i],cp[3*i+1],cp[3*i+2]])});S.pins=P;S.to.set(0,0,0);S.grab=true}
+ /* two hands at the waist, for the stretch demo: S.to.x then pulls the sides apart */
+ function hands(){const P=[];for(const sg of[-1,1]){let b=0,q=1e9;for(let i=0;i<n;i++){const d=hyp(PX[i]-sg*26.5,PY[i]+42);if(d<q){q=d;b=i}}ball(b,15,(w,d)=>{const i=cOf.get(w);if(i!=null)P.push([i,(1-d/15)**2*.5,cp[3*i],cp[3*i+1],cp[3*i+2],sg])})}S.pins=P;S.to.set(0,0,0);S.grab=true}
  const spot=(px,py,sd)=>{let b=0,bd=1e9;for(let i=0;i<n;i++)if(side[i]==sd||!side[i]){const d=hyp(PX[i]-px,PY[i]-py);if(d<bd){bd=d;b=i}}return{p:[gp[3*b],gp[3*b+1],gp[3*b+2]],n:[N[3*b],N[3*b+1],N[3*b+2]]}};
  function size(){const r=cv.getBoundingClientRect();re.setPixelRatio(Math.min(devicePixelRatio||1,2));re.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();S.fit=Math.max(1.2/HF,1.02/HF/cam.aspect)}
  function paint(){sc.updateMatrixWorld();const b=bo.visible;sc.overrideMaterial=dm;re.setRenderTarget(sT);re.setClearColor(0xffffff,1);re.clear();re.render(sc,sC);re.setRenderTarget(null);re.setClearColor(0,0);sc.overrideMaterial=null;re.render(sc,cam)}
  const AN=new T.Vector3(0,1+JY/36,-.02);
  function onPhoto(on){U.worn.value=on?1:0;bmat.colorWrite=!on;bmat.transparent=!on;bo.renderOrder=on?-1:0;bmat.needsUpdate=true;S.photo=on?S.photo||{x:0,y:0,sx:1,sy:1,roll:0}:null;shape="";bo.visible=!on;if(!on)grp.position.set(0,0,0)}
  function draw(){cam.position.set(S.tgt.x,S.tgt.y,S.tgt.z+S.dist);cam.lookAt(S.tgt);grp.rotation.set(S.pitch,S.yaw,S.photo?S.photo.roll:0);if(S.photo){const f=S.photo;grp.scale.set(f.sx,f.sy,f.sx);const v=AN.clone().multiply(grp.scale).applyEuler(grp.rotation);grp.position.set(f.x-v.x,f.y-v.y,0)}paint()}
- function shot(out,tex,place_="front",yaw=-.3,back,ground){const pose=cp.slice();cp.set(c0);write();const w=out.width,keep=["qon","worn","mel","tex","side","wash","split","night","warm","meth"].map(k=>[k,U[k].value]),rc=U.rect.value.clone(),gc=U.ground.value.clone(),b=bo.visible,sg=grp.scale.clone(),py=grp.position.clone(),tn=U.tint.value.clone(),as=cam.aspect;U.tint.value.set(1,1,1);
-  U.tex.value=tex;U.qon.value=U.worn.value=U.wash.value=U.night.value=U.warm.value=U.meth.value=0;U.split.value=-1;U.mel.value=shot.mel||0;const cc=U.col.value.clone();U.col.value.setStyle(shot.col);U.ground.value.setStyle(ground||"#ffffff");bo.visible=false;grp.scale.set(1,1,1);grp.position.set(0,0,0);place(place_);
-  re.setPixelRatio(1);re.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix();cam.position.set(0,-.05,1.22/HF);cam.lookAt(0,-.05,0);grp.rotation.set(.03,place_=="back"?Math.PI+yaw:yaw,0);paint();
+ function shot(out,tex,place_="front",yaw=-.3,back,ground){const pose=cp.slice();cp.set(c0);write();const w=out.width,keep=["qon","non","ssd","worn","mel","tex","side","wash","split","night","warm","meth"].map(k=>[k,U[k].value]),rc=U.rect.value.clone(),gc=U.ground.value.clone(),b=bo.visible,sg=grp.scale.clone(),py=grp.position.clone(),tn=U.tint.value.clone(),as=cam.aspect;U.tint.value.set(1,1,1);
+  const live=place_=="live";U.tex.value=tex;U.ssd.value=0;if(!live)U.qon.value=U.non.value=0;U.worn.value=U.wash.value=U.night.value=U.warm.value=U.meth.value=0;U.split.value=-1;U.mel.value=shot.mel||0;const cc=U.col.value.clone();U.col.value.setStyle(shot.col);U.ground.value.setStyle(ground||"#ffffff");bo.visible=false;grp.scale.set(1,1,1);grp.position.set(0,0,0);if(!live)place(place_);
+  re.setPixelRatio(1);re.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix();cam.position.set(0,-.05,1.22/HF);cam.lookAt(0,-.05,0);grp.rotation.set(.03,place_=="back"||live&&U.side.value<0?Math.PI+yaw:yaw,0);paint();
   const c=out.getContext("2d");if(back){c.fillStyle=back;c.fillRect(0,0,w,w)}else c.clearRect(0,0,w,w);c.drawImage(re.domElement,0,0,w,w);
   for(const[k,v]of keep)U[k].value=v;U.col.value.copy(cc);U.rect.value.copy(rc);U.ground.value.copy(gc);bo.visible=b;grp.scale.copy(sg);grp.position.copy(py);U.tint.value.copy(tn);cam.aspect=as;cp.set(pose);write();size();draw()}
  const ray=new T.Raycaster(),hit=e=>{const r=cv.getBoundingClientRect();grp.updateMatrixWorld();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);return ray.intersectObject(me)[0]};
  fit(1.128,74);still();
- return{code,points,warp,onPhoto,U,S,re,grp,bo,HF,size,draw,shot,mkTex,place,hit,cloth,still,pin,spot,fit,T}
+ return{layer,PL,name,side,hands,code,points,warp,onPhoto,U,S,re,grp,bo,HF,size,draw,shot,mkTex,place,hit,cloth,still,pin,spot,fit,T}
 }
