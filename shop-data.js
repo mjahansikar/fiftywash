@@ -1,0 +1,16 @@
+/* ---------- The shop owner's page: change these lines, nothing else ---------- */
+/* Where the scan codes lead. IMPORTANT: put your own web address here before you print a single code.
+   A printed code can never be changed, so it must be an address you will keep. */
+const SITE="https://mjahansikar.github.io/fiftywash/";
+
+/* This week's limited shirt. "sold" is the real number sold so far. When "ends" passes or all are sold, buying stops by itself. */
+const DROP={total:50,sold:0,ends:"2026-12-30T21:00:00+04:00"};
+
+/* Order progress: 0 received, 1 printing, 2 on the way, 3 delivered. Example: "FW-7K2M9Q":2 */
+const TRACK={};
+
+/* Reviews from real buyers only. Example: {name:"Sana, Sharjah",stars:5,text:"...",shirt:"Mango season, M"} */
+const REVIEWS=[];
+
+/* Group prices: from this many shirts, this % off (sample figures) */
+const GROUP_OFF=[[5,10],[10,15]];

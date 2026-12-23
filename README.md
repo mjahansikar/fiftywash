@@ -1,0 +1,47 @@
+# Fiftywash
+
+A T-shirt shop where people test the shirt before they buy it: turn it, stretch it, zoom in to the thread, wash it 50 times, and see it on a body like theirs or on their own photo.
+
+It is a plain website. There is nothing to build or install: open `index.html` through any web server or GitHub Pages.
+
+**This is a demo store.** No payment is taken and no order is sent until the steps under "Before taking real orders" are done.
+
+## Change the shop
+
+| What | File | Where |
+|---|---|---|
+| Web address inside the scan codes | `shop-data.js` | `SITE` |
+| Weekly limited shirt: how many sold, when it ends | `shop-data.js` | `DROP` |
+| Order progress for customers | `shop-data.js` | `TRACK` |
+| Reviews from real buyers | `shop-data.js` | `REVIEWS` |
+| Group discounts | `shop-data.js` | `GROUP_OFF` |
+| WhatsApp number for orders | `index.html` | `SHOP.whatsapp` |
+| Delivery price, free delivery limit | `index.html` | `SHOP` |
+| Designs, names and prices | `index.html` | `const D=[` |
+| Shirt colours and maker's codes | `index.html` | `const STOCK=` |
+| Sizes in cm | `index.html` | `const SZ=` |
+
+To edit on GitHub: open the file, press the pencil, change the line, press **Commit changes**.
+
+Everything in these files can be read by anyone who opens the website. Never put passwords, payment keys or customer names in them.
+
+## Before taking real orders
+
+1. Buy a domain and put it in `SITE`. A printed scan code can never be changed, so print none before this.
+2. Add the WhatsApp number.
+3. Replace the sample prices, delivery times and return rules.
+4. Wash real samples and correct the wash figures.
+5. Card, Apple Pay and UPI need a payment provider and a small server. They are shown but do not work yet.
+
+## Files
+
+- `index.html` the page, the prints and the shop logic
+- `shirt.js` the 3D shirt: cloth movement, light, photo fitting
+- `tee.js` the shirt's shape, made by `tools/`
+- `pose.js`, `outline.js` find the shoulders and the outline in a photo. They run in the visitor's browser and the photo is never uploaded
+- `qr.js` draws the scan codes
+- `tools/` how the shirt shape was made: `mesh.py` cuts the pattern, `sim.c` drapes it, `pack.py` writes `tee.js`
+
+AI drawing works only inside Claude. On this website the box stays hidden until a server is added for it.
+
+See `THIRD-PARTY.md` for the parts made by others.

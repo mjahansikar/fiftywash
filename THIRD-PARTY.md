@@ -1,0 +1,13 @@
+# Parts made by others
+
+| Part | Made by | Licence |
+|---|---|---|
+| `qr.js`, QR Code Generator for JavaScript | Kazuhiko Arase | MIT |
+| `pose.js`, MoveNet Lightning model | Google | Apache 2.0 |
+| `outline.js`, MediaPipe Selfie Segmentation model | Google | Apache 2.0 |
+| Model files converted for the browser, from `@vladmandic/human` | Vladimir Mandic | MIT |
+| three.js r128, loaded from cdnjs | three.js authors | MIT |
+| TensorFlow.js 4.22.0, loaded from jsDelivr | Google | Apache 2.0 |
+| Modak, Baloo 2, Mukta, loaded from Google Fonts | Ek Type | SIL Open Font License |
+
+"QR Code" is a registered trademark of DENSO WAVE. Gildan is a trademark of its owner; this shop is not affiliated with it.
