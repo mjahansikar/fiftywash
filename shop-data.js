@@ -6,6 +6,10 @@ const SITE="https://mjahansikar.github.io/fiftywash/";
 /* The page a voice code opens. Finished voices are kept in the voices folder and listed in voices/list.json. */
 const VOICE_PAGE="https://mjahansikar.github.io/fiftywash/v.html";
 
+/* Your own prints. Put a picture in the prints folder and it appears in the shop by itself (see prints/README.md).
+   price: used when the file name has no price. samples: true also shows the 12 sample prints; false shows only yours. */
+const PRINTS={repo:"mjahansikar/fiftywash",price:65,samples:true};
+
 /* This week's limited shirt. "sold" is the real number sold so far. When "ends" passes or all are sold, buying stops by itself. */
 const DROP={total:50,sold:0,ends:"2026-12-30T21:00:00+04:00"};
 

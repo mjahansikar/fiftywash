@@ -11,6 +11,7 @@ It is a plain website. There is nothing to build or install: open `index.html` t
 | What | File | Where |
 |---|---|---|
 | Web address inside the scan codes | `shop-data.js` | `SITE` |
+| Your own prints in the shop | `prints` folder | see `prints/README.md` |
 | Weekly limited shirt: how many sold, when it ends | `shop-data.js` | `DROP` |
 | Order progress for customers | `shop-data.js` | `TRACK` |
 | Reviews from real buyers | `shop-data.js` | `REVIEWS` |
@@ -32,7 +33,7 @@ Everything in these files can be read by anyone who opens the website. Never put
 
 1. Buy a domain and put it in `SITE`. A printed scan code can never be changed, so print none before this.
 2. Add the WhatsApp number.
-3. Replace the sample prices, delivery times and return rules.
+3. Replace the sample prices and delivery times.
 4. Wash real samples before promising anything about washing.
 5. Card, Apple Pay and UPI need a payment provider and a small server. They are shown but do not work yet.
 

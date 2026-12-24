@@ -236,14 +236,14 @@ footer :focus-visible{outline-color:#fff}
   <h2>From our printer to your door</h2>
   <div><b class="big">2 to 4 days</b>Delivery across the UAE. India takes 4 to 7 days.</div>
   <div><b class="big" id="freeB">Free</b><span id="freeT"></span></div>
-  <div><b class="big">14 days</b>To swap the size or send it back, unworn. Shirts with your own print can be returned only if we got something wrong.</div>
+  <div><b class="big">Made for you</b>Each shirt is printed after you order, so <a href="#sizes">check your size</a> first: we can't take it back for size or a change of mind. If it arrives damaged or isn't what you ordered, tell us and we replace it.</div>
   <details><summary>How do I wash it?</summary><p>Inside out, cold water, mild soap, hang it in the shade. Don't iron on the print.</p></details>
   <details><summary>Which print type is best?</summary><p>Screen print lasts longest and suits bold art. DTF gives the sharpest colour but is a film on top of the cloth, so it can crack with hot washing. DTG sinks into the cotton: softest to touch, and it fades gently.</p></details>
   <details><summary>What happens to my photo?</summary><p>It stays on your phone or computer. Your outline is found and the shirt is drawn over it in your own browser, nothing is uploaded, and the photo is gone when you close the page. Use a photo of yourself, or of someone who has said yes.</p></details>
   <details><summary>Can I pay when it arrives?</summary><p>Yes. Choose cash on delivery at checkout.</p></details>
 </div></section>
 </main>
-<footer class="band"><div class="in"><a class="logo" href="#stage">Fiftywash</a><a href="#shop">Shop all</a><a href="#make">Make your own</a><a href="#sizes">Sizes</a><a href="#help">Delivery and returns</a><button class="link" id="trGo">Track my order</button><button class="link" id="rvGo">Write a review</button><p>Demo store. No payment is taken and no order is sent. The 3D stretch and fit views are simulations, not lab results. Shirt colours and sizes follow the Gildan Softstyle 64000 chart; not affiliated with Gildan.</p></div></footer>
+<footer class="band"><div class="in"><a class="logo" href="#stage">Fiftywash</a><a href="#shop">Shop all</a><a href="#make">Make your own</a><a href="#sizes">Sizes</a><a href="#help">Delivery</a><button class="link" id="trGo">Track my order</button><button class="link" id="rvGo">Write a review</button><p>Demo store. No payment is taken and no order is sent. The 3D stretch and fit views are simulations, not lab results. Shirt colours and sizes follow the Gildan Softstyle 64000 chart; not affiliated with Gildan.</p></div></footer>
 
 <style>
 .bar{display:none}
@@ -309,7 +309,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Mukta,sans-serif;b
   <form id="rF" novalidate style="display:grid;gap:16px"><div class="field"><label class="lab" for="rN">Order number</label><input id="rN" placeholder="FW-7K2M9Q"></div><div><span class="lab">Stars</span><div class="chips" id="rS"></div></div><div class="field"><label class="lab" for="rTx">How is the shirt?</label><textarea class="ta" id="rTx" rows="4" maxlength="400" placeholder="Fit, print, how it looks after washing"></textarea></div><p class="err" id="rE" role="alert"></p><button class="btn go">Get my review ready</button></form>
   <div id="rOut" hidden style="display:grid;gap:14px"><p>Send this to the shop, with a photo of you wearing the shirt if you like. It goes up after the order number is checked.</p><pre id="rPre"></pre><button class="btn" id="rCopy">Copy review</button><a class="btn go" id="rWa" hidden target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Send on WhatsApp</a></div></div></dialog>
 
-<script src="shop-data.js?v=4"></script>
+<script src="shop-data.js?v=5"></script>
 <script src="qr.js?v=4"></script>
 <script>
 /* ---------- Shop settings: change these to make it yours ---------- */
@@ -434,7 +434,7 @@ const ART={}, K="#241c2c", W="#fff6e6";
 }
 const FONT={Modak:400,"Baloo 2":800,Mukta:700,Anton:400,Pacifico:400,"Permanent Marker":400,Lalezar:400,"Baloo Bhaijaan 2":800,"Reem Kufi":700,"Aref Ruqaa":700,Rakkas:400,"Noto Nastaliq Urdu":700,"Rozha One":400,Kalam:700,"Yatra One":400};
 const fontCss=(f,s)=>`${FONT[f]||700} ${s}px "${f}","Baloo 2","Baloo Bhaijaan 2",Mukta,sans-serif`;
-const sheet=id=>{const k=document.createElement("canvas");k.width=k.height=1024;const c=k.getContext("2d");c.scale(1.024,1.024);c.lineJoin="round";ART[id](c);return k};
+const sheet=id=>{const k=document.createElement("canvas"),n=k.width=k.height=ART[id].px||1024,c=k.getContext("2d");c.scale(n/1000,n/1000);c.lineJoin="round";ART[id](c);return k};
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -473,7 +473,9 @@ function drawName(){if(!G3)return;const{t,f,c}=nameNow();$("nmBox").hidden=split
 const twoOn=()=>!!ART.TWO.img||!!ART.TWO.text.trim(),backBusy=()=>pl=="back"||twoOn()&&LY.two.s<0;
 function drawTwo(){const on=twoOn();if(!on)LY.two={x:0,y:LY.print.s>0?-24:-27.9,h:13,a:0,s:-LY.print.s};if(on&&LY.two.s<0&&qPos=="Middle of back"){qSpot("Lower back");G3?.layer("code",LY.code)}marks();faces();if(!G3)return;G3.two(on?sheet("two"):null);G3.layer("two",LY.two)}
 function setTex(){if(!G3)return;tex?.dispose();ART.OWN.only=split();tex=G3.mkTex(cur.id);ART.OWN.only=false;G3.U.tex.value=tex;G3.layer("print",LY.print);drawName();G3.U.glow.value=cur.glow?1:0}
-function show(d,c){if(d!=OWN&&(tool=="voice"||tool=="design"))closeTool();cur=d;col=c||d.cols[0];$("nm").textContent=d.name;$("ds").textContent=d.line;swatch($("cols"),d.cols.map(n=>[n,COL[n]]),col,v=>{col=v;paint();links()});setTex();links();drawCode();paint();ground();prices();marks()}
+/* a full print covers the whole front, from the shoulder to the hem */
+function spread(d){const f=d.full||FRONT;if(SPOT.front==f)return;SPOT.front=f;LIM.print=[3,d.full?60:17];pl="front";LY.print={...f};places();if(!twoOn())drawTwo()}
+function show(d,c){spread(d);if(d!=OWN&&(tool=="voice"||tool=="design"))closeTool();cur=d;col=c||d.cols[0];$("nm").textContent=d.name;$("ds").textContent=d.line;swatch($("cols"),d.cols.map(n=>[n,COL[n]]),col,v=>{col=v;paint();links()});setTex();links();drawCode();paint();ground();prices();marks()}
 function paint(){$("cn").textContent=col;if(G3){G3.U.col.value.setStyle(COL[col]);G3.U.mel.value=STOCK[col].mel||0}wake()}
 function prices(){const s=SHOP[co];$("cur").textContent=co=="AE"?"UAE, AED":"India, ₹";$("pr").textContent=$("bp").textContent=money(cur[co]);$("bn").textContent=cur.name;$("dPrice").textContent=money(CAMEL[co]);
  $("dl").textContent=`Ring-spun cotton, about 150 gsm. Delivery ${money(s.ship)}, free over ${money(s.free)}.`;$("freeT").textContent=`Over ${money(s.free)}. Below that, delivery is ${money(s.ship)}.`;
@@ -515,7 +517,7 @@ $("dzT").onclick=e=>{const b=e.target.closest("button");if(b)dz(b.dataset.v)};
 const NAMES={print:"Design",two:"Design 2",name:"Name",code:"QR code"},LIM={print:[3,17],two:[3,17],name:[3,17],code:[3.6,7]},has=k=>k=="print"||k=="two"&&twoOn()||k=="name"&&!!nameNow().t||k=="code"&&$("qrOn").checked;
 const sideOf=(l)=>l.s<0?"back":"front";
 /* plain directions for the printer, as you look at the shirt */
-const where=l=>{const x=Math.round(l.x*l.s*2)/2;return`${sideOf(l)}, ${x?Math.abs(x)+" cm "+(x<0?"left":"right")+" of the middle":"in the middle"}, centre ${Math.round(-l.y)} cm below the shoulder, ${Math.round(l.h*2)} cm wide${l.a?`, turned ${Math.abs(l.a)}° ${l.a>0?"left":"right"}`:""}`};
+const where=l=>{if(l===LY.print&&cur.full&&!movedPrint())return"front, full print from the shoulder to the hem";const x=Math.round(l.x*l.s*2)/2;return`${sideOf(l)}, ${x?Math.abs(x)+" cm "+(x<0?"left":"right")+" of the middle":"in the middle"}, centre ${Math.round(-l.y)} cm below the shoulder, ${Math.round(l.h*2)} cm wide${l.a?`, turned ${Math.abs(l.a)}° ${l.a>0?"left":"right"}`:""}`};
 const codeOk=l=>l.s<0&&Math.abs(l.x)<=6&&l.y<=-24&&l.y>=-51&&l.h>=4&&Math.abs(l.a)<=15;
 function apply(k){const l=LY[k];if(k=="name")nameMoved=true;G3?.layer(k,l);if(duo())G3.layer("sel",LY[pick1]);if(k=="print"){pl=sideOf(l);places();if(!twoOn())drawTwo()}if(k=="print"||k=="two")faces();flipUI();if(k=="code"){for(const b of $("qPos").children)b.setAttribute("aria-pressed",JSON.stringify(CODE[b.dataset.v])==JSON.stringify(l));qPos=""}note();wake()}
 function note(){$("qN").textContent=codeOk(LY.code)?"Good spot. Phones read it well here.":"A phone may not read it here. The middle of the back works best.";if(!$("mvN"))return;const l=LY[pick1];$("mvN").textContent=pick1!="code"?(l.h>=6&&(Math.abs(l.x)+l.h*(pick1=="name"?.95*Math.abs(Math.cos(l.a/57.3)):.85)>26.5||-l.y+l.h*(pick1=="name"?.3:.9)>72)?"Part of it goes past the edge and will be cut off. Move it in or make it smaller.":"Drag it anywhere, on either side."):codeOk(l)?"Good spot. Phones read the code well here.":"A phone may not read it here. The middle of the back works best.";$("mvA").value=l.a}
@@ -675,13 +677,28 @@ cv.addEventListener("keydown",e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];i
 /* ----- shop grid ----- */
 const flat=(c,id,colr,bg)=>{const x=c.getContext("2d"),n=c.width;x.clearRect(0,0,n,n);if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n)}x.save();x.scale(n/100,n/100);x.fillStyle=COL[colr];x.fill(new Path2D("M36 14Q50 26 64 14L82 22 95 44 82 52 76 44V90H24V44L18 52 5 44 18 22Z"));x.drawImage(sheet(id),32,32,36,36);x.restore()};
 function snapLive(c,bg){G3.shot.col=COL[col];G3.shot.mel=STOCK[col].mel;G3.shot(c,tex,"live",undefined,bg,bg)}
-function snap(c,id,colr,p,bg){if(!G3)return flat(c,id,colr,bg);const t=G3.mkTex(id);G3.shot.col=COL[colr];G3.shot.mel=STOCK[colr].mel;G3.shot(c,t,p,undefined,bg,bg||cur.g);t.dispose()}
-$("grid").innerHTML=D.map(d=>`<article class="card" data-id="${d.id}" style="--g:${d.g}"><button aria-label="Look at ${d.name}"><canvas width="480" height="480"></canvas></button><div class="meta"><div><h3>${d.name}</h3><span data-p="${d.id}"></span></div><button class="btn plus" aria-label="Quick add ${d.name}">+</button></div></article>`).join("");
+function snap(c,id,colr,p,bg){const w=D.find(d=>d.id==id)?.full;if(w&&p=="front"&&G3){G3.PL.full=w;p="full"}if(!G3)return flat(c,id,colr,bg);const t=G3.mkTex(id);G3.shot.col=COL[colr];G3.shot.mel=STOCK[colr].mel;G3.shot(c,t,p,undefined,bg,bg||cur.g);t.dispose()}
+const safe=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),grid=()=>{$("grid").innerHTML=D.map(d=>`<article class="card" data-id="${d.id}" style="--g:${d.g}"><button aria-label="Look at ${safe(d.name)}"><canvas width="480" height="480"></canvas></button><div class="meta"><div><h3>${safe(d.name)}</h3><span data-p="${d.id}"></span></div><button class="btn plus" aria-label="Quick add ${safe(d.name)}">+</button></div></article>`).join("")};grid();;
 $("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=D.find(x=>x.id==b.closest(".card").dataset.id);const C=b.closest(".card");if(b.dataset.z){size=b.dataset.z;save("size",size);sizes();prices();addTo(d,d.cols[0],size,"front",0);C.querySelector(".pick").remove();C.querySelector(".meta .btn").hidden=false}
- else if(b.classList.contains("btn")){document.querySelectorAll(".pick").forEach(p=>{p.closest(".card").querySelector(".meta .btn").hidden=false;p.remove()});b.hidden=true;C.insertAdjacentHTML("beforeend",`<div class="pick" role="group" aria-label="Size for ${d.name}"><b>Which size?</b>${Object.keys(SZ).map(z=>`<button type="button" data-z="${z}">${z}</button>`).join("")}</div>`);C.querySelector(".pick button").focus({preventScroll:true})}else{show(d);if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.2:-.35,1);$("stage").scrollIntoView()}};
+ else if(b.classList.contains("btn")){document.querySelectorAll(".pick").forEach(p=>{p.closest(".card").querySelector(".meta .btn").hidden=false;p.remove()});b.hidden=true;C.insertAdjacentHTML("beforeend",`<div class="pick" role="group" aria-label="Size for ${safe(d.name)}"><b>Which size?</b>${Object.keys(SZ).map(z=>`<button type="button" data-z="${z}">${z}</button>`).join("")}</div>`);C.querySelector(".pick button").focus({preventScroll:true})}else{show(d);if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.2:-.35,1);$("stage").scrollIntoView()}};
 function cards(){const q=$("q").value.trim().toLowerCase(),s=+$("sort").value,L=D.filter(d=>(tag=="All"||d.tag==tag)&&(d.id+d.name+d.line+d.tag).toLowerCase().includes(q));if(s)L.sort((a,b)=>(s==1?1:-1)*(a[co]-b[co]));for(const c of $("grid").children)c.hidden=!L.some(d=>d.id==c.dataset.id);for(const d of L)$("grid").append(document.querySelector(`[data-id=${d.id}]`));$("none").hidden=!!L.length}
 const tags=()=>chips($("tags"),["All",...new Set(D.map(d=>d.tag))],tag,v=>{tag=v;all();cards()}),all=()=>{$("grid").classList.add("all");$("moreG").hidden=true};$("moreG").onclick=all;
 $("q").oninput=$("sort").onchange=cards;$("clr").onclick=()=>{$("q").value="";tag="All";tags();cards()};
+
+/* ----- the shop's own prints: every picture in the prints folder becomes a shirt ----- the file name is the label: "Camel night 65 full black.png" */
+function label(file){const m=/^(.+?)(?:[ _-]+(\d{2,3}))?((?:[ _-]+(?:full|white|black|navy|grey))*)$/i.exec(file.replace(/\.\w+$/,"").replace(/ ?\(\d+\)$/,"").trim());if(!m)return null;
+ const o=m[3].toLowerCase(),name=m[1].replace(/[_]+/g," ").trim(),AE=+m[2]||PRINTS.price;let h=7;for(const c of name.toLowerCase())h=(h*31+c.codePointAt(0))>>>0;let id="p";for(let i=0;i<6;i++){id+=String.fromCharCode(97+h%26);h=Math.floor(h/26)}
+ const W=["White","Black","Navy","Sport Grey"],first=/black/.test(o)?"Black":/navy/.test(o)?"Navy":/grey/.test(o)?"Sport Grey":"White",G=["#ffc21a","#7fd0c0","#ff7a59","#f7a8c4","#8fc4f5","#b7a4f2","#ffa552","#9bdc8c"];
+ return{id,name,line:"A Fiftywash original.",g:G[id.charCodeAt(1)%8],cols:[first,...W.filter(c=>c!=first)],AE,IN:Math.round(AE*16.9/50)*50-1,tag:"New",wide:/full/.test(o)}}
+async function ownPrints(){if(typeof PRINTS=="undefined")return[];let L=null;const c=read("prints",null);if(c&&Date.now()-c.t<6e4)L=c.L;
+ if(!L)try{const q=await fetch(`https://api.github.com/repos/${PRINTS.repo}/contents/prints`,{signal:AbortSignal.timeout(8000)});if(q.ok){L=(await q.json()).map(f=>[f.name,f.download_url]);save("prints",{t:Date.now(),L})}}catch(e){}
+ if(!L)L=c?.L;if(!L)try{L=(await(await fetch("prints/list.json")).json()).map(n=>[n,"prints/"+encodeURIComponent(n)])}catch(e){return[]}
+ const seen=new Set,all=await Promise.all(L.filter(([n,u])=>u&&/\.(png|jpe?g|webp)$/i.test(n)).map(async([n,u])=>{const d=label(n);if(!d||seen.has(d.id))return null;seen.add(d.id);
+  const im=new Image;im.crossOrigin="anonymous";im.src=u;try{await im.decode()}catch(e){return null}
+  const w=im.naturalWidth,h=im.naturalHeight,z=Math.min(1,2048/Math.max(w,h)),k=document.createElement("canvas");k.width=Math.max(1,w*z);k.height=Math.max(1,h*z);k.getContext("2d").drawImage(im,0,0,k.width,k.height);
+  const q=1000/Math.max(w,h),draw=c=>{c.imageSmoothingQuality="high";c.drawImage(k,500-w*q/2,500-h*q/2,w*q,h*q)};draw.px=d.wide?2048:1024;ART[d.id]=draw;
+  if(d.wide){const a=w/h,side=a<1?Math.max(56/a,78):Math.max(56,78*a);d.full={x:0,y:-37,h:Math.min(60,side/2),a:0,s:1}}return d}));return all.filter(Boolean)}
+async function addOwn(){const L=await ownPrints();if(!L.length)return;const old=PRINTS.samples===false?D.splice(0):[];D.unshift(...L);grid();tags();cards();prices();if(old.includes(cur)&&!tool)show(D[0]);if(/^#[ws]-p/.test(location.hash))route();return L}
 
 /* ----- make your own ----- */
 const INK={Marigold:"#ffd23e",White:"#fff6e6",Rani:"#ff3d86",Turquoise:"#25c2b0",Black:"#241c2c"},LANG={English:{f:{Chubby:"Modak",Rounded:"Baloo 2",Plain:"Mukta",Tall:"Anton",Script:"Pacifico",Marker:"Permanent Marker"},say:["Bas ek aur chai","Made with love","Happy birthday"]},
@@ -777,8 +794,8 @@ const drawScan=(d,c)=>{const k=$("scC");d.id=="own"?k.getContext("2d").clearRect
 let scanD=null;function openScan(d,c,m){scanD=[d,c];$("scan").style.background=d.g;$("scL").textContent=m?"A message from the person wearing this shirt":"You just scanned a shirt";$("scQ").textContent=m||d.name;$("scS").textContent=(m&&d!=OWN?d.name+". ":"")+(STORY[d.id]||"");drawScan(d,c);if(!$("scan").open)$("scan").showModal()}
 $("qSee").onclick=()=>cur==OWN&&voiceOn()?hearIt():openScan(cur,col,fits($("qMsg").value));$("scBuy").onclick=()=>{$("scan").close();const[d,c]=scanD;if(d!=OWN)show(d,c);$("stage").scrollIntoView()};
 const wantCode=()=>{$("scan").close();$("stage").scrollIntoView();if(!$("qrOn").checked)$("qrOn").click();else showCode();openTool("code");$("qMsg").focus({preventScroll:true})};$("scOwn").onclick=$("sTry").onclick=wantCode;
-const HELLO="You owe me a chai";$("sShow").onclick=()=>openScan(D[3],"White",HELLO);
-{const q=qrCanvas(scanUrl(D[3],"White",HELLO),10),x=$("sq").getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(q,0,0,600,600)}
+const CHAI=D[3],HELLO="You owe me a chai";$("sShow").onclick=()=>openScan(CHAI,"White",HELLO);
+{const q=qrCanvas(scanUrl(CHAI,"White",HELLO),10),x=$("sq").getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(q,0,0,600,600)}
 function route(){const vm=/^#voice(?:-([A-Z0-9]{3,16}))?$/i.exec(location.hash);if(vm){if(!$("load").hidden&&G3===null&&!$("modes").hidden)return;if(vm[1]?.toLowerCase()=="live"){forceLive=true;goVoice();return hearIt()}return vm[1]?openVoice(vm[1].toUpperCase()):goVoice()}const m=/^#([ws])-([a-z]+)-(\d)(?:-([A-Za-z2-7]*))?$/.exec(location.hash);if(!m)return;const d=m[2]=="own"?OWN:[...D,CAMEL].find(x=>x.id==m[2]);if(!d)return;const c=d.cols[m[3]]||d.cols[0];if(m[1]=="w"){let t="";try{t=dec(m[4]||"").slice(0,60)}catch{}openScan(d,c,t)}else if(d!=OWN)show(d,c)}
 addEventListener("hashchange",route);
 
@@ -860,7 +877,7 @@ tags();sizes();places();drawBag();show(cur);setMode("turn");route();
   const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)wake()});io.observe(cv);wake()}
  else{cv.hidden=true;$("modes").hidden=$("ctl").hidden=true;$("load").hidden=false;$("load").textContent="3D needs WebGL, which is off in this browser. You can still shop below."}
  if(/^#voice/i.test(location.hash))route();
- for(const c of document.querySelectorAll(".card")){const d=D.find(x=>x.id==c.dataset.id);snap(c.querySelector("canvas"),d.id,d.cols[0],"front",calmer(d.g));await new Promise(r=>setTimeout(r,16))}
+ const pics=async()=>{for(const c of document.querySelectorAll(".card")){const d=D.find(x=>x.id==c.dataset.id);if(!d||!c.isConnected)continue;snap(c.querySelector("canvas"),d.id,d.cols[0],"front",calmer(d.g));await new Promise(r=>setTimeout(r,16))}};const mine2=addOwn().catch(e=>console.warn(e));await pics();if(await mine2)await pics();
  setWords($("txt").value,"txt");snap($("dc"),"camel","White","front");drawCode();if(scanD)drawScan(...scanD);spy();
 })();
 }
