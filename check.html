@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Connection check, Fiftywash</title>
+<style>:root{color-scheme:light dark}body{font:18px/1.5 system-ui,sans-serif;max-width:620px;margin:auto;padding:24px 18px}h1{font-size:28px;margin:0 0 6px}li{padding:10px 0;border-bottom:1px solid #8885;display:flex;gap:16px;justify-content:space-between}ul{list-style:none;padding:0}b{white-space:nowrap}#r{font-weight:700;font-size:20px}</style></head>
+<body><h1>Can live voices work on this internet?</h1><p>Open this on the laptop and on a phone. One "Works" that both have in common is enough.</p><p id="r" role="status">Checking</p><ul id="l"></ul>
+<script src="peerjs.min.js?v=4"></script><script src="mqtt.min.js?v=5"></script><script src="relay.js?v=6"></script>
+<script>
+const l=document.getElementById("l"),row=t=>{const i=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b");a.textContent=t;b.textContent="Checking";i.append(a,b);l.append(i);return b};let good=0,left=0;
+const test=(t,f)=>{left++;const b=row(t);Promise.race([f(),new Promise((_,n)=>setTimeout(()=>n("No answer"),15000))]).then(()=>{good++;b.textContent="Works"},e=>{b.textContent=typeof e=="string"?e:"Blocked"}).finally(()=>{left--;r.textContent=good?`${good} road${good>1?"s":""} open`+(left?", still checking":""):left?"Checking":"Nothing open here. Use mobile data, or a saved voice."})};const r=document.getElementById("r");
+for(const u of RELAY.ROADS)test(new URL(u).host,()=>new Promise((y,n)=>{const c=mqtt.connect(u,{...RELAY.LOGIN(u),clientId:"fw-"+Math.random().toString(16).slice(2),reconnectPeriod:0,connectTimeout:12000}),t="fiftywash/check/"+Math.random().toString(16).slice(2);c.on("connect",()=>c.subscribe(t,{qos:1},()=>c.publish(t,new Uint8Array(48000),{qos:1})));c.on("message",(_,m)=>{if(m.length==48000){y();c.end(true)}});c.on("error",()=>n("Blocked"));c.on("close",()=>n("Blocked"))}));
+test("Straight across, device to device",()=>new Promise((y,n)=>{const a=new Peer(),b=new Peer();a.on("open",i=>{const go=()=>{const c=b.connect(i);c.on("open",()=>c.send("hi"))};b.open?go():b.on("open",go)});a.on("connection",c=>c.on("data",y));a.on("error",n);b.on("error",n)}));
+</script></body></html>
