@@ -20,6 +20,7 @@ It is a plain website. There is nothing to build or install: open `index.html` t
 | Designs, names and prices | `index.html` | `const D=[` |
 | Shirt colours and maker's codes | `index.html` | `const STOCK=` |
 | Sizes in cm | `index.html` | `const SZ=` |
+| Lettering and ready words in English, Arabic and Hindi | `index.html` | `LANG={` |
 
 To edit on GitHub: open the file, press the pencil, change the line, press **Commit changes**.
 
@@ -40,6 +41,8 @@ Everything in these files can be read by anyone who opens the website. Never put
 - `tee.js` the shirt's shape, made by `tools/`
 - `pose.js`, `outline.js` find the shoulders and the outline in a photo. They run in the visitor's browser and the photo is never uploaded
 - `qr.js` draws the scan codes
+- `voice.js` records a voice or opens a voice note and draws it as a print. The sound stays in the visitor's browser and is not sent with the order
+- `voice.html` the first voice demo, on its own page
 - `tools/` how the shirt shape was made: `mesh.py` cuts the pattern, `sim.c` drapes it, `pack.py` writes `tee.js`
 
 ## AI drawing while testing
