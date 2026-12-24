@@ -21,7 +21,7 @@ function build3D(cv){
  const c0=new Float32Array(m*3),cp=new Float32Array(m*3),cv_=new Float32Array(m*3),cq=new Float32Array(m*3),hold=new Float32Array(m),pull=new Float32Array(m);
  ids.forEach((v,i)=>{const y=PY[v],x=Math.abs(PX[v]),arm=x>27?1:0;hold[i]=y>-9&&!arm?1500:arm?170:cl(1500*Math.exp((y+9)/7.5),13,1500)});
  /* materials */
- const U={col:{value:new T.Color()},mel:{value:0},tex:{value:null},rect:{value:new T.Vector4()},side:{value:1},wash:{value:0},meth:{value:0},split:{value:-1},night:{value:0},glow:{value:0},warm:{value:0},ground:{value:new T.Color("#ffc21a")},skin:{value:new T.Color("#c99a78")},tint:{value:new T.Vector3(1,1,1)},worn:{value:0},qon:{value:0},qtex:{value:null},qr:{value:new T.Vector4()},qsd:{value:1},non:{value:0},ntex:{value:null},nr:{value:new T.Vector4()},nsd:{value:1},sel:{value:new T.Vector4()},ssd:{value:0},sm:{value:null},sM:{value:new T.Matrix4()}};
+ const U={col:{value:new T.Color()},mel:{value:0},tex:{value:null},rect:{value:new T.Vector4()},side:{value:1},wash:{value:0},meth:{value:0},split:{value:-1},night:{value:0},glow:{value:0},warm:{value:0},ground:{value:new T.Color("#ffc21a")},skin:{value:new T.Color("#c99a78")},tint:{value:new T.Vector3(1,1,1)},worn:{value:0},qon:{value:0},qtex:{value:null},qr:{value:new T.Vector4()},qsd:{value:1},non:{value:0},ntex:{value:null},nr:{value:new T.Vector4()},nsd:{value:1},ton:{value:0},ttex:{value:null},tr:{value:new T.Vector4()},tsd:{value:-1},sel:{value:new T.Vector4()},ssd:{value:0},sm:{value:null},sM:{value:new T.Matrix4()}};
  const LD=new T.Vector3(-.62,.72,.95).normalize();
  const vary=`varying vec3 vP,vN,vW;varying float vA,vK,vD;varying vec2 vU;varying vec4 vS;`;
  const vert=`attribute float ao,part,sd;attribute vec2 pt;uniform mat4 sM;${vary}void main(){vP=vec3(pt,0.);vA=ao;vK=part;vD=sd;vU=uv;vec4 q=modelMatrix*vec4(position,1.);vW=q.xyz;vN=mat3(modelMatrix)*normal;vS=sM*vec4(vW+normalize(vN)*.012,1.);gl_Position=projectionMatrix*viewMatrix*q;}`;
@@ -37,7 +37,7 @@ function build3D(cv){
   return o;}
  vec3 film(vec3 c){c=max(c*tint,0.);vec3 h=1.-exp(-(c-.72)*2.6);c=mix(c,.72+.28*h,step(.72,c));return pow(c,vec3(1./2.2));}`;
  const mat=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,extensions:{derivatives:true},vertexShader:vert,fragmentShader:lit+`
- uniform vec3 col;uniform sampler2D tex;uniform vec4 rect;uniform sampler2D qtex,ntex;uniform vec4 qr,nr,sel;uniform float qon,qsd,non,nsd,ssd;uniform float worn,side,wash,meth,split,glow,mel;
+ uniform vec3 col;uniform sampler2D tex;uniform vec4 rect;uniform sampler2D qtex,ntex,ttex;uniform vec4 qr,nr,sel,tr;uniform float qon,qsd,non,nsd,ssd,ton,tsd;uniform float worn,side,wash,meth,split,glow,mel;
  float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
  float cr(vec2 p){return ns(p*5.)*.55+ns(p*13.+7.)*.28+ns(p*31.)*.10;}
  float stitch(float d,float t){float w=max(fwidth(d),.0020);return (1.-smoothstep(w*.6,w*1.4,abs(d)))*smoothstep(.12,.28,fract(t*62.))*smoothstep(.97,.82,fract(t*62.));}
@@ -60,7 +60,8 @@ function build3D(cv){
   if(shirt&&!in_&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.&&vD*side>.02){al=t.a;ink=pow(t.rgb/max(t.a,.001),vec3(2.2));
    float crk=abs(ns(vP.xy*26.+ns(vP.xy*11.)*3.)-.5)*2.,cw=meth<.5?.05:meth<1.5?.11:0.;al*=mix(1.,smoothstep(0.,.05,crk-cw*W),step(.02,W*cw*9.));
    float wear=meth<.5?.16:meth<1.5?.20:.42;al*=1.-W*wear*(.6+.8*ns(k*70.));ink=mix(ink,vec3(dot(ink,vec3(.33))),W*wear*.5);}
-  if(shirt&&!in_){vec2 w=loc(nr,nsd);vec4 q=texture2D(ntex,w)*non*in1(w)*step(.02,vD*nsd);vec3 nk=pow(q.rgb/max(q.a,.001),vec3(2.2));q.a*=1.-W*.2*(.6+.8*ns(k*70.));c=mix(c,nk,q.a);ink=mix(ink,nk,q.a);al=max(al,q.a);
+  if(shirt&&!in_){vec2 w=loc(tr,tsd);vec4 q=texture2D(ttex,w)*ton*in1(w)*step(.02,vD*tsd);vec3 nk=pow(q.rgb/max(q.a,.001),vec3(2.2));q.a*=1.-W*.2*(.6+.8*ns(k*70.));c=mix(c,nk,q.a);ink=mix(ink,nk,q.a);al=max(al,q.a);
+   w=loc(nr,nsd);q=texture2D(ntex,w)*non*in1(w)*step(.02,vD*nsd);nk=pow(q.rgb/max(q.a,.001),vec3(2.2));q.a*=1.-W*.2*(.6+.8*ns(k*70.));c=mix(c,nk,q.a);ink=mix(ink,nk,q.a);al=max(al,q.a);
    w=loc(qr,qsd);q=texture2D(qtex,w)*qon*in1(w)*step(.02,vD*qsd);nk=pow(q.rgb/max(q.a,.001),vec3(2.2));c=mix(c,nk,q.a);ink=mix(ink,nk,q.a);al=max(al,q.a);}
   float flatInk=meth>1.5?.35:.72;c=mix(c,ink,al*(1.-near*(1.-hgt)*(meth>1.5?.45:.12)));
   c*=mix(1.,.38+.74*hgt,near*(1.-al*flatInk));
@@ -107,9 +108,9 @@ function build3D(cv){
  const sT=new T.WebGLRenderTarget(1024,1024,{minFilter:T.NearestFilter,magFilter:T.NearestFilter}),sC=new T.OrthographicCamera(-1.6,1.6,1.6,-1.6,.5,8),dm=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});U.sm.value=sT.texture;sC.position.copy(LD).multiplyScalar(4);sC.lookAt(0,0,0);sC.updateMatrixWorld();U.sM.value.multiplyMatrices(sC.projectionMatrix,sC.matrixWorldInverse);
  const mkTex=id=>{const t=new T.CanvasTexture(sheet(id));t.premultiplyAlpha=true;t.anisotropy=8;return t};
  /* every layer sits on the flat pattern in cm: x from the middle, y down from the shoulder, h half its width, a degrees, s 1 front or -1 back */
- const LAY={print:["rect","side"],name:["nr","nsd"],code:["qr","qsd"],sel:["sel","ssd"]},layer=(k,l)=>{const[a,b]=LAY[k];if(!l)return U[b].value=0;U[a].value.set(l.x/36,1+l.y/36,l.h/36,l.a/57.2958);U[b].value=l.s};
+ const LAY={print:["rect","side"],name:["nr","nsd"],code:["qr","qsd"],two:["tr","tsd"],sel:["sel","ssd"]},layer=(k,l)=>{const[a,b]=LAY[k];if(!l)return U[b].value=0;U[a].value.set(l.x/36,1+l.y/36,l.h/36,l.a/57.2958);U[b].value=l.s};
  const PL={front:{x:0,y:-27.9,h:13.5,a:0,s:1},chest:{x:9.7,y:-19.1,h:4.1,a:0,s:1},back:{x:0,y:-23,h:14.4,a:0,s:-1}},place=p=>layer("print",PL[p]);
- const sheet2=(on,tx)=>canvas=>{U[tx].value?.dispose();U[tx].value=null;U[on].value=canvas?1:0;if(!canvas)return;const t=new T.CanvasTexture(canvas);t.premultiplyAlpha=true;t.anisotropy=8;U[tx].value=t},code=sheet2("qon","qtex"),name=sheet2("non","ntex");
+ const sheet2=(on,tx)=>canvas=>{U[tx].value?.dispose();U[tx].value=null;U[on].value=canvas?1:0;if(!canvas)return;const t=new T.CanvasTexture(canvas);t.premultiplyAlpha=true;t.anisotropy=8;U[tx].value=t},code=sheet2("qon","qtex"),name=sheet2("non","ntex"),two=sheet2("ton","ttex");
  const S={yaw:-.35,ty:-.35,pitch:.02,tp:.02,tgt:new T.Vector3(),tt:new T.Vector3(),dist:5,td:5,fit:5,grab:false,to:new T.Vector3(),move:0};
  /* shape for a size: how roomy it is against the body, and how long */
  const bp0=bp.slice(),JX=17.6,JY=-8.2;
@@ -153,13 +154,16 @@ function build3D(cv){
  function paint(){sc.updateMatrixWorld();const b=bo.visible;sc.overrideMaterial=dm;re.setRenderTarget(sT);re.setClearColor(0xffffff,1);re.clear();re.render(sc,sC);re.setRenderTarget(null);re.setClearColor(0,0);sc.overrideMaterial=null;re.render(sc,cam)}
  const AN=new T.Vector3(0,1+JY/36,-.02);
  function onPhoto(on){U.worn.value=on?1:0;bmat.colorWrite=!on;bmat.transparent=!on;bo.renderOrder=on?-1:0;bmat.needsUpdate=true;S.photo=on?S.photo||{x:0,y:0,sx:1,sy:1,roll:0}:null;shape="";bo.visible=!on;if(!on)grp.position.set(0,0,0)}
- function draw(){cam.position.set(S.tgt.x,S.tgt.y,S.tgt.z+S.dist);cam.lookAt(S.tgt);grp.rotation.set(S.pitch,S.yaw,S.photo?S.photo.roll:0);if(S.photo){const f=S.photo;grp.scale.set(f.sx,f.sy,f.sx);const v=AN.clone().multiply(grp.scale).applyEuler(grp.rotation);grp.position.set(f.x-v.x,f.y-v.y,0)}paint()}
- function shot(out,tex,place_="front",yaw=-.3,back,ground){const pose=cp.slice();cp.set(c0);write();const w=out.width,keep=["qon","non","ssd","worn","mel","tex","side","wash","split","night","warm","meth"].map(k=>[k,U[k].value]),rc=U.rect.value.clone(),gc=U.ground.value.clone(),b=bo.visible,sg=grp.scale.clone(),py=grp.position.clone(),tn=U.tint.value.clone(),as=cam.aspect;U.tint.value.set(1,1,1);
-  const live=place_=="live";U.tex.value=tex;U.ssd.value=0;if(!live)U.qon.value=U.non.value=0;U.worn.value=U.wash.value=U.night.value=U.warm.value=U.meth.value=0;U.split.value=-1;U.mel.value=shot.mel||0;const cc=U.col.value.clone();U.col.value.setStyle(shot.col);U.ground.value.setStyle(ground||"#ffffff");bo.visible=false;grp.scale.set(1,1,1);grp.position.set(0,0,0);if(!live)place(place_);
+ /* front and back side by side: the same shirt drawn twice, each in its own half */
+ const lens=a=>{if(cam.aspect!=a){cam.aspect=a;cam.updateProjectionMatrix()}},pose=i=>{const r=cv.getBoundingClientRect(),a=r.width/2/r.height;lens(a);cam.position.set(0,-.05,Math.max(1.22/HF,.97/HF/a));cam.lookAt(0,-.05,0);grp.rotation.set(.02,i?Math.PI:0,0)};
+ function pair(){const v=re.getSize(new T.Vector2()),w=v.x/2;re.setScissorTest(true);for(const i of[0,1]){pose(i);re.setViewport(i*w,0,w,v.y);re.setScissor(i*w,0,w,v.y);paint()}re.setScissorTest(false);re.setViewport(0,0,v.x,v.y)}
+ function draw(){if(S.duo&&!S.photo)return pair();{const r=cv.getBoundingClientRect();if(r.height)lens(r.width/r.height)}cam.position.set(S.tgt.x,S.tgt.y,S.tgt.z+S.dist);cam.lookAt(S.tgt);grp.rotation.set(S.pitch,S.yaw,S.photo?S.photo.roll:0);if(S.photo){const f=S.photo;grp.scale.set(f.sx,f.sy,f.sx);const v=AN.clone().multiply(grp.scale).applyEuler(grp.rotation);grp.position.set(f.x-v.x,f.y-v.y,0)}paint()}
+ function shot(out,tex,place_="front",yaw=-.3,back,ground){const pose=cp.slice();cp.set(c0);write();const w=out.width,keep=["qon","non","ton","ssd","worn","mel","tex","side","wash","split","night","warm","meth"].map(k=>[k,U[k].value]),rc=U.rect.value.clone(),gc=U.ground.value.clone(),b=bo.visible,sg=grp.scale.clone(),py=grp.position.clone(),tn=U.tint.value.clone(),as=cam.aspect;U.tint.value.set(1,1,1);
+  const live=place_=="live";U.tex.value=tex;U.ssd.value=0;if(!live)U.qon.value=U.non.value=U.ton.value=0;U.worn.value=U.wash.value=U.night.value=U.warm.value=U.meth.value=0;U.split.value=-1;U.mel.value=shot.mel||0;const cc=U.col.value.clone();U.col.value.setStyle(shot.col);U.ground.value.setStyle(ground||"#ffffff");bo.visible=false;grp.scale.set(1,1,1);grp.position.set(0,0,0);if(!live)place(place_);
   re.setPixelRatio(1);re.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix();cam.position.set(0,-.05,1.22/HF);cam.lookAt(0,-.05,0);grp.rotation.set(.03,place_=="back"||live&&U.side.value<0?Math.PI+yaw:yaw,0);paint();
   const c=out.getContext("2d");if(back){c.fillStyle=back;c.fillRect(0,0,w,w)}else c.clearRect(0,0,w,w);c.drawImage(re.domElement,0,0,w,w);
   for(const[k,v]of keep)U[k].value=v;U.col.value.copy(cc);U.rect.value.copy(rc);U.ground.value.copy(gc);bo.visible=b;grp.scale.copy(sg);grp.position.copy(py);U.tint.value.copy(tn);cam.aspect=as;cp.set(pose);write();size();draw()}
- const ray=new T.Raycaster(),hit=e=>{const r=cv.getBoundingClientRect();grp.updateMatrixWorld();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);return ray.intersectObject(me)[0]};
+ const ray=new T.Raycaster(),hit=e=>{const r=cv.getBoundingClientRect();let X=(e.clientX-r.left)/r.width;if(S.duo&&!S.photo){const i=X<.5?0:1;pose(i);cam.updateMatrixWorld();X=X*2-i}grp.updateMatrixWorld();ray.setFromCamera(new T.Vector2(X*2-1,1-(e.clientY-r.top)/r.height*2),cam);return ray.intersectObject(me)[0]};
  fit(1.128,74);still();
- return{layer,PL,name,side,hands,code,points,warp,onPhoto,U,S,re,grp,bo,HF,size,draw,shot,mkTex,place,hit,cloth,still,pin,spot,fit,T}
+ return{layer,PL,two,name,side,hands,code,points,warp,onPhoto,U,S,re,grp,bo,HF,size,draw,shot,mkTex,place,hit,cloth,still,pin,spot,fit,T}
 }
