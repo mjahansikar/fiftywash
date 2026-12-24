@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiftywash voice shirt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&family=Mukta:wght@400;600;700&display=swap">
+<style>
+/* One turquoise room, one white shirt. The voice is the only thing that moves. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1020);--ink:light-dark(#22122b,#fbeff6);--soft:light-dark(#6b5a74,#c3b0cb);--line:light-dark(#e6dbe9,#43324c);--pane:light-dark(#fff,#261830);--rani:#d3125f;--g:#45c8c1;--dark:#22122b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rani);outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{max-width:1240px;margin:auto;padding:14px max(3vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 390px;column-gap:32px;align-items:start}
+header{grid-column:1/-1;color:var(--dark);display:flex;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:8px}
+header b{font:400 32px/1.2 Modak,"Baloo 2",sans-serif}
+h1{font-size:clamp(28px,3.6vw,44px)}
+#cv{display:block;width:100%;height:clamp(420px,78vh,760px);touch-action:pan-y;cursor:grab}#cv:active{cursor:grabbing}
+.stage{position:relative}.turn{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:8px}
+.turn button{min-height:44px;border:0;border-radius:12px;padding:4px 18px;font-weight:700;background:#fffc;color:var(--dark)}.turn button[aria-pressed=true]{background:var(--dark);color:#fff}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dark);font-weight:700}
+.panel{background:var(--pane);border-radius:22px;padding:22px;display:grid;gap:18px}
+#rec{width:100%;min-height:84px;border:0;border-radius:18px;background:var(--rani);color:#fff;font:800 24px/1.1 "Baloo 2",Mukta,sans-serif;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden}
+#rec:hover{background:#b00c4d}#rec i{width:20px;height:20px;border-radius:50%;background:#fff;flex:none}#rec.on i{border-radius:4px}
+#rec u{position:absolute;left:0;bottom:0;height:6px;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+.btn{min-height:48px;border:2px solid var(--line);background:none;border-radius:14px;padding:8px 14px;font-weight:700;text-align:center;cursor:pointer;display:grid;place-items:center}.btn:hover{border-color:var(--ink)}
+.btn:has(input:focus-visible){outline:3px solid var(--rani);outline-offset:3px}
+.dk{background:var(--ink);border-color:var(--ink);color:var(--bg);width:100%}
+#st{color:var(--soft);font-size:16px;min-height:1.5em}#st.err{color:light-dark(#b3063a,#ff9dbb);font-weight:600}
+.lab{font-weight:700;margin:0 0 6px;display:block}
+#words{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:none;padding:6px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;border:2px solid var(--line);background:none;border-radius:12px;padding:4px 14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sw button{width:44px;height:44px;padding:0;border-radius:50%;background:var(--c)!important;border:2px solid #0004}.sw button[aria-pressed=true]{border:3px solid var(--rani);box-shadow:inset 0 0 0 4px var(--pane)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fine{font-size:15px;color:var(--soft)}
+dialog{border:10px solid #17101c;border-radius:40px;padding:0;width:min(340px,92vw);background:#fff;color:#22122b;color-scheme:light}dialog::backdrop{background:#22122bcc}
+.ph{padding:30px 22px 24px;display:grid;gap:16px;text-align:center;justify-items:center}.ph h2{font-size:28px;overflow-wrap:anywhere}.ph canvas{width:100%;aspect-ratio:2/1}
+#pp{width:84px;height:84px;border-radius:50%;border:0;background:var(--rani);display:grid;place-items:center}#pp svg{width:36px;fill:#fff}
+#shut{min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);row-gap:12px}#cv{height:clamp(320px,50vh,520px)}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Fiftywash</b><h1>Wear someone's voice</h1></header>
+<div class="stage"><canvas id="cv" tabindex="0" role="img" aria-label="The shirt in 3D with your voice printed on it. Drag, or use the left and right arrow keys, to turn it."></canvas><div id="load">Sewing the shirt</div>
+<div class="turn"><button id="vF" aria-pressed="true">Front</button><button id="vB" aria-pressed="false">Back</button></div></div>
+<section class="panel" aria-label="Make the shirt">
+ <button id="rec"><i></i><span id="rt">Record your voice</span><u id="rb"></u></button>
+ <p id="st" role="status">You see a sample tune on the shirt now. Record up to 15 seconds to replace it.</p>
+ <div class="row"><button class="btn" id="play">Play</button><label class="btn">Use a voice note<input type="file" id="file" class="vh" accept="audio/*,video/*,.opus,.ogg,.m4a"></label></div>
+ <div><label class="lab" for="words">Words under the voice</label><input id="words" maxlength="30" value="Happy birthday, beta" autocomplete="off"></div>
+ <div><span class="lab" id="l1">Shape</span><div class="chips" id="shape" role="group" aria-labelledby="l1"></div></div>
+ <div class="two"><div><span class="lab" id="l2">Print colour</span><div class="chips sw" id="inks" role="group" aria-labelledby="l2"></div></div>
+ <div><span class="lab" id="l3">Shirt</span><div class="chips sw" id="cols" role="group" aria-labelledby="l3"></div></div></div>
+ <button class="btn dk" id="scan">See what a scan opens</button>
+ <p class="fine">Demo. Your voice stays in this tab and is gone when you close it. The code on the back opens the shop for now. It will play the voice once the shop has its own server.</p>
+</section>
+</main>
+<dialog id="dlg" aria-labelledby="dw"><div class="ph"><p class="fine">On the phone of whoever scans the shirt</p><h2 id="dw"></h2><canvas id="dc" width="600" height="300" aria-hidden="true"></canvas><button id="pp" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pi" d="M7 4v16l13-8z"/></svg></button><button id="shut">Close</button></div></dialog>
+
+<script src="shop-data.js"></script>
+<script src="qr.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="tee.js"></script>
+<script src="shirt.js"></script>
+<script>
+const $=i=>document.getElementById(i),cv=$("cv"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,MAX=15;
+const STOCK={White:{hex:"#f8f7f5"},Black:{hex:"#1d1d20"},Navy:{hex:"#1f2a45"},"Sport Grey":{hex:"#b4b6b9",mel:1}};
+const INK={Pink:"#d3125f",Black:"#22122b",White:"#ffffff",Mango:"#ffb31a",Turquoise:"#12a39b"},BAD={White:["White"],Black:["Black"],Navy:["Black"],"Sport Grey":["White"]};
+let shirt="White",ink="Pink",shape="Bars",wave=null,live=null,from=-1,tex=null;
+
+/* ---------- the voice: levels, and sound ---------- */
+let AC=null,buf=null,node=null,t0=0;const ac=()=>{AC??=new(self.AudioContext||self.webkitAudioContext)();if(AC.state!="running")AC.resume();return AC};
+function say(t,bad){$("st").textContent=t;$("st").className=bad?"err":""}
+/* loudness of n equal slices, 0..1 */
+function levels(d,n){const o=[];for(let i=0;i<n;i++){const a=Math.floor(i*d.length/n),b=Math.floor((i+1)*d.length/n);let s=0;for(let j=a;j<b;j+=4)s+=d[j]*d[j];o.push(Math.sqrt(s/Math.max(1,(b-a)/4)))}const m=Math.max(...o,1e-6);return o.map(v=>Math.max(.05,(v/m)**.75))}
+/* cuts the silence at both ends, keeps 15 seconds, evens out the loudness */
+function tidy(b){const r=b.sampleRate,d=b.getChannelData(0),w=Math.floor(r*.05),L=[];for(let i=0;i+w<=d.length;i+=w){let s=0;for(let j=i;j<i+w;j++)s+=d[j]*d[j];L.push(Math.sqrt(s/w))}
+ const top=Math.max(0,...L);if(top<.003)return null;let a=L.findIndex(v=>v>top*.08),z=L.length-1;while(z>a&&L[z]<=top*.08)z--;a=Math.max(0,a-2)*w;z=Math.min(d.length,(z+4)*w,a+MAX*r);
+ const x=d.slice(a,z);let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));const g=Math.min(12,.9/pk),f=Math.min(x.length/2,r*.02);for(let i=0;i<x.length;i++)x[i]*=g*Math.min(1,i/f,(x.length-i)/f);const o=ac().createBuffer(1,x.length,r);o.copyToChannel(x,0);return o}
+function use(b){buf=b;wave=b.getChannelData(0);print()}
+/* the sample: "Happy birthday" (public domain tune), hummed by a few sine waves */
+function hum(){const r=22050,N=[[67,.4],[67,.25],[69,.6],[67,.6],[72,.6],[71,1],[67,.4],[67,.25],[69,.6],[67,.6],[74,.6],[72,1.1]],d=new Float32Array(r*7.4);let t=.05;N.forEach(([m,l],k)=>{const f=440*2**((m-81)/12),a=[.45,.3,.7,.5,.95,.6,.35,.25,.6,.45,1,.8][k];for(let i=0;i<l*r;i++){const s=i/r,e=Math.min(1,s/.05)*Math.min(1,(l-s)/.12)*(1-.45*s/l)*a,p=6.2832*f*s+.05*Math.sin(s*34);d[Math.floor(t*r)+i]+=e*.3*(Math.sin(p)+.5*Math.sin(2*p)+.22*Math.sin(3*p))}t+=l});return{d,r}}
+function stop(){if(node){node.onended=null;try{node.stop()}catch(e){}node=null}from=-1;$("play").textContent="Play";$("pp").setAttribute("aria-label","Play");$("pi").setAttribute("d","M7 4v16l13-8z");print()}
+function play(){if(node)return stop();if(rec)return;const c=ac();if(!buf){const h=hum();buf=c.createBuffer(1,h.d.length,h.r);buf.copyToChannel(h.d,0)}node=c.createBufferSource();node.buffer=buf;node.connect(c.destination);node.onended=stop;node.start();t0=c.currentTime;from=0;$("play").textContent="Stop";$("pp").setAttribute("aria-label","Stop");$("pi").setAttribute("d","M6 5h12v14H6z");wake()}
+
+/* ---------- recording ---------- */
+let rec=null,busy=false;
+async function record(){if(rec){rec.stop();return}if(busy)return;stop();const c=ac();let s;busy=true;
+ try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){busy=false;say(e.name=="NotFoundError"?"No microphone found. Use a voice note from your phone instead.":"The microphone is not open for this page. Allow it and press record again, or use a voice note.",1);return}
+ busy=false;const an=c.createAnalyser(),src=c.createMediaStreamSource(s),d=new Float32Array(1024),bits=[];an.fftSize=1024;src.connect(an);live=[];
+ try{rec=new MediaRecorder(s)}catch(e){s.getTracks().forEach(t=>t.stop());live=null;say("This browser can't record. Use a voice note instead.",1);return}
+ const t=performance.now();$("rec").classList.add("on");say("Recording. Watch the shirt while you speak.");turn(0);
+ const iv=setInterval(()=>{const q=(performance.now()-t)/1000;an.getFloatTimeDomainData(d);let e=0;for(const v of d)e+=v*v;live.push(Math.sqrt(e/1024));$("rt").textContent=`Stop, ${Math.min(MAX,q).toFixed(0)} of ${MAX} seconds`;$("rb").style.transform=`scaleX(${Math.min(1,q/MAX)})`;print();if(q>=MAX&&rec?.state=="recording")rec.stop()},70);
+ rec.ondataavailable=e=>bits.push(e.data);
+ rec.onstop=async()=>{clearInterval(iv);s.getTracks().forEach(t=>t.stop());src.disconnect();const type=rec.mimeType;rec=null;live=null;$("rec").classList.remove("on");$("rt").textContent="Record again";$("rb").style.transform="";await load(new Blob(bits,{type}),"Your voice is on the shirt. Press play to hear it.");print()};
+ rec.start()}
+async function load(blob,ok){try{const b=tidy(await ac().decodeAudioData(await blob.arrayBuffer()));if(!b){say("That was silent. Hold the phone closer and try again.",1);return}use(b);say(ok)}catch(e){say("This sound could not be opened here. Try recording, or an MP3 or M4A file.",1)}}
+
+/* ---------- drawing the voice ---------- */
+/* pos 0..1 colours the part already heard; -1 draws all of it in full */
+function drawWave(x,W,H,col,pos){const c=$c=>x.fillStyle=$c,N={Bars:34,Ribbon:70,Ring:80,Heart:33}[shape];let v;
+ if(live){const m=Math.max(.02,...live),k=live.slice(-N);v=[...Array(N-k.length).fill(.05),...k.map(q=>Math.max(.05,(q/m)**.75))]}else v=levels(wave,N);
+ const on=i=>x.globalAlpha=pos<0||i/N<=pos?1:.28;c(col);x.strokeStyle=col;x.lineCap="round";const mx=W/2,my=H/2;
+ if(shape=="Bars"){const s=W/N;v.forEach((q,i)=>{const h=Math.max(s*.55,q*H*.96);on(i);x.beginPath();x.roundRect(i*s+s*.2,my-h/2,s*.6,h,s*.3);x.fill()})}
+ else if(shape=="Ribbon"){const P=v.map((q,i)=>[i*W/(N-1),Math.max(2,q*H*.48*Math.min(1,(i+1)/4,(N-i)/4))]),path=()=>{x.beginPath();x.moveTo(0,my);for(let i=1;i<N;i++){const[a,b]=P[i-1],[d,e]=P[i];x.quadraticCurveTo(a,my-b,(a+d)/2,my-(b+e)/2)}x.lineTo(W,my);for(let i=N-1;i>0;i--){const[a,b]=P[i],[d,e]=P[i-1];x.quadraticCurveTo(a,my+b*.8,(a+d)/2,my+(b+e)*.4)}x.closePath()};
+  x.save();if(pos>=0){x.globalAlpha=.28;path();x.fill();x.beginPath();x.rect(0,0,W*pos,H);x.clip()}x.globalAlpha=1;path();x.fill();x.restore()}
+ else if(shape=="Ring"){const R=Math.min(W,H)*.5,r=R*.5;x.lineWidth=r*.045;v.forEach((q,i)=>{const a=i/N*6.2832-1.5708,e=r+q*(R-r)*.96;on(i);x.beginPath();x.moveTo(mx+Math.cos(a)*r,my+Math.sin(a)*r);x.lineTo(mx+Math.cos(a)*e,my+Math.sin(a)*e);x.stroke()})}
+ else{/* the bars are cut to the outline of a heart, and the voice moves its lower and upper edges */
+  const S=Math.min(W,H*1.08),s=S/N,h2=S*.46;v.forEach((q,i)=>{const u=((i+.5)/N*2-1)*1.1,k=Math.max(0,1.21-u*u),A=Math.cbrt(u*u),g=.62+.38*q,up=(A*.72+Math.sqrt(k))*.62*g,dn=(Math.sqrt(k)-A*.72)*.86*g,top=my+S*.02-up*h2,bot=my+S*.02+Math.max(dn*h2,-up*h2+s);on(i);x.beginPath();x.roundRect(mx-S/2+i*s+s*.18,top,s*.64,Math.max(s*.64,bot-top),s*.32);x.fill()})}
+ x.globalAlpha=1}
+const K=document.createElement("canvas");K.width=K.height=1024;const ART={},sheet=()=>K;
+function print(){const x=K.getContext("2d"),big=shape=="Ring"||shape=="Heart",t=$("words").value.trim(),C=ink=="Pink"&&(shirt=="Black"||shirt=="Navy")?"#ff4f93":INK[ink],H=big?690:360,y=big?40:210;x.clearRect(0,0,1024,1024);x.save();x.translate(big?52:42,y);drawWave(x,big?920:940,H,C,from);x.restore();
+ if(t){x.fillStyle=C;x.textAlign="center";x.textBaseline="middle";let z=big?92:88;do x.font=`800 ${z}px "Baloo 2",Mukta,sans-serif`;while(x.measureText(t).width>940&&(z-=3)>20);x.fillText(t,512,y+H+(big?95:90))}
+ if(tex)tex.needsUpdate=true;if($("dlg").open)phone();wake()}
+function phone(){const c=$("dc"),x=c.getContext("2d");x.clearRect(0,0,600,300);x.save();x.translate(10,10);drawWave(x,580,280,INK.Pink,from<0?1:from);x.restore()}
+function code(){const q=qrcode(0,"M");q.addData(SITE,"Byte");q.make();const n=q.getModuleCount(),p=14,k=document.createElement("canvas");k.width=k.height=(n+4)*p;const x=k.getContext("2d");x.fillStyle="#fff";x.beginPath();x.roundRect(0,0,k.width,k.width,p*2);x.fill();x.fillStyle="#17101c";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+2)*p,(r+2)*p,p,p);return k}
+
+/* ---------- the shirt ---------- */
+let raf=0,last=0,awake=0,idle=0,px=0,py=0,drag=false,vis=true;
+function wake(){idle=0;awake=performance.now();if(!raf&&G3&&vis){last=awake;raf=requestAnimationFrame(tick)}}
+function tick(t){raf=0;if(!vis||!G3)return;const dt=Math.min(.033,(t-last)/1000||.016);last=t;const S=G3.S,e=calm?1:1-Math.exp(-dt*6),y0=S.yaw;
+ if(node){const p=(AC.currentTime-t0)/buf.duration;if(Math.abs(p-from)>.012){from=Math.min(1,p);print()}}
+ S.yaw+=(S.ty-S.yaw)*(drag?.4:e);S.pitch+=(S.tp-S.pitch)*e;S.dist+=(S.td-S.dist)*e;
+ /* the cloth flutters with the voice */
+ const loud=live?.length?Math.min(1,live.at(-1)*9):node?levelNow():0,air=calm?0:Math.max(loud*2.6,.8*Math.max(0,1-(t-awake)/6000));if(calm)G3.still();else G3.cloth(dt,S.yaw-y0,air);G3.draw();
+ idle=!node&&!rec&&Math.abs(S.ty-S.yaw)+Math.abs(S.tp-S.pitch)+Math.abs(S.td-S.dist)<.003&&!air&&(calm||S.move<.05)?idle+1:0;if(idle<4)raf=requestAnimationFrame(tick)}
+function levelNow(){const i=Math.floor((AC.currentTime-t0)*buf.sampleRate);let s=0;for(let j=i;j<i+1000&&j<wave.length;j+=5)s+=wave[j]*wave[j];return Math.min(1,Math.sqrt(s/200)*3)}
+function turn(y){if(!G3)return;const S=G3.S;y=y?Math.PI+.12:-.12;S.ty=y+Math.round((S.yaw-y)/6.2832)*6.2832;S.tp=.02;side();wake()}
+function side(){const b=Math.cos(G3.S.ty)<0;$("vF").setAttribute("aria-pressed",!b);$("vB").setAttribute("aria-pressed",b)}
+cv.onpointerdown=e=>{if(e.button)return;drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag||!G3)return;const S=G3.S;S.ty+=(e.clientX-px)*.011;if(e.pointerType=="mouse")S.tp=Math.max(-.3,Math.min(.6,S.tp+(e.clientY-py)*.004));px=e.clientX;py=e.clientY;side();wake()};
+cv.onpointerup=cv.onpointercancel=()=>{drag=false};
+cv.onkeydown=e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];if(d&&G3){e.preventDefault();G3.S.ty+=d;side();wake()}};
+$("vF").onclick=()=>turn(0);$("vB").onclick=()=>turn(1);
+
+/* ---------- choices ---------- */
+function group(id,list,on,f){$(id).innerHTML=list.map(([n,c])=>`<button data-v="${n}" aria-pressed="${n==on}"${c?` style="--c:${c}" aria-label="${n}" title="${n}"`:""}>${c?"":n}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b){for(const o of $(id).children)o.setAttribute("aria-pressed",o==b);f(b.dataset.v)}}}
+function inks(){const L=Object.entries(INK).filter(([k])=>!BAD[shirt].includes(k));if(!L.some(([k])=>k==ink))ink=shirt=="White"||shirt=="Sport Grey"?"Black":"White";group("inks",L,ink,v=>{ink=v;turn(0);print()})}
+function dye(){G3?.U.col.value.setStyle(STOCK[shirt].hex);if(G3)G3.U.mel.value=STOCK[shirt].mel||0;inks();print()}
+group("shape",["Bars","Ribbon","Ring","Heart"].map(n=>[n]),shape,v=>{shape=v;turn(0);print()});
+group("cols",Object.entries(STOCK).map(([k,v])=>[k,v.hex]),shirt,v=>{shirt=v;dye()});
+$("words").oninput=print;$("words").onfocus=()=>turn(0);$("rec").onclick=record;$("play").onclick=()=>{turn(0);play()};
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;stop();say("Opening it");await load(f,"The voice note is on the shirt. Press play to hear it.")};
+$("scan").onclick=()=>{if(rec)return;stop();$("dw").textContent=$("words").value.trim()||"A voice for you";$("dlg").showModal();play();phone()};$("pp").onclick=play;$("shut").onclick=()=>$("dlg").close();$("dlg").onclose=stop;
+
+wave=hum().d;
+(document.fonts?Promise.race([document.fonts.load('800 40px "Baloo 2"'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}):Promise.resolve()).then(()=>{
+ try{G3=build3D(cv)}catch(e){console.warn(e);$("load").textContent="This device can't show the 3D shirt, but recording and the scan view still work.";dye();return}
+ tex=G3.mkTex("v");G3.U.tex.value=tex;G3.U.ground.value.setStyle("#45c8c1");G3.layer("print",{x:0,y:-28,h:15,a:0,s:1});G3.code(code());G3.layer("code",{x:0,y:-29,h:4.2,a:0,s:-1});
+ const fitIt=()=>{G3.size();G3.S.td=G3.S.fit;wake()};G3.size();G3.S.dist=G3.S.td=G3.S.fit;G3.S.yaw=calm?-.12:-1.4;turn(0);dye();$("load").hidden=true;new ResizeObserver(fitIt).observe(cv);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)wake()}).observe(cv)});
+</script>
+</body>
+</html>
