@@ -4,7 +4,7 @@
 const VO=(()=>{
  const MAX=15,SH={Bars:[34,1000,390],Ribbon:[70,1000,390],Ring:[80,1000,1000],Heart:[33,1000,930]};
  let AC=null,buf=null,wave=null,live=null,node=null,t0=0,rec=null,busy=false,iv=0,sample=true;
- const o={shape:"Bars",k:document.createElement("canvas"),onDraw(){},onState(){},say(){}};
+ const o={shape:"Bars",k:document.createElement("canvas"),onDraw(){},onNew(){},onState(){},say(){}};
  const ac=()=>{AC??=new(self.AudioContext||self.webkitAudioContext)();if(AC.state!="running")AC.resume();return AC};
  function levels(d,n){const r=[];for(let i=0;i<n;i++){const a=Math.floor(i*d.length/n),b=Math.floor((i+1)*d.length/n);let s=0;for(let j=a;j<b;j+=4)s+=d[j]*d[j];r.push(Math.sqrt(s/Math.max(1,(b-a)/4)))}const m=Math.max(...r,1e-6);return r.map(v=>Math.max(.05,(v/m)**.75))}
  /* cuts the silence at both ends, keeps 15 seconds, evens out the loudness */
@@ -29,11 +29,16 @@ const VO=(()=>{
  o.loud=()=>{if(live?.length)return Math.min(1,live.at(-1)*9);if(!node)return 0;const i=Math.floor((AC.currentTime-t0)*buf.sampleRate);let s=0;for(let j=i;j<i+1000&&j<wave.length;j+=5)s+=wave[j]*wave[j];return Math.min(1,Math.sqrt(s/200)*3)};
  o.stop=()=>{if(rec){if(rec.state=="recording")rec.stop();return}if(!node)return;node.onended=null;try{node.stop()}catch{}node=null;clearInterval(iv);o.onState();o.onDraw()};
  o.play=()=>{if(rec)return;if(node)return o.stop();const c=ac();if(!buf){const h=hum();buf=c.createBuffer(1,h.d.length,h.r);buf.copyToChannel(h.d,0);wave=buf.getChannelData(0)}node=c.createBufferSource();node.buffer=buf;node.connect(c.destination);node.onended=o.stop;node.start();t0=c.currentTime;iv=setInterval(o.onDraw,60);o.onState()};
- o.load=async(blob,ok)=>{try{const b=tidy(await ac().decodeAudioData(await blob.arrayBuffer()));if(!b)return o.say("That was silent. Hold the phone closer and try again.",1);buf=b;wave=b.getChannelData(0);sample=false;o.say(ok)}catch{o.say("This sound could not be opened here. Try recording, or an MP3 or M4A file.",1)}finally{o.onState();o.onDraw()}};
+ o.load=async(blob,ok)=>{try{const b=tidy(await ac().decodeAudioData(await blob.arrayBuffer()));if(!b){o.say("That was silent. Hold the phone closer and try again.",1);return false}buf=b;wave=b.getChannelData(0);sample=false;o.onNew();o.say(ok)}catch{o.say("This sound could not be opened here. Try recording, or an MP3 or M4A file.",1);return false}finally{o.onState();o.onDraw()}};
  o.record=async()=>{if(rec)return o.stop();if(busy)return;o.stop();const c=ac();let s;busy=true;
   try{s=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){busy=false;return o.say(e.name=="NotFoundError"?"No microphone found. Use a voice note instead.":"The microphone is not open for this page. Allow it and press record again, or use a voice note.",1)}
   busy=false;const end=()=>s.getTracks().forEach(t=>t.stop());let r;try{r=new MediaRecorder(s)}catch{end();return o.say("This browser can't record. Use a voice note instead.",1)}
   const an=c.createAnalyser(),src=c.createMediaStreamSource(s),d=new Float32Array(1024),bits=[],t=performance.now();an.fftSize=1024;src.connect(an);live=[];rec=r;o.t=0;o.onState();
   iv=setInterval(()=>{o.t=Math.min(MAX,(performance.now()-t)/1000);an.getFloatTimeDomainData(d);let e=0;for(const v of d)e+=v*v;live.push(Math.sqrt(e/1024));o.onState();o.onDraw();if(o.t>=MAX&&r.state=="recording")r.stop()},70);
   r.ondataavailable=e=>bits.push(e.data);r.onstop=async()=>{clearInterval(iv);end();src.disconnect();rec=null;live=null;await o.load(new Blob(bits,{type:r.mimeType}),"The voice is on the shirt. Press play to hear it.")};r.start()};
+ /* the sound as a small WAV file every phone can play: one channel, 16 kHz */
+ o.wav=()=>{const src=wave??hum().d,r=buf?buf.sampleRate:22050,R=16000,k=r/R,n=Math.floor(src.length/k),b=new ArrayBuffer(44+2*n),v=new DataView(b),t=(p,x)=>{for(let i=0;i<4;i++)v.setUint8(p+i,x.charCodeAt(i))};t(0,"RIFF");v.setUint32(4,36+2*n,true);t(8,"WAVE");t(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,2*R,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,"data");v.setUint32(40,2*n,true);
+  for(let i=0;i<n;i++){const a=Math.floor(i*k),z=Math.max(a+1,Math.floor((i+1)*k));let s=0;for(let j=a;j<z;j++)s+=src[j]||0;v.setInt16(44+2*i,Math.max(-1,Math.min(1,s/(z-a)))*32767,true)}return b};
+ /* only the picture of a sound, for the page a scan opens */
+ o.picture=async b=>{const C=self.OfflineAudioContext||self.webkitOfflineAudioContext;wave=(await new C(1,1,22050).decodeAudioData(b)).getChannelData(0)};
  o.MAX=MAX;o.shapes=Object.keys(SH);return o})();

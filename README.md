@@ -42,8 +42,19 @@ Everything in these files can be read by anyone who opens the website. Never put
 - `pose.js`, `outline.js` find the shoulders and the outline in a photo. They run in the visitor's browser and the photo is never uploaded
 - `qr.js` draws the scan codes
 - `voice.js` records a voice or opens a voice note and draws it as a print. The sound stays in the visitor's browser and is not sent with the order
+- `v.html` the page a voice code opens. `live.js` sends a new voice straight from the shop's page to the phone that scanned, while that page stays open
+- `voices/` finished voices that play at any time
 - `voice.html` the first voice demo, on its own page
 - `tools/` how the shirt shape was made: `mesh.py` cuts the pattern, `sim.c` drapes it, `pack.py` writes `tee.js`
+
+## Keep a voice so its code always works
+
+1. Record it in the shop, press **Get the scan code that plays it**, then **Save the voice file**.
+2. Upload the file to the `voices` folder.
+3. Add a line to `voices/list.json`, for example: `"MAA2026": {"file": "maa.wav", "words": "Happy birthday", "shape": "Heart"}`. The name uses 3 to 16 capital letters and digits. Shapes: Bars, Ribbon, Ring, Heart.
+4. Open `#voice-MAA2026` after the shop's address. The shirt and its code are ready.
+
+This repo is public, so anyone can find and play these voices. Add only voices whose owner agreed. Open `#voice-live` to check that live voices work on the internet connection you are using.
 
 ## AI drawing while testing
 

@@ -12,5 +12,6 @@
 | Modak, Baloo 2, Mukta, loaded from Google Fonts | Ek Type | SIL Open Font License |
 | Anton, Pacifico, Lalezar, Baloo Bhaijaan 2, Reem Kufi, Aref Ruqaa, Rakkas, Noto Nastaliq Urdu, Rozha One, Kalam, Yatra One, loaded from Google Fonts | their designers | SIL Open Font License |
 | Permanent Marker, loaded from Google Fonts | Font Diner | Apache License 2.0 |
+| PeerJS 1.5.5 (`peerjs.min.js`), and its free public connection service for live voices | PeerJS contributors | MIT |
 
 "QR Code" is a registered trademark of DENSO WAVE. Gildan is a trademark of its owner; this shop is not affiliated with it.

@@ -3,6 +3,9 @@
    A printed code can never be changed, so it must be an address you will keep. */
 const SITE="https://mjahansikar.github.io/fiftywash/";
 
+/* The page a voice code opens. Finished voices are kept in the voices folder and listed in voices/list.json. */
+const VOICE_PAGE="https://mjahansikar.github.io/fiftywash/v.html";
+
 /* This week's limited shirt. "sold" is the real number sold so far. When "ends" passes or all are sold, buying stops by itself. */
 const DROP={total:50,sold:0,ends:"2026-12-30T21:00:00+04:00"};
 
