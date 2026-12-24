@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@700&family=Baloo+Bhaijaan+2:wght@800&family=Kalam:wght@700&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@700&family=Pacifico&family=Permanent+Marker&family=Rakkas&family=Reem+Kufi:wght@700&family=Rozha+One&family=Yatra+One&display=swap">
 <style>
 /* The stage takes the colour of the print on show. Below it: plain white (or deep plum at night) and one rani pink for actions. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1020);--ink:light-dark(#22122b,#fbeff6);--soft:light-dark(#6b5a74,#c3b0cb);--line:light-dark(#e6dbe9,#43324c);--pane:light-dark(#fff,#261830);--rani:#d3125f;--g:#ffc21a;--dark:#22122b}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1020);--ink:light-dark(#22122b,#fbeff6);--soft:light-dark(#6b5a74,#c3b0cb);--line:light-dark(#e6dbe9,#43324c);--pane:light-dark(#fff,#261830);--rani:#d3125f;--g:#ffc21a;--dark:#22122b;--calm:color-mix(in srgb,var(--g) 34%,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -37,7 +37,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:var(--g);color:var(--dark);transition:background .5s;padding:0 max(5vw,16px)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--g) 34%,#fff);color:var(--dark);transition:background .5s;padding:0 max(5vw,16px)}
 .top .in{display:flex;align-items:center;gap:6px;height:64px}
 .logo{font:400 34px/1 Modak,"Baloo 2",sans-serif;color:inherit;text-decoration:none;margin-right:auto;padding-top:4px}
 .top nav a{color:inherit;font-weight:700;text-decoration:none;padding:12px;display:inline-block}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -55,8 +55,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 </div></header>
 
 <style>
-#stage{background:var(--g);color:var(--dark);transition:background .5s;padding:0 max(5vw,16px) 28px;position:relative;overflow:clip}
-.lead{position:relative;z-index:1;font-size:clamp(27px,3.6vw,44px);padding:18px 0 4px}
+#stage{--calm:color-mix(in srgb,var(--g) 34%,#fff);background:var(--calm);color:var(--dark);transition:background .5s;padding:0 max(5vw,16px) 28px;position:relative;overflow:clip}
+.lead{position:relative;z-index:1;font-size:clamp(24px,2.5vw,32px);padding:16px 0 4px}
 #stage>div.in:not(.word){position:relative;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
 .view,.box{position:relative}
 .word{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#ffffff2b}.word i{display:block;white-space:nowrap;font:400 118px/1.22 Modak,"Baloo 2",sans-serif;margin-left:-40px}.word i:nth-child(even){margin-left:-190px}
@@ -72,7 +72,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 #half{position:absolute;top:2%;bottom:6px;left:50%;border-left:3px dashed var(--dark);pointer-events:none}
 #half b{position:absolute;bottom:0;background:var(--dark);color:#fff;padding:2px 10px;border-radius:8px;white-space:nowrap;font-size:15px}
 #half b:first-child{right:10px}#half b:last-child{left:8px}
-.modes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border-radius:16px;padding:5px;gap:3px;position:relative}
+.modes .xm,.modes.all #mMore{display:none}.modes.all .xm{display:block}.modes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:5px;gap:3px;position:relative}
 .modes button{border:0;background:none;min-height:48px;border-radius:12px;font-weight:700;padding:2px 4px;color:var(--dark)}
 .modes button:hover{background:#22122b14}.modes button[aria-pressed=true]{background:var(--dark);color:#fff}
 .ctl{min-height:158px;padding-top:12px;position:relative}
@@ -85,9 +85,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 .price{font:800 28px/1 "Baloo 2",sans-serif;margin-top:8px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .btn{padding:8px}
 .btn.voGo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}.voGo svg{width:22px;height:22px;flex:none}
-.voP{max-width:620px;margin:auto;display:grid;gap:12px}.voP .row{margin:0;gap:12px 20px}.voP .go{position:relative;overflow:hidden}.voP u{position:absolute;left:0;bottom:0;width:100%;height:5px;background:#fff;transform-origin:left;transform:scaleX(0)}.voP .top3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.voP .top3>*{min-height:52px;padding:4px 8px;border-radius:12px;display:grid;place-items:center;text-align:center;line-height:1.15;cursor:pointer}.voP .top3 .btn:not(.go){background:#ffffff70}.voP p{margin:0}.voP .dk2{background:var(--dark);border-color:var(--dark);color:#fff;justify-self:center}.night .voP .dk2{background:#fff!important;color:var(--dark)}.voP .duo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}.voP .ta{color:var(--ink);border-color:#22122b66}.night .voP .btn:not(.go){background:none}
+.voP{display:grid;gap:12px}.voP .r3{display:grid;grid-template-columns:1.45fr .8fr 1.2fr;gap:8px}.voP .r3 .btn{display:grid;place-items:center;cursor:pointer;min-height:56px;padding:4px 6px;text-align:center;line-height:1.15}.voP summary{font-size:17px}.voM{display:grid;gap:10px;padding-top:10px}#tCtl .link{padding:6px 0 0;border:0}#tCtl .voP #voH button{flex:1;padding:4px 6px}.voP .row{margin:0;gap:12px 20px}.voP .go{position:relative;overflow:hidden}.voP u{position:absolute;left:0;bottom:0;width:100%;height:5px;background:#fff;transform-origin:left;transform:scaleX(0)}.voP .top3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.2fr);gap:8px}.voP .top3>*{min-height:52px;padding:4px 8px;border-radius:12px;display:grid;place-items:center;text-align:center;line-height:1.15;cursor:pointer}.voP .top3 .btn:not(.go){background:#ffffff70}.voP p{margin:0}.voP .dk2{background:var(--dark);border-color:var(--dark);color:#fff;justify-self:center}.night .voP .dk2{background:#fff!important;color:var(--dark)}.voP .duo{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}.voP .ta{color:var(--ink);border-color:#22122b66}.night .voP .btn:not(.go){background:none}
 #bC{display:block;width:min(100%,52vh);margin:0 auto 14px;image-rendering:pixelated}#bS{font-weight:700;font-size:20px;text-align:center}#bN{text-align:center;margin:4px 0 16px}.bigA{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#big a{color:inherit;text-decoration:none;display:grid;place-items:center}
-.scanbox{border:2px solid var(--line);border-radius:16px;padding:12px 14px}.swi{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}.swi input{width:24px;height:24px;accent-color:var(--rani);flex:none}.swi small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}#qrBox{padding-top:12px}.scanbox textarea,.ta{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--pane);padding:10px 12px;resize:vertical;font-size:17px}
+#bMain,#tool{display:grid;gap:16px}#bMain .link{padding:8px 0 0;font-weight:400}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tiles button{border:2px solid var(--line);background:none;border-radius:14px;min-height:76px;padding:8px 2px;display:grid;justify-items:center;align-content:center;gap:4px;font-weight:600;font-size:15px;line-height:1.1;position:relative}.tiles button:hover{border-color:var(--ink)}.tiles svg{width:26px;height:26px}
+.tiles .on{border-color:var(--rani)}.tiles .on::after{content:"✓";position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--rani);color:#fff;font:700 14px/22px Mukta,sans-serif}
+.th{display:flex;align-items:center;justify-content:space-between;gap:10px}.th h2{font-size:28px;outline:0}.th .btn{min-height:44px;padding:4px 18px}
+.also{display:flex;justify-content:center;gap:26px;margin-top:-6px}.also .link{font-weight:400;padding:6px 0}
+.tool .modes,.tool #ctl,.tool #bTop,.tool .also{display:none}@media(min-width:941px){.tool #cv{height:clamp(380px,calc(100vh - 190px),720px)}}#tCtl{min-height:0;padding:0}#tCtl p{text-align:left;margin:0;font-weight:400}#tCtl .chips{justify-content:flex-start}#tCtl .chips button{background:none;border-color:var(--line)}#tCtl .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#tCtl .row.three{grid-template-columns:minmax(0,1fr)}
+.hear{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;border-radius:16px;background:light-dark(#f6f0f7,#33213d);padding:12px}.hear canvas{width:132px;height:132px;image-rendering:pixelated;border-radius:6px}.hear b{display:block;font:800 20px/1.1 "Baloo 2",Mukta,sans-serif;margin-bottom:4px}.hear p{font-size:15px;line-height:1.35}
+.scanbox{padding:0}.swi{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}.swi input{width:24px;height:24px;accent-color:var(--rani);flex:none}.swi small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}#qrBox{padding-top:8px}.scanbox textarea,.ta{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--pane);padding:10px 12px;resize:vertical;font-size:17px}
 .thin{border-color:var(--line);font-size:16px;text-align:center;text-decoration:none;color:inherit;display:grid;place-items:center;min-height:46px}
 .fine{font-size:15px;color:var(--soft)}
 .link{border:0;background:none;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:600}
@@ -99,11 +106,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 body.lock{overflow:hidden}
 .night .view:not(.full){color:#fff}.night .word{color:#ffffff12}.night .ctl .chips button{color:#fff;background:none;border-color:#fff8}.night .ctl .chips button[aria-pressed=true]{background:#fff;color:var(--dark)}
 @media(max-width:940px){#stage>div.in:not(.word){grid-template-columns:minmax(0,1fr);gap:20px}#cv{height:clamp(340px,56vh,560px)}.word i{font-size:84px}}
-@media(max-width:560px){.lead{text-align:center;padding-top:10px}.modes{padding:4px 2px;gap:0}.modes button{font-size:13.5px;padding:2px 0;min-height:46px}#cv{height:clamp(300px,calc(100vh - 490px),520px)}.box::before{display:none}.ctl .mid{display:flex;justify-content:center;margin-bottom:10px}.ctl .sw button{background:var(--c)!important;border:2px solid #22122b55!important}.ctl .sw button[aria-pressed=true]{border:3px solid var(--dark)!important;box-shadow:inset 0 0 0 3px #fff}.ctl .file{border:2px solid var(--dark);background:var(--dark);color:#fff;border-radius:12px;padding:6px 18px;font-weight:700}.ctl .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.lead{text-align:center;padding-top:10px}.modes{padding:4px 2px;gap:0}.modes button{font-size:15px;padding:2px 0;min-height:46px}#cv{height:clamp(300px,calc(100vh - 490px),520px)}.box::before{display:none}.ctl .mid{display:flex;justify-content:center;margin-bottom:10px}.ctl .sw button{background:var(--c)!important;border:2px solid #22122b55!important}.ctl .sw button[aria-pressed=true]{border:3px solid var(--dark)!important;box-shadow:inset 0 0 0 3px #fff}.ctl .file{border:2px solid var(--dark);background:var(--dark);color:#fff;border-radius:12px;padding:6px 18px;font-weight:700}.ctl .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctl .row:not(.three){grid-template-columns:minmax(0,1fr)}.buy{padding:20px}}
 </style>
 <main>
-<section id="stage" aria-label="Shirt on show"><h1 class="in lead">Test the T-shirt before you buy it</h1><div class="word" aria-hidden="true"><i>Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash</i><i>Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash</i><i>Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash</i><i>Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash</i><i>Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash</i><i>Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash Fiftywash</i></div><div class="in">
+<section id="stage" aria-label="Shirt on show"><h1 class="in lead">Test the T-shirt before you buy it</h1><div class="in">
   <div class="view">
     <div class="sbar"><b>On your photo</b><button class="btn" id="sDone">Done</button><button class="btn go" id="sAdd">Add to bag</button></div>
     <div class="box"><canvas id="ph" hidden aria-label="Your photo" role="img"></canvas><canvas id="cv" tabindex="0" role="img" aria-label="3D T-shirt. Drag, or use the left and right arrow keys, to turn it."></canvas>
@@ -116,28 +123,35 @@ body.lock{overflow:hidden}
     <div class="ctl" id="ctl"></div>
   </div>
   <div class="buy">
-    <div><h2 id="nm">Mango season</h2><p id="ds"></p><p class="price" id="pr"></p></div>
-    <div><span class="lab">Shirt colour: <span id="cn"></span></span><div class="chips sw" id="cols"></div></div>
-    <div><span class="lab">Size</span><div class="chips" id="szs"></div><button class="link" id="findSz">See it on you: your body or your photo</button></div>
-    <div><span class="lab">Print goes on</span><div class="chips" id="plc"></div><button class="link" id="mvGo" type="button">Move, resize or turn it yourself</button></div>
-    <button class="btn thin voGo" id="voGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Print someone's voice</button>
-    <div id="nmBox"><label class="lab" for="nmT">Add a name or words</label><input class="ta" id="nmT" dir="auto" maxlength="24" placeholder="Rahul 07, راشد, राहुल" autocomplete="off"><div id="nmO" hidden style="margin-top:10px;display:grid;gap:10px"><div class="chips" id="nmF"></div><div class="chips sw" id="nmI"></div></div></div>
-    <div class="scanbox"><label class="swi"><input type="checkbox" id="qrOn"><span><b>Add a scan code</b><small>Free. People point their phone at your shirt and read your message.</small></span></label>
+    <div id="bTop"><h2 id="nm">Mango season</h2><p id="ds"></p><p class="price" id="pr"></p></div>
+    <div id="bMain">
+    <div><span class="lab">Colour: <span id="cn"></span></span><div class="chips sw" id="cols"></div></div>
+    <div><span class="lab">Size</span><div class="chips" id="szs"></div><button class="link" id="findSz">Not sure? See it on you</button></div>
+    <div><span class="lab">Make it yours</span><div class="tiles" id="tiles">
+     <button type="button" data-k="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice</button>
+     <button type="button" data-k="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2"/></svg>Scan code</button>
+     <button type="button" data-k="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Name</button>
+     <button type="button" data-k="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>Move</button></div></div>
+    </div>
+    <div id="tool" hidden><div class="th"><h2 id="tN" tabindex="-1"></h2><button class="btn" id="tX" type="button">Done</button></div>
+     <div data-t="name"><div id="nmBox"><label class="lab" for="nmT">Name or words</label><input class="ta" id="nmT" dir="auto" maxlength="24" placeholder="Rahul 07, راشد, राहुल" autocomplete="off"><div id="nmO" hidden style="margin-top:10px;display:grid;gap:10px"><div class="chips" id="nmF"></div><div class="chips sw" id="nmI"></div></div></div></div>
+     <div data-t="code"><div class="scanbox"><label class="swi"><input type="checkbox" id="qrOn"><span><b>Scan code on the shirt</b><small>People point a phone at it and read your message.</small></span></label>
       <div id="qrBox" hidden><label class="lab" for="qMsg">Your message</label><textarea id="qMsg" dir="auto" rows="2" maxlength="40" placeholder="If you can read this, you owe me a chai"></textarea><p class="fine" id="qLeft">Leave it empty to show the story of the print. It is printed, so it can't be changed later.</p>
-      <span class="lab" style="margin-top:10px">Code goes on</span><div class="chips" id="qPos"></div><button class="link" id="qMv" type="button">Put it anywhere you like</button><br><button class="link" id="qSee" type="button">See what opens when it's scanned</button></div></div>
+      <span class="lab" style="margin-top:10px">Code goes on</span><div class="chips" id="qPos"></div><button class="link" id="qMv" type="button">Move it</button> <button class="link" id="qSee" type="button">See what opens</button></div></div></div>
+     <div data-t="place"><div class="chips" id="plc" role="group" aria-label="Print goes on"></div></div>
+     <div class="ctl" id="tCtl" data-t="voice place"></div></div>
     <div class="acts"><button class="btn" id="add">Add to bag</button><button class="btn go" id="now">Buy now</button></div>
-    <div class="acts"><button class="btn thin" id="gOpen">Order for a group</button><a class="btn thin" id="ask" target="_blank" rel="noopener">Ask a friend</a></div>
-    <p class="fine" id="dl"></p>
+    <p class="also"><button class="link" id="gOpen">Order for a group</button><a class="link" id="ask" target="_blank" rel="noopener">Ask a friend</a></p>
+    <p class="fine" id="dl" hidden></p>
   </div>
 </div></section>
 
 <style>
-#drop{background:#0f6b5c;color:#fff;padding-block:clamp(28px,4vw,52px)}
-#drop .in{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
+#drop{background:light-dark(#e3f1ec,#1d3a33);padding-block:clamp(24px,3vw,40px)}
+#drop .in{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
 #dc{width:100%;aspect-ratio:1;display:block}#drop h2{margin-bottom:12px}#drop p{max-width:52ch}
 .count{display:flex;flex-wrap:wrap;gap:8px 34px;margin:20px 0}.count b{display:block;font:800 34px/1 "Baloo 2",sans-serif}
-.left{height:14px;border-radius:7px;background:#ffffff33;overflow:hidden;max-width:420px;margin-bottom:22px}.left i{display:block;height:100%;background:#ffd23e;border-radius:7px}
-#drop :focus-visible{outline-color:#fff}
+.left{height:14px;border-radius:7px;background:light-dark(#0f6b5c26,#ffffff33);overflow:hidden;max-width:420px;margin-bottom:22px}.left i{display:block;height:100%;background:#0f8b76;border-radius:7px}
 @media(max-width:700px){#drop .in{grid-template-columns:minmax(0,1fr)}#dc{max-width:300px;margin:auto}}
 </style>
 <section class="band" id="drop"><div class="in"><canvas id="dc" width="760" height="760" role="img" aria-label="Karak camel shirt"></canvas><div>
@@ -153,19 +167,19 @@ body.lock{overflow:hidden}
 .tools input{flex:1 1 200px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:22px}
 .card{position:relative}
-.card>button:first-child{display:block;width:100%;border:0;padding:0;background:var(--g);border-radius:20px;overflow:hidden}
+.card>button:first-child{display:block;width:100%;border:0;padding:0;background:color-mix(in srgb,var(--g) 38%,#fff);border-radius:20px;overflow:hidden}
 .card canvas{display:block;width:100%;aspect-ratio:1;transition:transform .35s}.card>button:first-child:hover canvas{transform:scale(1.06) rotate(-2deg)}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px}
 .meta h3{font-size:21px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;padding:0 2px}.pick b{grid-column:1/-1}.pick button{min-height:44px;border:2px solid var(--ink);background:none;border-radius:12px;font-weight:700;padding:0}.pick button:hover{background:var(--ink);color:var(--bg)}
-.meta .btn{flex:none;min-height:44px;padding:4px 14px}
-@media(max-width:620px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.meta{display:block}.meta h3{font-size:18px}.meta .btn{width:100%;margin-top:8px}}
+.meta .btn{flex:none;min-height:44px;padding:4px 14px}.meta .plus{width:44px;height:44px;padding:0;border-radius:50%;border-color:var(--line);font-size:24px;line-height:1}#grid:not(.all) .card:nth-child(n+9){display:none}#moreG{display:block;margin:26px auto 0;min-width:220px}
+@media(max-width:620px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.meta h3{font-size:18px}#grid:not(.all) .card:nth-child(n+7){display:none}}
 </style>
 <section class="band" id="shop"><div class="in">
   <h2>Pick a print</h2>
   <div class="tools"><div class="chips" id="tags" role="group" aria-label="Filter by mood"></div>
-    <input id="q" type="search" placeholder="Search chai, train, mango" aria-label="Search designs">
-    <select id="sort" aria-label="Sort designs"><option value="0">Newest first</option><option value="1">Price, low to high</option><option value="2">Price, high to low</option></select></div>
-  <div id="grid"></div>
+    <input hidden id="q" type="search" placeholder="Search chai, train, mango" aria-label="Search designs">
+    <select hidden id="sort" aria-label="Sort designs"><option value="0">Newest first</option><option value="1">Price, low to high</option><option value="2">Price, high to low</option></select></div>
+  <div id="grid"></div><button class="btn" id="moreG" type="button">Show all prints</button>
   <p id="none" hidden>No print matches that. <button class="link" id="clr">Clear the search</button> or make your own below.</p>
   <p class="fine" style="margin-top:20px">Demo store: designs, prices, fabric and delivery details are samples.</p>
 </div></section>
@@ -177,19 +191,19 @@ body.lock{overflow:hidden}
 .tag{background:#fff;border-radius:22px;padding:22px;text-align:center;font-weight:700}.tag canvas{width:100%;aspect-ratio:1;display:block;margin-bottom:10px;image-rendering:pixelated}
 @media(max-width:700px){#scanme .in{grid-template-columns:minmax(0,1fr)}.tag{max-width:270px;margin:auto}}
 </style>
-<section class="band" id="scanme"><div class="in"><div>
+<section class="band" id="scanme" hidden><div class="in"><div>
   <h2>A shirt that talks back</h2><p>Add a small code anywhere on it. Anyone who points a phone at it sees your message, and the story behind the print. No app needed.</p>
   <div class="chips"><button class="btn go" id="sTry">Put one on my shirt</button><button class="btn" id="sShow">See a scan</button></div></div>
   <div class="tag"><canvas id="sq" width="600" height="600" role="img" aria-label="Sample scan code"></canvas>Try it with your phone</div>
 </div></section>
 
 <style>
-#make{background:#ff5f9e;color:var(--dark)}
+#make{background:#ffd9e7;color:var(--dark)}
 #make .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 #mk{width:100%;aspect-ratio:1;display:block}
 .form{display:grid;gap:18px}.form textarea{width:100%;resize:vertical;border:0;border-radius:14px;background:#fff;color:var(--dark);padding:12px 16px;font:700 24px/1.2 "Baloo 2",sans-serif}
 #make .chips button:not(.sw button){border-color:#22122b80}#make .chips button[aria-pressed=true]:not(.sw button){background:var(--dark);border-color:var(--dark);color:#fff}
-#make .sw button[aria-pressed=true]{border-color:var(--dark);box-shadow:inset 0 0 0 4px #ff5f9e}
+#make .sw button[aria-pressed=true]{border-color:var(--dark);box-shadow:inset 0 0 0 4px #ffd9e7}
 #make .go{background:var(--dark);border-color:var(--dark)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aiR{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.aiR input{min-height:50px;border:0;border-radius:14px;background:#fff;color:var(--dark);padding:8px 14px}
 .file{display:inline-flex;align-items:center;min-height:50px;position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.file:focus-within{outline:3px solid var(--dark);outline-offset:3px}
@@ -199,7 +213,7 @@ body.lock{overflow:hidden}
   <div class="pic"><canvas id="mk" width="900" height="900" role="img" aria-label="Preview of your own print on a shirt"></canvas></div>
   <div class="form">
     <h2>Make your own print</h2>
-    <div><label class="lab" for="txt">Your words</label><div class="chips" id="lang" role="group" aria-label="Language of the words" style="margin-bottom:8px"></div><textarea id="txt" dir="auto" rows="2" maxlength="60">Bas ek aur chai</textarea><div class="chips" id="sayings" role="group" aria-label="Ready words" style="margin-top:8px"></div></div>
+    <div><label class="lab" for="txt">Your words</label><div class="chips" id="lang" role="group" aria-label="Language of the words" style="margin-bottom:8px"></div><textarea id="txt" dir="auto" rows="2" maxlength="60">Bas ek aur chai</textarea><div class="chips" id="sayings" hidden role="group" aria-label="Ready words" style="margin-top:8px"></div></div>
     <div><span class="lab">Lettering</span><div class="chips" id="fonts"></div></div>
     <div class="two"><div><span class="lab">Ink</span><div class="chips sw" id="inks"></div></div><div><span class="lab">Shirt</span><div class="chips sw" id="mcols"></div></div></div>
     <div><span class="lab">Your picture or a voice (optional)</span><div class="chips"><label class="btn file"><span id="fn">Choose a picture</span><input type="file" id="pic" accept="image/png,image/jpeg,image/webp"></label><button class="btn" id="nopic" hidden style="min-height:50px">Remove</button><button class="btn voGo" id="voGo2" type="button" style="width:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Use a voice</button></div><p id="picE" class="err" style="color:var(--dark)" role="alert"></p></div>
@@ -217,24 +231,24 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px 10px;border-bottom:
 @media(max-width:800px){#sizes .in{grid-template-columns:minmax(0,1fr);gap:24px}td,th{padding:10px 4px}}
 </style>
 <section class="band" id="sizes"><div class="in">
-  <div><h2>Measure a shirt you love</h2><p>Lay it flat. Chest is armpit to armpit. Length is shoulder to hem. *Sleeve runs from the middle of the back neck to the cuff. Match the two numbers below, or give your height and weight and see the shirt on a body like yours, or on your own photo.</p><button class="btn go" id="find2">Find my size</button></div>
+  <div><h2>Measure a shirt you love</h2><p>Lay it flat. Chest is armpit to armpit. Length is shoulder to hem. *Sleeve runs from the middle of the back neck to the cuff. Match the two numbers.</p><button class="btn go" id="find2">Find my size</button></div>
   <table><thead><tr><th>Size</th><th>Chest, flat</th><th>Length</th><th>Sleeve*</th></tr></thead><tbody id="chart"></tbody></table>
 </div></section>
 
 <style>
 #rev .in{display:grid;gap:22px}.rv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:22px}.rv article{border-top:5px solid var(--rani);padding-top:12px}.rv img{width:100%;border-radius:14px}.stars{font-size:22px;letter-spacing:2px;color:light-dark(#b3063a,#ffd23e)}
 </style>
-<section class="band" id="rev"><div class="in"><h2>From people who bought one</h2><div class="rv" id="rvs"></div><p id="noRev" style="max-width:56ch">No reviews yet. Only people with an order number can write one, so the first will be from the first buyers.</p><div class="chips"><button class="btn" id="rvGo">Write a review</button><button class="btn" id="trGo">Track my order</button></div></div></section>
+<section class="band" id="rev"><div class="in"><h2>From people who bought one</h2><div class="rv" id="rvs"></div><p id="noRev" style="max-width:56ch">No reviews yet. Only people with an order number can write one, so the first will be from the first buyers.</p></div></section>
 
 <style>
-#help{background:#2553e8;color:#fff}
+#help{border-top:2px solid var(--line)}
 #help .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 #help h2{grid-column:1/-1}.big{font:800 clamp(34px,4vw,48px)/1 "Baloo 2",sans-serif;display:block;margin-bottom:8px}
-#help details{grid-column:1/-1;border-top:2px solid #ffffff55;padding:14px 0}#help details+details{margin-top:-36px}
+#help details{grid-column:1/-1;border-top:2px solid var(--line);padding:14px 0}#help details+details{margin-top:-36px}
 summary{font-weight:700;font-size:19px;cursor:pointer;min-height:32px}details p{max-width:65ch;margin-top:8px}
 footer{background:var(--dark);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer a{color:#fff;padding:10px 0}footer .logo{font-size:52px}
 footer p{flex-basis:100%;color:#d8c9de;font-size:15px}
-#help :focus-visible,footer :focus-visible{outline-color:#fff}
+footer :focus-visible{outline-color:#fff}
 @media(max-width:700px){#help .in{grid-template-columns:minmax(0,1fr);gap:26px}#help details+details{margin-top:-26px}}
 </style>
 <section class="band" id="help"><div class="in">
@@ -248,10 +262,11 @@ footer p{flex-basis:100%;color:#d8c9de;font-size:15px}
   <details><summary>Can I pay when it arrives?</summary><p>Yes. Choose cash on delivery at checkout.</p></details>
 </div></section>
 </main>
-<footer class="band"><div class="in"><a class="logo" href="#stage">Fiftywash</a><a href="#shop">Shop all</a><a href="#make">Make your own</a><a href="#sizes">Sizes</a><a href="#rev">Reviews</a><a href="#help">Delivery and returns</a><p>Demo store. No payment is taken and no order is sent. The 3D wash, stretch and fit views are simulations, not lab results. Shirt colours and sizes follow the Gildan Softstyle 64000 chart; not affiliated with Gildan.</p></div></footer>
+<footer class="band"><div class="in"><a class="logo" href="#stage">Fiftywash</a><a href="#shop">Shop all</a><a href="#make">Make your own</a><a href="#sizes">Sizes</a><a href="#help">Delivery and returns</a><button class="link" id="trGo">Track my order</button><button class="link" id="rvGo">Write a review</button><p>Demo store. No payment is taken and no order is sent. The 3D wash, stretch and fit views are simulations, not lab results. Shirt colours and sizes follow the Gildan Softstyle 64000 chart; not affiliated with Gildan.</p></div></footer>
 
 <style>
 .bar{display:none}
+@media(max-width:940px){.tool .bar{display:none}.tool .view{position:sticky;top:64px;z-index:5;background:var(--calm);margin:0 -16px;padding:0 16px}.tool .lead,.tool .box .arr{display:none}.tool #cv{height:33vh;min-height:210px}.tool .buy{padding:14px 16px 20px;gap:14px}.tool #tool{gap:12px}}
 .tabs{display:none}.dock{position:sticky;bottom:0;z-index:15;background:var(--pane)}
 @media(max-width:940px){.bar{display:flex;gap:10px;border-top:2px solid var(--line);padding:8px 16px;align-items:center}.bar.off{display:none}.bar b{flex:1;line-height:1.15}.bar .btn{min-height:46px;padding:6px 16px}.bar select{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--pane);font-weight:700;padding:0 8px}}
 @media(max-width:760px){.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line)}.tabs button{border:0;background:none;min-height:58px;font-size:14px;font-weight:600;color:var(--soft);display:grid;justify-items:center;align-content:center;gap:1px;position:relative}.tabs svg{width:24px;height:24px}.tabs [aria-current=true]{color:light-dark(var(--rani),#ff7fb0)}.tabs i{position:absolute;top:5px;left:calc(50% + 6px);background:var(--rani);color:#fff;font:700 13px/18px Mukta,sans-serif;min-width:18px;border-radius:9px;padding:0 4px}#bagBtn{display:none}}
@@ -471,25 +486,26 @@ let tex=null;
 function ground(){const n=mode=="light"&&light=="Night";document.documentElement.style.setProperty("--g",cur.g);G3?.U.ground.value.setStyle(cur.g);$("stage").classList.toggle("night",n);$("stage").style.background=n?"#332e63":""}
 const split=()=>cur==OWN&&!!ART.OWN.img&&!!ART.OWN.text.trim();
 let nmFont="Modak",nmInk="Rani";const nameNow=()=>split()?{t:ART.OWN.text.trim().replace(/\s+/g," "),f:ART.OWN.font,c:ART.OWN.ink}:{t:$("nmT").value.trim(),f:nmFont,c:INK[nmInk]};
-function drawName(){if(!G3)return;const{t,f,c}=nameNow();$("nmBox").hidden=split();$("nmO").hidden=!t;if(!t){G3.name(null);if(pick1=="name")pick1="print";return}const k=document.createElement("canvas");k.width=k.height=1024;const x=k.getContext("2d"),F=s=>x.font=fontCss(f,s);x.textAlign="center";if(scriptOf(t)=="العربية")x.direction="rtl";F(100);const m=x.measureText(t),up=m.actualBoundingBoxAscent,dn=m.actualBoundingBoxDescent,s=Math.min(98000/m.width,96000/(up+dn),420);F(s);x.fillStyle=c;x.fillText(t,512,512+(up-dn)*s/200);G3.name(k);
+function drawName(){if(!G3)return;const{t,f,c}=nameNow();$("nmBox").hidden=split();$("nmO").hidden=!t;marks();if(!t){G3.name(null);if(pick1=="name")pick1="print";return}const k=document.createElement("canvas");k.width=k.height=1024;const x=k.getContext("2d"),F=s=>x.font=fontCss(f,s);x.textAlign="center";if(scriptOf(t)=="العربية")x.direction="rtl";F(100);const m=x.measureText(t),up=m.actualBoundingBoxAscent,dn=m.actualBoundingBoxDescent,s=Math.min(98000/m.width,96000/(up+dn),420);F(s);x.fillStyle=c;x.fillText(t,512,512+(up-dn)*s/200);G3.name(k);
  if(!nameMoved)LY.name={x:LY.print.x*(LY.print.h<6?0:1),y:Math.max(-64,LY.print.h<6?-34:LY.print.y-LY.print.h*(split()?Math.min(1,ART.OWN.img.height/ART.OWN.img.width):1)-(split()?3.4:4.5)),h:10,a:0,s:LY.print.s};G3.layer("name",LY.name)}
 function setTex(){if(!G3)return;tex?.dispose();ART.OWN.only=split();tex=G3.mkTex(cur.id);ART.OWN.only=false;G3.U.tex.value=tex;G3.layer("print",LY.print);drawName();G3.U.glow.value=cur.glow?1:0}
-function show(d,c){cur=d;col=c||d.cols[0];$("nm").textContent=d.name;$("ds").textContent=d.line;swatch($("cols"),d.cols.map(n=>[n,COL[n]]),col,v=>{col=v;paint();links()});setTex();links();drawCode();paint();ground();prices()}
+function show(d,c){cur=d;col=c||d.cols[0];$("nm").textContent=d.name;$("ds").textContent=d.line;swatch($("cols"),d.cols.map(n=>[n,COL[n]]),col,v=>{col=v;paint();links()});setTex();links();drawCode();paint();ground();prices();marks()}
 function paint(){$("cn").textContent=col;if(G3){G3.U.col.value.setStyle(COL[col]);G3.U.mel.value=STOCK[col].mel||0}wake()}
 function prices(){const s=SHOP[co];$("cur").textContent=co=="AE"?"UAE, AED":"India, ₹";$("pr").textContent=$("bp").textContent=money(cur[co]);$("bn").textContent=cur.name;$("mkp").textContent=money(SHOP.own[co]);$("dPrice").textContent=money(CAMEL[co]);
  $("dl").textContent=`Ring-spun cotton, about 150 gsm. Delivery ${money(s.ship)}, free over ${money(s.free)}.`;$("freeT").textContent=`Over ${money(s.free)}. Below that, delivery is ${money(s.ship)}.`;
  document.querySelectorAll("[data-p]").forEach(e=>e.textContent=money(D.find(d=>d.id==e.dataset.p)[co]))}
 const sizes=()=>chips($("szs"),Object.keys(SZ),size,v=>{size=v;save("size",v);prices();if(mode=="me")fit()},$("barSz").innerHTML=Object.keys(SZ).map(z=>`<option${z==size?" selected":""}>${z}</option>`).join(""));
 const movedPrint=()=>JSON.stringify(LY.print)!=JSON.stringify(SPOT[pl]);
-function places(){const L={Front:"front",Chest:"chest",Back:"back"},k=Object.keys(L);chips($("plc"),k,movedPrint()?"":k.find(x=>L[x]==pl),v=>{pl=L[v];LY.print={...SPOT[pl]};G3?.layer("print",LY.print);drawName();if(pl=="back"&&qPos=="Middle of back"){qSpot("Lower back");drawCode()}if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.3:pl=="chest"?-.2:-.35)})}
-const step=n=>{const i=D.indexOf(cur);show(D[(i+n+D.length)%D.length]);if(!G3?.S.photo)turnTo((pl=="back"?Math.PI:0)-.35,1)};
+function places(){const L={Front:"front",Chest:"chest",Back:"back"},k=Object.keys(L);chips($("plc"),k,movedPrint()?"":k.find(x=>L[x]==pl),v=>{pl=L[v];LY.print={...SPOT[pl]};G3?.layer("print",LY.print);drawName();if(pl=="back"&&qPos=="Middle of back"){qSpot("Lower back");drawCode()}if(mode=="place"){pick1="print";placePanel();marks()}else if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.3:pl=="chest"?-.2:-.35)})}
+const calmer=h=>"#"+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.38+255*.62).toString(16).padStart(2,"0")).join("");
+const step=n=>{if(tool=="voice")closeTool();const i=D.indexOf(cur);show(D[(i+n+D.length)%D.length]);if(!G3?.S.photo)turnTo((pl=="back"?Math.PI:0)-.35,1)};
 $("next").onclick=()=>step(1);$("prev").onclick=()=>step(-1);
 $("cur").onclick=()=>{co=co=="AE"?"IN":"AE";save("co",co);prices();drawBag();cards();toast(co=="AE"?"Prices in AED, delivery in the UAE":"Prices in ₹, delivery in India")};
 
 /* ----- ways to check the shirt ----- */
-const MODES=[["turn","Turn"],["place","Move"],["pull","Stretch"],["zoom","Zoom"],["wash","Wash"],["me","On me"],["light","Light"]];
-$("modes").innerHTML=MODES.map(([k,n])=>`<button data-m="${k}" aria-pressed="false">${n}</button>`).join("");
-$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m,same=m==mode;if(!same)setMode(m);again(m,same)};
+const MODES=[["turn","Turn"],["me","Try on"],["pull","Stretch"],["wash","Wash"],["zoom","Zoom",1],["light","Light",1]];
+$("modes").innerHTML=MODES.map(([k,n,x])=>`<button data-m="${k}" aria-pressed="false"${x?` class="xm"`:""}>${n}</button>`).join("")+`<button id="mMore" aria-expanded="false">More</button>`;
+$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="mMore"){$("modes").classList.add("all");$("modes").children[4].focus();return}const m=b.dataset.m,same=m==mode;if(!same)setMode(m);again(m,same)};
 /* pressing a test always shows something, and pressing it again shows the next thing */
 let pullT=0;const stopPull=()=>{if(pullT){cancelAnimationFrame(pullT);pullT=0;if(G3&&!drag)G3.S.grab=false}};
 function again(m,same){if(!G3)return;stopPull();const nextChip=id=>{const c=[...$(id).children],i=c.findIndex(x=>x.getAttribute("aria-pressed")=="true");c[(i+1)%c.length].click()};
@@ -507,7 +523,7 @@ const where=l=>{const x=Math.round(l.x*l.s*2)/2;return`${sideOf(l)}, ${x?Math.ab
 const codeOk=l=>l.s<0&&Math.abs(l.x)<=6&&l.y<=-24&&l.y>=-51&&l.h>=4&&Math.abs(l.a)<=15;
 function apply(k){const l=LY[k];if(k=="name")nameMoved=true;G3?.layer(k,l);if(mode=="place")G3?.layer("sel",LY[pick1]);if(k=="print"){pl=sideOf(l);places()}if(k=="code"){for(const b of $("qPos").children)b.setAttribute("aria-pressed",JSON.stringify(CODE[b.dataset.v])==JSON.stringify(l));qPos=""}note();wake()}
 function note(){if(!$("mvN"))return;const l=LY[pick1];$("mvN").textContent=pick1!="code"?(l.h>=6&&(Math.abs(l.x)+l.h*(pick1=="name"?.95*Math.abs(Math.cos(l.a/57.3)):.85)>26.5||-l.y+l.h*(pick1=="name"?.3:.9)>72)?"Part of it goes past the edge and will be cut off. Move it in or make it smaller.":"Drag it on the shirt. Drag beside it to turn the shirt."):codeOk(l)?"Good spot. Phones read the code well here.":"A phone may not read it here. The middle of the back works best.";$("mvS").value=l.h*20;$("mvA").value=l.a}
-function placePanel(){if(!has(pick1))pick1="print";const c=$("ctl"),K=Object.keys(NAMES).filter(has);c.innerHTML=`<div class="chips" id="mvK"></div><div class="row three" style="margin-top:10px"><div><label for="mvS">Size</label><input type="range" id="mvS" min="${LIM[pick1][0]*20}" max="${LIM[pick1][1]*20}"></div><div><label for="mvA">Turn</label><input type="range" id="mvA" min="-180" max="180"></div><div style="display:grid;align-content:end"><button class="btn" id="mvR" type="button" style="min-height:44px;padding:4px">Reset</button></div></div><p id="mvN" role="status"></p>`;
+function placePanel(){if(!has(pick1))pick1="print";const c=$("tCtl"),K=Object.keys(NAMES).filter(has);c.innerHTML=`<div class="chips" id="mvK"></div><div class="row three" style="margin-top:10px"><div><label for="mvS">Size</label><input type="range" id="mvS" min="${LIM[pick1][0]*20}" max="${LIM[pick1][1]*20}"></div><div><label for="mvA">Turn</label><input type="range" id="mvA" min="-180" max="180"></div><div style="display:grid;align-content:end"><button class="btn" id="mvR" type="button" style="min-height:44px;padding:4px">Reset</button></div></div><p id="mvN" role="status"></p>`;
  chips($("mvK"),[...K.map(k=>NAMES[k]),"Other side"],NAMES[pick1],v=>{if(v=="Other side"){turnTo(G3.S.ty+Math.PI);return placePanel()}pick1=Object.keys(NAMES).find(k=>NAMES[k]==v);turnTo(LY[pick1].s<0?Math.PI:0);placePanel()});
  $("mvS").oninput=e=>{LY[pick1].h=e.target.value/20;apply(pick1)};$("mvA").oninput=e=>{const a=+e.target.value;LY[pick1].a=Math.abs(a)<6?0:a;apply(pick1)};
  $("mvR").onclick=()=>{const k=pick1;if(k=="name"){nameMoved=false;drawName();G3.layer("sel",LY.name)}else{LY[k]=k=="print"?{...SPOT[pl]}:{...CODE[pl=="back"?"Lower back":"Middle of back"]};apply(k)}turnTo(LY[k].s<0?Math.PI:0);note()};
@@ -518,9 +534,15 @@ function slide(h){if(!h?.uv)return;const l=LY[pick1],sd=Math.sign(G3.side[h.face
 const SPOTS={Print:[0,-24,1,.62,"Look at the ink edge sitting on the cotton."],Threads:[11,-46,1,.17,"Single jersey knit. Each V is one loop of yarn."],Collar:[0,-7.5,1,.62,"Ribbed collar, about 2 cm deep."],Sleeve:[37,-19,1,.62,"Two rows of stitching on the cuff."],Hem:[-9,-69.5,1,.62,"Double-stitched hem, so it won't curl open."],Shoulder:[21.8,-10,1,.7,"The sleeve is set in along this seam."]};
 function turnTo(y,now){if(!G3)return;const S=G3.S;y+=Math.round((S.yaw-y)/6.2832)*6.2832;S.ty=y;S.tp=.02;if(now)S.yaw=y-1.5;wake()}
 function spot(k){const[x,y,sd,d,t]=SPOTS[k];$("tip").textContent=t;if(!G3)return;const S=G3.S,q=G3.spot(x,y,sd),yaw=-Math.atan2(q.n[0],q.n[2])*.85,c=Math.cos(yaw),s=Math.sin(yaw);S.ty=Math.round(S.yaw/6.2832)*6.2832+yaw;S.tp=k=="Collar"?.32:0;const Y=q.p[1],Z=-q.p[0]*s+q.p[2]*c;S.tt.set(q.p[0]*c+q.p[2]*s,Y*Math.cos(S.tp)-Z*Math.sin(S.tp),Y*Math.sin(S.tp)+Z*Math.cos(S.tp));S.td=d*S.fit/5.1*1.25;$("zr").value=Math.log(S.fit/S.td)*100;wake()}
-function setMode(m){if(m!="voice")VO.stop();mode=m;for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==m);const c=$("ctl"),S=G3?.S,U=G3?.U;$("half").hidden=m!="wash";$("cv").classList.toggle("pull",m=="pull"||m=="zoom"||m=="place"||(m=="me"&&who=="My photo"&&!!shot));
+let tool="";const TOOL={voice:"Voice",name:"Name",code:"Scan code",place:"Move"};
+/* shows a tick on what is already on this shirt */
+function marks(){const on={voice:cur==OWN&&voiceOn(),name:!split()&&!!$("nmT").value.trim(),code:$("qrOn").checked,place:movedPrint()||pl!="front"};for(const b of $("tiles").children)b.classList.toggle("on",!!on[b.dataset.k])}
+function openTool(k,stay){if(k=="name"&&split()){if(!voiceOn())return $("make").scrollIntoView();openTool("voice");document.querySelector(".voP details").open=true;$("voW").focus({preventScroll:true});return}tool=k;$("bMain").hidden=true;$("tool").hidden=false;$("tN").textContent=TOOL[k];for(const p of $("tool").querySelectorAll("[data-t]"))p.hidden=!p.dataset.t.split(" ").includes(k);document.body.classList.add("tool");if(!stay){if(k=="voice")goVoice();else if(k=="place"){pick1="print";setMode("place");turnTo(LY.print.s<0?Math.PI:0)}else if(mode!="turn")setMode("turn");if(k=="code"&&!$("qrOn").checked)$("qrOn").click();if(k=="name")turnTo(LY.name.s<0?Math.PI:-.12)}$("tN").focus({preventScroll:true});if(innerWidth<=940)$("stage").scrollIntoView()}
+function closeTool(stay){if(!tool)return;const m=mode;tool="";$("bMain").hidden=false;$("tool").hidden=true;document.body.classList.remove("tool");if(!stay&&(m=="voice"||m=="place"))setMode("turn");marks()}
+$("tiles").onclick=e=>{const b=e.target.closest("button");if(b)openTool(b.dataset.k)};$("tX").onclick=()=>closeTool();
+function setMode(m){if(m!="voice")VO.stop();mode=m;if(m=="voice"||m=="place"){if(tool!=m)openTool(m,true)}else if(tool=="voice"||tool=="place")closeTool(true);for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==m);const c=$("ctl"),S=G3?.S,U=G3?.U;$("half").hidden=m!="wash";$("cv").classList.toggle("pull",m=="pull"||m=="zoom"||m=="place"||(m=="me"&&who=="My photo"&&!!shot));
  if(S){S.tt.set(0,m=="me"?.05:-.06,0);S.td=S.fit*(m=="me"?1.5:1);S.tp=.02;if(m!="turn"&&m!="light"&&m!="wash")S.ty=Math.round(S.yaw/6.2832)*6.2832-(m=="me"?.3:.12);U.wash.value=0;U.split.value=-1;U.night.value=m=="light"&&light=="Night"?1:0;U.warm.value=m=="light"&&light=="Shop"?1:0;G3.bo.visible=m=="me";if(m!="me"){isFull=false;full(false);leavePhoto()}if(m!="me"){G3.grp.scale.set(1,1,1);G3.grp.position.y=0;G3.fit(1.128,74)}U.meth.value=meth}
- if(m=="turn"){c.innerHTML=`<div class="chips" id="vw"></div><p>Press Turn again, or drag the shirt.</p>`;chips($("vw"),["Front","Side","Back","Inside collar"],"",v=>{if(v=="Inside collar"){turnTo(0);if(S)S.tp=.72}else turnTo({Front:0,Side:-1.35,Back:Math.PI}[v])})}
+ if(m=="turn"){c.innerHTML=`<div class="chips" id="vw" hidden></div><p>Drag the shirt to turn it.</p>`;chips($("vw"),["Front","Side","Back","Inside collar"],"",v=>{if(v=="Inside collar"){turnTo(0);if(S)S.tp=.72}else turnTo({Front:0,Side:-1.35,Back:Math.PI}[v])})}
  if(m=="pull")c.innerHTML=`<p>Now you: grab the shirt with your finger and pull. Let go and it springs back.</p>`;
  if(m=="zoom"){c.innerHTML=`<div class="chips" id="sp"></div><p id="tip">Tap any spot on the shirt to fly in.</p><input type="range" id="zr" min="0" max="320" value="0" aria-label="Zoom">`;chips($("sp"),Object.keys(SPOTS),"Print",spot);$("zr").oninput=e=>{if(S){S.td=S.fit/Math.exp(e.target.value/100);if(S.tt.length()<.1)S.tt.set(0,.2,.36);if(+e.target.value<8)S.tt.set(0,-.06,0);wake()}};spot("Print")}
  if(m=="wash"){c.innerHTML=`<label for="wr">Washes: <span id="wn"></span></label><input type="range" id="wr" min="1" max="50" value="${wash}"><div class="chips" id="mt"></div><p id="wt"></p>`;const N=["Screen print","DTF","DTG"];chips($("mt"),N,N[meth],v=>{meth=N.indexOf(v);doWash()});$("wr").oninput=e=>{wash=+e.target.value;doWash()};doWash();turnTo(pl=="back"?Math.PI:0)}
@@ -652,11 +674,11 @@ cv.addEventListener("keydown",e=>{const d={ArrowLeft:-.3,ArrowRight:.3}[e.key];i
 const flat=(c,id,colr,bg)=>{const x=c.getContext("2d"),n=c.width;x.clearRect(0,0,n,n);if(bg){x.fillStyle=bg;x.fillRect(0,0,n,n)}x.save();x.scale(n/100,n/100);x.fillStyle=COL[colr];x.fill(new Path2D("M36 14Q50 26 64 14L82 22 95 44 82 52 76 44V90H24V44L18 52 5 44 18 22Z"));x.drawImage(sheet(id),32,32,36,36);x.restore()};
 function snapLive(c,bg){G3.shot.col=COL[col];G3.shot.mel=STOCK[col].mel;G3.shot(c,tex,"live",undefined,bg,bg)}
 function snap(c,id,colr,p,bg){if(!G3)return flat(c,id,colr,bg);const t=G3.mkTex(id);G3.shot.col=COL[colr];G3.shot.mel=STOCK[colr].mel;G3.shot(c,t,p,undefined,bg,bg||cur.g);t.dispose()}
-$("grid").innerHTML=D.map(d=>`<article class="card" data-id="${d.id}" style="--g:${d.g}"><button aria-label="Look at ${d.name}"><canvas width="480" height="480"></canvas></button><div class="meta"><div><h3>${d.name}</h3><span data-p="${d.id}"></span></div><button class="btn">Quick add</button></div></article>`).join("");
+$("grid").innerHTML=D.map(d=>`<article class="card" data-id="${d.id}" style="--g:${d.g}"><button aria-label="Look at ${d.name}"><canvas width="480" height="480"></canvas></button><div class="meta"><div><h3>${d.name}</h3><span data-p="${d.id}"></span></div><button class="btn plus" aria-label="Quick add ${d.name}">+</button></div></article>`).join("");
 $("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=D.find(x=>x.id==b.closest(".card").dataset.id);const C=b.closest(".card");if(b.dataset.z){size=b.dataset.z;save("size",size);sizes();prices();addTo(d,d.cols[0],size,"front",0);C.querySelector(".pick").remove();C.querySelector(".meta .btn").hidden=false}
  else if(b.classList.contains("btn")){document.querySelectorAll(".pick").forEach(p=>{p.closest(".card").querySelector(".meta .btn").hidden=false;p.remove()});b.hidden=true;C.insertAdjacentHTML("beforeend",`<div class="pick" role="group" aria-label="Size for ${d.name}"><b>Which size?</b>${Object.keys(SZ).map(z=>`<button type="button" data-z="${z}">${z}</button>`).join("")}</div>`);C.querySelector(".pick button").focus({preventScroll:true})}else{show(d);if(mode!="turn")setMode("turn");turnTo(pl=="back"?Math.PI+.2:-.35,1);$("stage").scrollIntoView()}};
 function cards(){const q=$("q").value.trim().toLowerCase(),s=+$("sort").value,L=D.filter(d=>(tag=="All"||d.tag==tag)&&(d.id+d.name+d.line+d.tag).toLowerCase().includes(q));if(s)L.sort((a,b)=>(s==1?1:-1)*(a[co]-b[co]));for(const c of $("grid").children)c.hidden=!L.some(d=>d.id==c.dataset.id);for(const d of L)$("grid").append(document.querySelector(`[data-id=${d.id}]`));$("none").hidden=!!L.length}
-const tags=()=>chips($("tags"),["All",...new Set(D.map(d=>d.tag))],tag,v=>{tag=v;cards()});
+const tags=()=>chips($("tags"),["All",...new Set(D.map(d=>d.tag))],tag,v=>{tag=v;all();cards()}),all=()=>{$("grid").classList.add("all");$("moreG").hidden=true};$("moreG").onclick=all;
 $("q").oninput=$("sort").onchange=cards;$("clr").onclick=()=>{$("q").value="";tag="All";tags();cards()};
 
 /* ----- make your own ----- */
@@ -673,8 +695,8 @@ const ownFonts=()=>{letters($("fonts"),ART.OWN.text,()=>ART.OWN.font,f=>{ART.OWN
 const setWords=(t,from)=>{ART.OWN.text=t;for(const i of["txt","voW"])if(i!=from&&$(i))$(i).value=t;ownFonts();sayings(scriptOf(t)=="English"&&!t.trim()?langN:scriptOf(t));mk()};
 let langN="English";function sayings(g){langN=g;for(const b of $("lang").children)b.setAttribute("aria-pressed",b.dataset.v==g);$("sayings").innerHTML=LANG[g].say.map(x=>`<button type="button" data-v="${x}">${x}</button>`).join("")}
 let inkN="Rani",mt;
-const mk=()=>{clearTimeout(mt);mt=setTimeout(()=>{snap($("mk"),"own",mcol,"front","#ff5f9e");if(cur==OWN){setTex();if(voiceOn()&&$("qrOn").checked)drawCode();wake()}},120)};
-$("txt").oninput=()=>setWords($("txt").value,"txt");chips($("lang"),Object.keys(LANG),"English",v=>{const t=ART.OWN.text.trim();if(!t||Object.values(LANG).some(l=>l.say.includes(t)))setWords(LANG[v].say[0]);sayings(v)});$("sayings").onclick=e=>{const b=e.target.closest("button");if(b)setWords(b.dataset.v)};sayings("English");ownFonts();
+const mk=()=>{clearTimeout(mt);mt=setTimeout(()=>{snap($("mk"),"own",mcol,"front","#ffd9e7");if(cur==OWN){setTex();if(voiceOn()&&$("qrOn").checked)drawCode();wake()}},120)};
+$("txt").oninput=()=>setWords($("txt").value,"txt");chips($("lang"),Object.keys(LANG),"English",v=>{const t=ART.OWN.text.trim();if(!t||Object.values(LANG).some(l=>l.say.includes(t)))setWords(LANG[v].say[0]);sayings(v);$("sayings").hidden=false});$("sayings").onclick=e=>{const b=e.target.closest("button");if(b)setWords(b.dataset.v)};sayings("English");ownFonts();
 const setInk=v=>{inkN=v;ART.OWN.ink=INK[v];if(voiceOn())VO.draw(INK[v]);for(const i of["inks","voI"])if($(i))for(const b of $(i).children)b.setAttribute("aria-pressed",b.dataset.v==v);mk()};swatch($("inks"),Object.entries(INK),inkN,setInk);swatch($("mcols"),OWN.cols.map(n=>[n,COL[n]]),mcol,v=>{mcol=v;mk()});
 $("pic").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=document.createElement("canvas"),s=Math.min(1,1400/Math.max(i.width,i.height));k.width=i.width*s;k.height=i.height*s;k.getContext("2d").drawImage(i,0,0,k.width,k.height);ART.OWN.img=k;URL.revokeObjectURL(u);$("fn").textContent="Change picture";$("nopic").hidden=false;$("picE").textContent=Math.max(i.width,i.height)<1000?"This picture is small and may print soft. 1000 pixels or more is better.":"";mk()};i.onerror=()=>{$("picE").textContent="That file won't open as a picture. Use a PNG or JPG."};i.src=u;e.target.value=""};
 $("nopic").onclick=()=>{ART.OWN.img=null;$("nopic").hidden=true;$("fn").textContent="Choose a picture";$("picE").textContent="";mk()};
@@ -685,14 +707,14 @@ const voiceOn=()=>ART.OWN.img==VO.k;
 /* cheap redraw while it records or plays: the same sheet, painted again */
 function voDraw(){if(!voiceOn())return;VO.draw(ART.OWN.ink);if(cur!=OWN||!tex)return;const c=tex.image.getContext("2d");c.clearRect(0,0,1000,1000);ART.OWN.only=split();ART.own(c);ART.OWN.only=false;tex.needsUpdate=true;wake()}
 function voUse(){if(!voiceOn()){VO.draw(ART.OWN.ink);ART.OWN.img=VO.k;$("nopic").hidden=false;$("fn").textContent="Use a picture instead";$("picE").textContent=""}if(cur!=OWN)show(OWN,OWN.cols.includes(col)?col:mcol);else setTex();mk()}
-function voState(){const s=VO.state(),b=$("voR");if(!b)return;b.firstChild.textContent=s=="rec"?`Stop, ${Math.floor(VO.t)} of ${VO.MAX} s`:VO.sample()?"Record a voice":"Record again";b.lastChild.style.transform=`scaleX(${s=="rec"?VO.t/VO.MAX:0})`;$("voP").textContent=s=="play"?"Stop":"Play"}
+function voState(){const s=VO.state(),b=$("voR");if(!b)return;b.firstChild.textContent=s=="rec"?`Stop, ${Math.floor(VO.t)} of ${VO.MAX} s`:VO.sample()?"Record":"Record again";b.lastChild.style.transform=`scaleX(${s=="rec"?VO.t/VO.MAX:0})`;$("voP").textContent=s=="play"?"Stop":"Play"}
 VO.onDraw=()=>{voDraw();if(!VO.state())mk()};VO.onState=voState;VO.say=(t,bad)=>{if($("voS")){$("voS").textContent=t;$("voS").setAttribute("role",bad?"alert":"status")}};
 function voicePanel(){const first=!voiceOn();if(first&&Object.values(LANG).some(l=>l.say.includes(ART.OWN.text.trim())))setWords("Happy birthday");
- $("ctl").innerHTML=`<div class="voP"><div class="top3"><button class="btn go" id="voR" type="button">Record a voice<u></u></button><button class="btn" id="voP" type="button">Play</button><label class="btn">Use a voice note<input type="file" id="voN" class="vh" accept="audio/*,video/*,.opus,.ogg,.m4a"></label></div><p id="voS" role="status">${VO.sample()?"This is a sample tune. Record up to 15 seconds and watch the shirt.":"The voice is on the shirt. Press play to hear it."}</p><button class="btn dk2" id="voQ" type="button">Get the scan code that plays it</button><div class="duo"><div class="chips" id="voH" role="group" aria-label="Shape of the voice"></div><div class="chips sw" id="voI" role="group" aria-label="Ink"></div></div><input class="ta" id="voW" dir="auto" maxlength="60" aria-label="Words with the voice" placeholder="Words with it, in English, العربية or हिन्दी" autocomplete="off"><div class="chips" id="voF" role="group" aria-label="Lettering"></div><p style="font-weight:400;font-size:15px">The shirt shows the drawing of the voice. The scan code plays the sound.</p></div>`;
+ $("tCtl").innerHTML=`<div class="voP"><div class="r3"><button class="btn go" id="voR" type="button">Record<u></u></button><button class="btn" id="voP" type="button">Play</button><label class="btn">Voice note<input type="file" id="voN" class="vh" accept="audio/*,video/*,.opus,.ogg,.m4a"></label></div><p id="voS" role="status">${VO.sample()?"This is a sample. Record up to 15 seconds.":"The voice is on the shirt."}</p><div class="hear"><canvas id="voC" role="img" aria-label="Scan code that plays the voice"></canvas><div><b>Scan to hear it</b><p id="voL"></p><button class="link" id="voQ" type="button">Make it bigger</button></div></div><div class="chips" id="voH" role="group" aria-label="Shape of the voice"></div><details><summary>Words and colour</summary><div class="voM"><input class="ta" id="voW" dir="auto" maxlength="60" aria-label="Words with the voice" placeholder="English, العربية or हिन्दी" autocomplete="off"><div class="chips" id="voF" role="group" aria-label="Lettering"></div><div class="chips sw" id="voI" role="group" aria-label="Ink"></div></div></details></div>`;
  $("voW").value=ART.OWN.text;$("voW").oninput=()=>setWords($("voW").value,"voW");ownFonts();chips($("voH"),VO.shapes,VO.shape,v=>{VO.shape=v;voUse();voDraw();setTex();mk()});swatch($("voI"),Object.entries(INK),inkN,v=>{voUse();setInk(v)});
  $("voR").onclick=()=>{flyOut();voUse();turnTo(LY.print.s<0?Math.PI:-.12);VO.record()};$("voP").onclick=()=>{flyOut();voUse();turnTo(LY.print.s<0?Math.PI:-.12);VO.play()};$("voN").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;VO.stop();voUse();VO.say("Opening it");await VO.load(f,"The voice note is on the shirt. Press play to hear it.")};
- $("voQ").onclick=hearIt;voUse();voState()}
-const goVoice=()=>{if(!G3)$("ctl").hidden=false;setMode("voice");turnTo(LY.print.s<0?Math.PI:-.12);$("cv").scrollIntoView({block:"start"})};$("voGo").onclick=$("voGo2").onclick=goVoice;
+ $("voQ").onclick=hearIt;if(!$("qrOn").checked){$("qrOn").checked=true;$("qrBox").hidden=false}if(pl=="back"&&qPos=="Middle of back")qSpot("Lower back");voUse();drawCode();voState();smallCode()}
+const goVoice=()=>{setMode("voice");turnTo(LY.print.s<0?Math.PI:-.12);if(scrollY>200)$("stage").scrollIntoView()};$("voGo2").onclick=goVoice;
 
 /* ----- bag and checkout ----- */
 function addTo(d,c,z,p,withCode=$("qrOn").checked,more={}){if(d.drop&&!dropOpen())return toast("This drop has ended");const qr=withCode?{msg:$("qMsg").value.trim(),pos:where(LY.code),url:d==cur?codeUrl():scanUrl(d,c,$("qMsg").value)}:null;
@@ -734,30 +756,32 @@ let savedId="HELLO",forceLive=false;/* the sample tune is saved too, but only wi
 const isLive=()=>forceLive||!savedId||savedId=="HELLO"&&(ART.OWN.text.trim()!="Happy birthday"||VO.shape!="Bars"||!!$("qMsg").value.trim()),voiceId=()=>{if(!isLive())return savedId;LIVE.open();return LIVE.id};
 LIVE.pack=()=>({words:ART.OWN.text.trim(),message:$("qMsg").value.trim(),shape:VO.shape,a:VO.wav()});
 function bigCode(){const u=codeUrl(),k=qrCanvas(u,16),c=$("bC"),live=isLive(),st=LIVE.state;c.width=c.height=k.width;c.getContext("2d").drawImage(k,0,0);$("bO").href=u;$("bF").hidden=!!window.claude;$("bR").hidden=!(live&&st=="failed");
- $("bS").textContent=!live?"Ready. Point a phone at the code.":st=="ready"?LIVE.heard?`Played on ${LIVE.heard} phone${LIVE.heard>1?"s":""}`:"Ready. Point a phone at the code.":st=="failed"?window.claude?"Live voices work on the GitHub site, not here.":"No connection. Check the internet on this device.":"Getting ready";
- $("bN").textContent=live?"Live test. The voice goes from this device to the phone, locked on the way and never saved, so keep this page open. Anyone who scans can hear it.":savedId=="HELLO"?"This is the sample tune. Record a voice and the code will play that instead.":"This voice is saved with the website, so the code works any time."}
-LIVE.on=()=>{if($("big").open)bigCode()};
+ $("bS").textContent=codeState();$("bN").textContent=live?"The voice goes from this device to the phone, locked on the way and never saved, so keep this page open. Anyone who scans can hear it.":savedId=="HELLO"?"This is the sample tune. Record a voice and the code will play that instead.":"This voice is saved with the website, so the code works any time."}
+const codeState=()=>{const st=LIVE.state;return !isLive()?"Ready. Point a phone at it.":st=="ready"?LIVE.heard?`Played on ${LIVE.heard} phone${LIVE.heard>1?"s":""}`:"Ready. Keep this page open.":st=="failed"?window.claude?"New voices play on the GitHub site, not here.":"No connection. Check the internet on this device.":"Getting ready"};
+/* the same code, small, inside the voice panel */
+function smallCode(){const c=$("voC");if(!c||tool!="voice"||!voiceOn())return;const k=qrCanvas(codeUrl(),8);c.width=c.height=k.width;c.getContext("2d").drawImage(k,0,0);$("voL").textContent=codeState()}
+LIVE.on=()=>{if($("big").open)bigCode();smallCode()};
 const hearIt=()=>{VO.stop();flyOut();voUse();if(!$("qrOn").checked){$("qrOn").checked=true;$("qrBox").hidden=false}if(pl=="back"&&qPos=="Middle of back")qSpot("Lower back");drawCode();turnTo(LY.code.s<0?Math.PI+.12:-.12);if(!$("big").open)$("big").showModal();bigCode()};
 /* flies in until the code on the cloth is big enough for a phone */
 const flyIn=()=>{if(!G3)return;const l=LY.code,q=G3.spot(l.x,l.y,l.s),yaw=l.s<0?Math.PI:0,c=Math.cos(yaw),S=G3.S;turnTo(yaw);S.tp=0;S.tt.set(q.p[0]*c,q.p[1],q.p[2]*c);S.td=S.fit*.27;wake()},flyOut=()=>{if(G3){G3.S.tt.set(0,-.06,0);G3.S.td=G3.S.fit}};
 $("bZ").onclick=()=>{$("big").close();if(mode!="voice")setMode("voice");flyIn();$("cv").scrollIntoView({block:"start"});VO.say("Point a phone at the shirt.")};$("bR").onclick=()=>LIVE.retry();$("bF").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([VO.wav()],{type:"audio/wav"}));a.download=`voice-${savedId||LIVE.id}.wav`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-VO.onNew=()=>{savedId="";if($("qrOn").checked)drawCode()};
+VO.onNew=()=>{savedId="";drawCode()};
 /* opens the shop with a saved voice already on the shirt */
 async function openVoice(id){try{const m=(await(await fetch("voices/list.json",{cache:"no-store"})).json())[id];if(!m)throw 0;goVoice();VO.shape=VO.shapes.includes(m.shape)?m.shape:"Bars";if(await VO.load(await(await fetch("voices/"+m.file)).blob(),"The saved voice is on the shirt. Press play to hear it.")===false)return;savedId=id;setWords(m.words||"");setMode("voice");drawCode()}catch{toast("That voice isn't saved here")}}
-function drawCode(){if(!G3)return;G3.code($("qrOn").checked?qrCanvas(codeUrl()):null);G3.layer("code",LY.code);if(mode=="place")placePanel();wake()}
+function drawCode(){marks();smallCode();if(!G3)return;G3.code($("qrOn").checked?qrCanvas(codeUrl()):null);G3.layer("code",LY.code);if(mode=="place")placePanel();wake()}
 const showCode=()=>{if(mode!="turn")setMode("turn");turnTo(LY.code.s<0?Math.PI+.12:-.12)};
 $("qrOn").onchange=()=>{const on=$("qrOn").checked;if(on&&pl=="back"&&qPos=="Middle of back")qSpot("Lower back");$("qrBox").hidden=!on;drawCode();if(on)showCode()};let qt;$("qMsg").oninput=()=>{const long=fits($("qMsg").value)!=$("qMsg").value.trim();$("qLeft").textContent=long?"That is too long for a small code. The end will be cut off.":"It is printed, so it can't be changed later.";clearTimeout(qt);qt=setTimeout(drawCode,250)};
 chips($("qPos"),["Middle of back","Lower back"],qPos,v=>{qSpot(v);if(v=="Middle of back"&&pl=="back"){toast("Your print is there, so the code stays lower");qSpot("Lower back")}drawCode();showCode()});
 const drawScan=(d,c)=>{const k=$("scC");d.id=="own"?k.getContext("2d").clearRect(0,0,800,800):snap(k,d.id,c,"front");k.hidden=d.id=="own"};
 let scanD=null;function openScan(d,c,m){scanD=[d,c];$("scan").style.background=d.g;$("scL").textContent=m?"A message from the person wearing this shirt":"You just scanned a shirt";$("scQ").textContent=m||d.name;$("scS").textContent=(m&&d!=OWN?d.name+". ":"")+(STORY[d.id]||"");drawScan(d,c);if(!$("scan").open)$("scan").showModal()}
 $("qSee").onclick=()=>cur==OWN&&voiceOn()?hearIt():openScan(cur,col,fits($("qMsg").value));$("scBuy").onclick=()=>{$("scan").close();const[d,c]=scanD;if(d!=OWN)show(d,c);$("stage").scrollIntoView()};
-const wantCode=()=>{$("scan").close();$("stage").scrollIntoView();if(!$("qrOn").checked)$("qrOn").click();else showCode();$("qrBox").scrollIntoView({block:"center"});$("qMsg").focus({preventScroll:true})};$("scOwn").onclick=$("sTry").onclick=wantCode;
+const wantCode=()=>{$("scan").close();$("stage").scrollIntoView();if(!$("qrOn").checked)$("qrOn").click();else showCode();openTool("code");$("qMsg").focus({preventScroll:true})};$("scOwn").onclick=$("sTry").onclick=wantCode;
 const HELLO="You owe me a chai";$("sShow").onclick=()=>openScan(D[3],"White",HELLO);
 {const q=qrCanvas(scanUrl(D[3],"White",HELLO),10),x=$("sq").getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(q,0,0,600,600)}
 function route(){const vm=/^#voice(?:-([A-Z0-9]{3,16}))?$/i.exec(location.hash);if(vm){if(!$("load").hidden&&G3===null&&!$("modes").hidden)return;if(vm[1]?.toLowerCase()=="live"){forceLive=true;goVoice();return hearIt()}return vm[1]?openVoice(vm[1].toUpperCase()):goVoice()}const m=/^#([ws])-([a-z]+)-(\d)(?:-([A-Za-z2-7]*))?$/.exec(location.hash);if(!m)return;const d=m[2]=="own"?OWN:[...D,CAMEL].find(x=>x.id==m[2]);if(!d)return;const c=d.cols[m[3]]||d.cols[0];if(m[1]=="w"){let t="";try{t=dec(m[4]||"").slice(0,60)}catch{}openScan(d,c,t)}else if(d!=OWN)show(d,c)}
 addEventListener("hashchange",route);
 
-$("qMv").onclick=()=>{pick1="code";setMode("place");turnTo(LY.code.s<0?Math.PI:0);$("stage").scrollIntoView()};$("mvGo").onclick=()=>{pick1="print";setMode("place");turnTo(LY.print.s<0?Math.PI:0);$("stage").scrollIntoView()};
+$("qMv").onclick=()=>{pick1="code";setMode("place");turnTo(LY.code.s<0?Math.PI:0);$("stage").scrollIntoView()};
 let nt;$("nmT").oninput=()=>{clearTimeout(nt);nt=setTimeout(()=>{drawName();if(mode=="place")placePanel();else if(mode=="turn"&&nameNow().t)turnTo(LY.name.s<0?Math.PI:-.12);wake()},120)};
 const nmLetters=()=>letters($("nmF"),$("nmT").value,()=>nmFont,f=>{nmFont=f;drawName();wake()});nmLetters();$("nmT").addEventListener("input",nmLetters);swatch($("nmI"),Object.entries(INK),nmInk,v=>{nmInk=v;drawName();wake()});
 
@@ -787,7 +811,7 @@ function slip(){$("slip").textContent=`${$("gfMsg").value.trim()||"Your note sho
 $("gfOn").onchange=giftUI;$("gfMsg").oninput=$("gfFrom").oninput=slip;
 const ST=["Order received","Printing your shirt","On the way","Delivered"];function track(no){no=no.trim().toUpperCase();const mine=read("orders",[]).find(o=>o.no==no),s=TRACK[no]??(mine?0:null);$("tE").textContent=s==null?"I can't find that number. Check it on your order message: it starts with FW-.":no;$("tL").innerHTML=s==null?"":ST.map((t,i)=>`<li class="${i<=s?"on":""}">${t}</li>`).join("")}
 $("tF").onsubmit=e=>{e.preventDefault();track($("tN").value)};$("trGo").onclick=()=>{const o=read("orders",[]);$("tMine").innerHTML=o.length?`<b>Ordered on this device</b><div class="chips" style="margin-top:8px">${o.slice(0,6).map(x=>`<button type="button">${esc(x.no)}</button>`).join("")}</div>`:"";$("tE").textContent="";$("tL").innerHTML="";$("trk").showModal()};$("tMine").onclick=e=>{const b=e.target.closest("button");if(b){$("tN").value=b.textContent;track(b.textContent)}};
-$("rvs").innerHTML=REVIEWS.map(r=>`<article><span class="stars" aria-label="${+r.stars} of 5 stars">${"★".repeat(+r.stars)}${"☆".repeat(5-r.stars)}</span><p>${esc(r.text)}</p><p class="fine">${esc(r.name)}${r.shirt?", "+esc(r.shirt):""}</p></article>`).join("");$("noRev").hidden=!!REVIEWS.length;
+$("rvs").innerHTML=REVIEWS.map(r=>`<article><span class="stars" aria-label="${+r.stars} of 5 stars">${"★".repeat(+r.stars)}${"☆".repeat(5-r.stars)}</span><p>${esc(r.text)}</p><p class="fine">${esc(r.name)}${r.shirt?", "+esc(r.shirt):""}</p></article>`).join("");$("rev").hidden=!REVIEWS.length;$("noRev").hidden=true;
 let stars="5";chips($("rS"),["1","2","3","4","5"],stars,v=>stars=v);$("rvGo").onclick=()=>{$("rF").hidden=false;$("rOut").style.display="none";$("rvD").showModal()};$("rOut").style.display="none";
 $("rF").onsubmit=e=>{e.preventDefault();const no=$("rN").value.trim().toUpperCase(),t=$("rTx").value.trim();if(!/^FW-[A-Z0-9]{6}$/.test(no))return $("rE").textContent="Enter the order number from your order message. It looks like FW-7K2M9Q.";if(t.length<5)return $("rE").textContent="Write a few words about the shirt.";$("rE").textContent="";$("rPre").textContent=`Review for order ${no}\nStars: ${stars} of 5\n${t}`;$("rF").hidden=true;$("rOut").style.display="grid";$("rOut").hidden=false;if(SHOP.whatsapp){$("rWa").hidden=false;$("rWa").href=wa($("rPre").textContent,SHOP.whatsapp)}};$("rCopy").onclick=copyTo($("rCopy"),()=>$("rPre").textContent,"Copy review");
 for(const d of["big","scan","grp","trk","rvD"]){$(d).addEventListener("click",e=>{if(e.target==$(d)||e.target.closest("[data-close]"))$(d).close()})}$("scan").addEventListener("close",()=>{if(/^#w-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)});
@@ -837,7 +861,7 @@ tags();sizes();places();drawBag();show(cur);setMode("turn");route();
   const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)wake()});io.observe(cv);wake()}
  else{cv.hidden=true;$("modes").hidden=$("ctl").hidden=true;$("load").hidden=false;$("load").textContent="3D needs WebGL, which is off in this browser. You can still shop below."}
  if(/^#voice/i.test(location.hash))route();
- for(const c of document.querySelectorAll(".card")){const d=D.find(x=>x.id==c.dataset.id);snap(c.querySelector("canvas"),d.id,d.cols[0],"front",d.g);await new Promise(r=>setTimeout(r,16))}
+ for(const c of document.querySelectorAll(".card")){const d=D.find(x=>x.id==c.dataset.id);snap(c.querySelector("canvas"),d.id,d.cols[0],"front",calmer(d.g));await new Promise(r=>setTimeout(r,16))}
  setWords($("txt").value,"txt");snap($("dc"),"camel","White","front");drawCode();if(scanD)drawScan(...scanD);spy();setTimeout(()=>{if(!$("scan").open&&!/^#voice/i.test(location.hash)&&mode!="voice")openDemo()},500);
 })();
 }
