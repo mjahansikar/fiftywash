@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiftywash</title>
-<meta name="claude:search" content="Online shop for printed T-shirts with a live 3D shirt you can turn, stretch, zoom into thread by thread, wash up to 50 times and see on a body with your height, weight and skin tone or on your own photo. Shoppers pick a print, colour, size and placement, design their own print or describe it to AI, add a scannable code with a message on the back, order for a group or as a gift, then go through bag, delivery and payment steps. Bright poster colours that change with each design, chubby Indian-style lettering. Also: t-shirt store, tshirt website, custom tee designer, ecommerce demo.">
+<meta name="claude:search" content="Online shop for printed T-shirts with a live 3D shirt you can turn, stretch, zoom into thread by thread and see on a body with your height, weight and skin tone or on your own photo. Shoppers pick a print, colour, size and placement, design their own print or describe it to AI, add a scannable code with a message on the back, order for a group or as a gift, then go through bag, delivery and payment steps. Bright poster colours that change with each design, chubby Indian-style lettering. Also: t-shirt store, tshirt website, custom tee designer, ecommerce demo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&family=Mukta:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Aref+Ruqaa:wght@700&family=Baloo+Bhaijaan+2:wght@800&family=Kalam:wght@700&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@700&family=Pacifico&family=Permanent+Marker&family=Rakkas&family=Reem+Kufi:wght@700&family=Rozha+One&family=Yatra+One&display=swap">
 <style>
@@ -69,10 +69,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--rani);margin:0}
 .arr{position:absolute;top:calc(50% - 26px);width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--dark);display:grid;place-items:center}
 .arr svg{width:22px}.arr:first-of-type{left:0}
 #next{right:0}#prev{left:0}
-#half{position:absolute;top:2%;bottom:6px;left:50%;border-left:3px dashed var(--dark);pointer-events:none}
-#half b{position:absolute;bottom:0;background:var(--dark);color:#fff;padding:2px 10px;border-radius:8px;white-space:nowrap;font-size:15px}
-#half b:first-child{right:10px}#half b:last-child{left:8px}
-.modes .xm,.modes.all #mMore{display:none}.modes.all .xm{display:block}.modes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:5px;gap:3px;position:relative}
+.modes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:5px;gap:3px;position:relative}
 .modes button{border:0;background:none;min-height:48px;border-radius:12px;font-weight:700;padding:2px 4px;color:var(--dark)}
 .modes button:hover{background:#22122b14}.modes button[aria-pressed=true]{background:var(--dark);color:#fff}
 .ctl{min-height:158px;padding-top:12px;position:relative}
@@ -118,7 +115,7 @@ body.lock{overflow:hidden}
     <div class="box"><canvas id="ph" hidden aria-label="Your photo" role="img"></canvas><canvas id="cv" tabindex="0" role="img" aria-label="3D T-shirt. Drag, or use the left and right arrow keys, to turn it."></canvas>
     <div class="duoL" aria-hidden="true"><b>Front</b><b>Back</b></div>
     <div id="load">Folding out the shirt…</div>
-    <canvas id="ov" hidden aria-hidden="true"></canvas><div id="pts" hidden></div><div id="busy" role="status" hidden></div><div id="half" hidden><b>New</b><b id="halfT"></b></div>
+    <canvas id="ov" hidden aria-hidden="true"></canvas><div id="pts" hidden></div><div id="busy" role="status" hidden></div>
     <button class="arr" id="prev" aria-label="Previous design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
     <button class="arr" id="next" aria-label="Next design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
     </div>
@@ -241,13 +238,13 @@ footer :focus-visible{outline-color:#fff}
   <div><b class="big">2 to 4 days</b>Delivery across the UAE. India takes 4 to 7 days.</div>
   <div><b class="big" id="freeB">Free</b><span id="freeT"></span></div>
   <div><b class="big">14 days</b>To swap the size or send it back, unworn. Shirts with your own print can be returned only if we got something wrong.</div>
-  <details><summary>How do I wash it?</summary><p>Inside out, cold water, mild soap, hang it in the shade. Don't iron on the print. The Wash test on each shirt shows what to expect over time.</p></details>
+  <details><summary>How do I wash it?</summary><p>Inside out, cold water, mild soap, hang it in the shade. Don't iron on the print.</p></details>
   <details><summary>Which print type is best?</summary><p>Screen print lasts longest and suits bold art. DTF gives the sharpest colour but is a film on top of the cloth, so it can crack with hot washing. DTG sinks into the cotton: softest to touch, and it fades gently.</p></details>
   <details><summary>What happens to my photo?</summary><p>It stays on your phone or computer. Your outline is found and the shirt is drawn over it in your own browser, nothing is uploaded, and the photo is gone when you close the page. Use a photo of yourself, or of someone who has said yes.</p></details>
   <details><summary>Can I pay when it arrives?</summary><p>Yes. Choose cash on delivery at checkout.</p></details>
 </div></section>
 </main>
-<footer class="band"><div class="in"><a class="logo" href="#stage">Fiftywash</a><a href="#shop">Shop all</a><a href="#make">Make your own</a><a href="#sizes">Sizes</a><a href="#help">Delivery and returns</a><button class="link" id="trGo">Track my order</button><button class="link" id="rvGo">Write a review</button><p>Demo store. No payment is taken and no order is sent. The 3D wash, stretch and fit views are simulations, not lab results. Shirt colours and sizes follow the Gildan Softstyle 64000 chart; not affiliated with Gildan.</p></div></footer>
+<footer class="band"><div class="in"><a class="logo" href="#stage">Fiftywash</a><a href="#shop">Shop all</a><a href="#make">Make your own</a><a href="#sizes">Sizes</a><a href="#help">Delivery and returns</a><button class="link" id="trGo">Track my order</button><button class="link" id="rvGo">Write a review</button><p>Demo store. No payment is taken and no order is sent. The 3D stretch and fit views are simulations, not lab results. Shirt colours and sizes follow the Gildan Softstyle 64000 chart; not affiliated with Gildan.</p></div></footer>
 
 <style>
 .bar{display:none}
@@ -334,7 +331,7 @@ const D=[
  ["auto","Rickshaw racer","First at every signal.","#ff7a59",["White", "Black", "Navy", "Sport Grey"],65,1099,"Street"],
  ["chai","Cutting chai","Half a glass, full recharge.","#f7a8c4",["White", "Black", "Navy", "Sport Grey"],59,999,"Food"],
  ["train","The 8:47 local","Mind the gap. Find a seat.","#8fc4f5",["White", "Black", "Navy", "Sport Grey"],65,1099,"Street"],
- ["bloom","Night bloom","Glows after dark. Try the Light test.","#b7a4f2",["Black", "Navy"],75,1249,"Nature",1],
+ ["bloom","Night bloom","Glows after dark.","#b7a4f2",["Black", "Navy"],75,1249,"Nature",1],
  ["dune","Dune shift","Last light over the sand.","#ffa552",["Black", "White", "Navy", "Sport Grey"],59,999,"Nature"],
  ["tape","Side B","Rewind it with a pencil.","#ffd84d",["White", "Black", "Navy", "Sport Grey"],59,999,"Retro"],
  ["rain","Monsoon mode","Umbrella up, plans cancelled.","#6fc3ea",["White", "Black", "Navy", "Sport Grey"],59,999,"Nature"],
@@ -460,7 +457,7 @@ const CAMEL={id:"camel",name:"Karak camel",line:"Limited: this week's print.",g:
 const FRONT={x:0,y:-27.9,h:13.5,a:0,s:1},SPOT={front:FRONT,chest:{x:9.7,y:-19.1,h:4.1,a:0,s:1},back:{x:0,y:-23,h:14.4,a:0,s:-1}},CODE={"Middle of back":{x:0,y:-29,h:4.2,a:0,s:-1},"Lower back":{x:0,y:-49,h:4.2,a:0,s:-1}};
 const LY={print:{...FRONT},name:{x:0,y:-46,h:10,a:0,s:1},code:{...CODE["Middle of back"]},two:{x:0,y:-24,h:13,a:0,s:-1}};let nameMoved=false,pick1="print";
 let co=read("co","AE"),bag=read("bag",[]);if(!SHOP[co])co="AE";if(!Array.isArray(bag))bag=[];
-let cur=D[0],col=cur.cols[0],size=read("size","M"),pl="front",mode="turn",meth=0,wash=50,light="Day",body=read("body",{h:172,w:70}),who="A body like mine",skin=read("skin",4),shot=null,ease=10,mcol="White",tag="All";if(!SZ[size])size="M";
+let cur=D[0],col=cur.cols[0],size=read("size","M"),pl="front",mode="turn",body=read("body",{h:172,w:70}),who="A body like mine",skin=read("skin",4),shot=null,ease=10,mcol="White",tag="All";if(!SZ[size])size="M";
 const money=n=>SHOP[co].cur+n.toLocaleString("en-IN");
 const chips=(el,list,on,f)=>{el.innerHTML=list.map(x=>`<button type="button" data-v="${x}" aria-pressed="${x==on}">${x}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b){for(const o of el.children)o.setAttribute("aria-pressed",o==b);f(b.dataset.v)}}};
 const swatch=(el,list,on,f)=>{el.innerHTML=list.map(([n,c])=>`<button type="button" data-v="${n}" style="--c:${c}" aria-label="${n}" title="${n}" aria-pressed="${n==on}"></button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b){for(const o of el.children)o.setAttribute("aria-pressed",o==b);f(b.dataset.v)}}};
@@ -468,7 +465,7 @@ const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTim
 
 /* ----- product panel ----- */
 let tex=null;
-function ground(){const n=mode=="light"&&light=="Night";document.documentElement.style.setProperty("--g",cur.g);G3?.U.ground.value.setStyle(cur.g);$("stage").classList.toggle("night",n);$("stage").style.background=n?"#332e63":""}
+function ground(){document.documentElement.style.setProperty("--g",cur.g);G3?.U.ground.value.setStyle(cur.g);}
 const split=()=>cur==OWN&&!!ART.OWN.img&&!!ART.OWN.text.trim();
 let nmFont="Modak",nmInk="Rani";const nameNow=()=>split()?{t:ART.OWN.text.trim().replace(/\s+/g," "),f:ART.OWN.font,c:ART.OWN.ink}:{t:$("nmT").value.trim(),f:nmFont,c:INK[nmInk]};
 function drawName(){if(!G3)return;const{t,f,c}=nameNow();$("nmBox").hidden=split();$("nmO").hidden=!t;marks();if(!t){G3.name(null);if(pick1=="name")pick1="print";return}const k=document.createElement("canvas");k.width=k.height=1024;const x=k.getContext("2d"),F=s=>x.font=fontCss(f,s);x.textAlign="center";if(scriptOf(t)=="العربية")x.direction="rtl";F(100);const m=x.measureText(t),up=m.actualBoundingBoxAscent,dn=m.actualBoundingBoxDescent,s=Math.min(98000/m.width,96000/(up+dn),420);F(s);x.fillStyle=c;x.fillText(t,512,512+(up-dn)*s/200);G3.name(k);
@@ -491,16 +488,15 @@ $("next").onclick=()=>step(1);$("prev").onclick=()=>step(-1);
 $("cur").onclick=()=>{co=co=="AE"?"IN":"AE";save("co",co);prices();drawBag();cards();toast(co=="AE"?"Prices in AED, delivery in the UAE":"Prices in ₹, delivery in India")};
 
 /* ----- ways to check the shirt ----- */
-const MODES=[["turn","Turn"],["me","Try on"],["pull","Stretch"],["wash","Wash"],["zoom","Zoom",1],["light","Light",1]];
-$("modes").innerHTML=MODES.map(([k,n,x])=>`<button data-m="${k}" aria-pressed="false"${x?` class="xm"`:""}>${n}</button>`).join("")+`<button id="mMore" aria-expanded="false">More</button>`;
-$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="mMore"){$("modes").classList.add("all");$("modes").children[4].focus();return}const m=b.dataset.m,same=m==mode;if(!same)setMode(m);again(m,same)};
+const MODES=[["turn","Turn"],["me","Try on"],["pull","Stretch"],["zoom","Zoom"]];
+$("modes").innerHTML=MODES.map(([k,n])=>`<button data-m="${k}" aria-pressed="false">${n}</button>`).join("");
+$("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m,same=m==mode;if(!same)setMode(m);again(m,same)};
 /* pressing a test always shows something, and pressing it again shows the next thing */
 let pullT=0;const stopPull=()=>{if(pullT){cancelAnimationFrame(pullT);pullT=0;if(G3&&!drag)G3.S.grab=false}};
 function again(m,same){if(!G3)return;stopPull();const nextChip=id=>{const c=[...$(id).children],i=c.findIndex(x=>x.getAttribute("aria-pressed")=="true");c[(i+1)%c.length].click()};
  if(m=="turn"){if(both){both=false;setDuo(false);twUI()}G3.S.ty+=Math.PI/2;G3.S.tp=.02;wake()}
  if(m=="pull")pullDemo();
- if(m=="zoom"&&same)nextChip("sp");if(m=="light"&&same)nextChip("lt");
- if(m=="wash"){const t0=performance.now(),f=t=>{if(mode!="wash")return pullT=0;const k=Math.min(1,Math.max(0,t-t0)/2600);wash=Math.max(1,Math.round(50*k));if($("wr"))$("wr").value=wash;doWash();pullT=k<1?requestAnimationFrame(f):0};if(!calm)pullT=requestAnimationFrame(f)}}
+ if(m=="zoom"&&same)nextChip("sp");}
 function pullDemo(){const t0=performance.now()+(calm?0:450);let n=-1;const f=t=>{if(mode!="pull")return stopPull();const s=(t-t0)/1000,c=Math.floor(s/2.3),q=s-c*2.3;if(c>1){pullT=0;G3.S.grab=false;wake();return}
   if(s>=0){if(c!=n&&q<1.35){n=c;G3.hands()}const S=G3.S;if(q<1.35)S.to.set((c?11:9)*Math.min(1,q/.6)**.7,-2*Math.min(1,q/.6),0);else if(S.grab)S.grab=false}wake();pullT=requestAnimationFrame(f)};pullT=requestAnimationFrame(f)}
 /* ----- both sides at once ----- on while a tool is open, or when asked for; anything can be dragged, also across */
@@ -528,7 +524,7 @@ function slide(h){if(!h?.uv)return;const l=LY[pick1],sd=Math.sign(G3.side[h.face
 function twUI(){if(!$("twB"))return;$("twB").textContent=both?"Show one side":"Show front and back";$("twT").textContent=both?"Drag any design. Pull it across to the other side.":"Drag the shirt to turn it."}
 const SPOTS={Print:[0,-24,1,.62,"Look at the ink edge sitting on the cotton."],Threads:[11,-46,1,.17,"Single jersey knit. Each V is one loop of yarn."],Collar:[0,-7.5,1,.62,"Ribbed collar, about 2 cm deep."],Sleeve:[37,-19,1,.62,"Two rows of stitching on the cuff."],Hem:[-9,-69.5,1,.62,"Double-stitched hem, so it won't curl open."],Shoulder:[21.8,-10,1,.7,"The sleeve is set in along this seam."]};
 function turnTo(y,now){if(!G3)return;const S=G3.S;y+=Math.round((S.yaw-y)/6.2832)*6.2832;S.ty=y;S.tp=.02;if(now)S.yaw=y-1.5;wake()}
-function spot(k){const[x,y,sd,d,t]=SPOTS[k];$("tip").textContent=t;if(!G3)return;const S=G3.S,q=G3.spot(x,y,sd),yaw=-Math.atan2(q.n[0],q.n[2])*.85,c=Math.cos(yaw),s=Math.sin(yaw);S.ty=Math.round(S.yaw/6.2832)*6.2832+yaw;S.tp=k=="Collar"?.32:0;const Y=q.p[1],Z=-q.p[0]*s+q.p[2]*c;S.tt.set(q.p[0]*c+q.p[2]*s,Y*Math.cos(S.tp)-Z*Math.sin(S.tp),Y*Math.sin(S.tp)+Z*Math.cos(S.tp));S.td=d*S.fit/5.1*1.25;$("zr").value=Math.log(S.fit/S.td)*100;wake()}
+function spot(k){let[x,y,sd,d,t]=SPOTS[k];if(k=="Print"){x=LY.print.x;y=LY.print.y;sd=LY.print.s}$("tip").textContent=t;if(!G3)return;const S=G3.S,q=G3.spot(x,y,sd),yaw=(sd<0?Math.PI:0)-Math.atan2(sd*q.n[0],sd*q.n[2])*.85,c=Math.cos(yaw),s=Math.sin(yaw);S.ty=Math.round(S.yaw/6.2832)*6.2832+yaw;S.tp=k=="Collar"?.32:0;const Y=q.p[1],Z=-q.p[0]*s+q.p[2]*c;S.tt.set(q.p[0]*c+q.p[2]*s,Y*Math.cos(S.tp)-Z*Math.sin(S.tp),Y*Math.sin(S.tp)+Z*Math.cos(S.tp));S.td=d*S.fit/5.1*1.25;$("zr").value=Math.log(S.fit/S.td)*100;wake()}
 let tool="",face="a";
 /* the design being edited: the shirt's own print, or the second one */
 const ED=()=>tool=="design"&&face=="b"?ART.TWO:ART.OWN;
@@ -543,17 +539,14 @@ function marks(){const on={design:cur==OWN&&!voiceOn()||twoOn(),voice:cur==OWN&&
 function openTool(k,stay){if(k=="name"&&split()){if(!voiceOn()){openTool("design");face="a";editing();return $("txt").focus({preventScroll:true})}openTool("voice");document.querySelector(".voP details").open=true;$("voW").focus({preventScroll:true});return}tool=k;$("bMain").hidden=true;$("tool").hidden=false;$("tN").textContent=TOOL[k];for(const p of $("tool").querySelectorAll("[data-t]"))p.hidden=!p.dataset.t.split(" ").includes(k);document.body.classList.add("tool");if(!stay){if(k=="voice")goVoice();else if(k=="place"){pick1="print";setMode("place");turnTo(LY.print.s<0?Math.PI:0)}else if(mode!="turn")setMode("turn");if(k=="code"&&!$("qrOn").checked)$("qrOn").click();if(k=="name")turnTo(LY.name.s<0?Math.PI:-.12);if(k=="design"){face=cur!=OWN||voiceOn()?"b":"a";editing()}}pick1=mine();setDuo(true);flipUI();note();if(G3&&has(pick1))G3.layer("sel",LY[pick1]);$("tN").focus({preventScroll:true});spy();if(innerWidth<=940||scrollY>200)$("stage").scrollIntoView()}
 function closeTool(stay){if(!tool)return;const m=mode;tool="";$("bMain").hidden=false;$("tool").hidden=true;document.body.classList.remove("tool");if(!stay){both=LY.print.s<0||twoOn()&&LY.two.s<0||$("qrOn").checked&&LY.code.s<0||has("name")&&LY.name.s<0;setMode("turn")}marks();spy()}
 $("tiles").onclick=e=>{const b=e.target.closest("button");if(b)openTool(b.dataset.k)};$("tX").onclick=()=>closeTool();$("flip").onclick=()=>{const k=mine(),l=LY[k];l.s=-l.s;l.x=-l.x;pick1=k;if(k=="code"&&l.s<0&&backBusy())Object.assign(l,CODE["Lower back"]);apply(k);if(mode=="place")placePanel()};
-function setMode(m){if(m!="voice")VO.stop();mode=m;if(m=="voice"||m=="place"){if(tool!=m)openTool(m,true)}else if(tool=="voice"||tool=="place")closeTool(true);for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==m);const c=$("ctl"),S=G3?.S,U=G3?.U;$("half").hidden=m!="wash";$("cv").classList.toggle("pull",m=="pull"||m=="zoom"||m=="place"||(m=="me"&&who=="My photo"&&!!shot));
- if(S){S.tt.set(0,m=="me"?.05:-.06,0);S.td=S.fit*(m=="me"?1.5:1);S.tp=.02;if(m!="turn"&&m!="light"&&m!="wash")S.ty=Math.round(S.yaw/6.2832)*6.2832-(m=="me"?.3:.12);U.wash.value=0;U.split.value=-1;U.night.value=m=="light"&&light=="Night"?1:0;U.warm.value=m=="light"&&light=="Shop"?1:0;G3.bo.visible=m=="me";if(m!="me"){isFull=false;full(false);leavePhoto()}if(m!="me"){G3.grp.scale.set(1,1,1);G3.grp.position.y=0;G3.fit(1.128,74)}U.meth.value=meth}
+function setMode(m){if(m!="voice")VO.stop();mode=m;if(m=="voice"||m=="place"){if(tool!=m)openTool(m,true)}else if(tool=="voice"||tool=="place")closeTool(true);for(const b of $("modes").children)b.setAttribute("aria-pressed",b.dataset.m==m);const c=$("ctl"),S=G3?.S,U=G3?.U;$("cv").classList.toggle("pull",m=="pull"||m=="zoom"||m=="place"||(m=="me"&&who=="My photo"&&!!shot));
+ if(S){S.tt.set(0,m=="me"?.05:-.06,0);S.td=S.fit*(m=="me"?1.5:1);S.tp=.02;if(m!="turn")S.ty=Math.round(S.yaw/6.2832)*6.2832-(m=="me"?.3:.12);G3.bo.visible=m=="me";if(m!="me"){isFull=false;full(false);leavePhoto()}if(m!="me"){G3.grp.scale.set(1,1,1);G3.grp.position.y=0;G3.fit(1.128,74)}}
  if(m=="turn"){c.innerHTML=`<div class="chips" id="vw" hidden></div><p id="twT">Drag the shirt to turn it.</p><div class="mid"><button class="btn thin" id="twB" type="button">Show front and back</button></div>`;$("twB").onclick=()=>{both=!both;setDuo(both);twUI()};twUI();chips($("vw"),["Front","Side","Back","Inside collar"],"",v=>{if(v=="Inside collar"){turnTo(0);if(S)S.tp=.72}else turnTo({Front:0,Side:-1.35,Back:Math.PI}[v])})}
  if(m=="pull")c.innerHTML=`<p>Now you: grab the shirt with your finger and pull. Let go and it springs back.</p>`;
  if(m=="zoom"){c.innerHTML=`<div class="chips" id="sp"></div><p id="tip">Tap any spot on the shirt to fly in.</p><input type="range" id="zr" min="0" max="320" value="0" aria-label="Zoom">`;chips($("sp"),Object.keys(SPOTS),"Print",spot);$("zr").oninput=e=>{if(S){S.td=S.fit/Math.exp(e.target.value/100);if(S.tt.length()<.1)S.tt.set(0,.2,.36);if(+e.target.value<8)S.tt.set(0,-.06,0);wake()}};spot("Print")}
- if(m=="wash"){c.innerHTML=`<label for="wr">Washes: <span id="wn"></span></label><input type="range" id="wr" min="1" max="50" value="${wash}"><div class="chips" id="mt"></div><p id="wt"></p>`;const N=["Screen print","DTF","DTG"];chips($("mt"),N,N[meth],v=>{meth=N.indexOf(v);doWash()});$("wr").oninput=e=>{wash=+e.target.value;doWash()};doWash();turnTo(pl=="back"?Math.PI:0)}
  if(m=="me")mePanel();if(m=="voice")voicePanel();
  setDuo(!!tool||m=="turn"&&both);if(m=="place")placePanel();
- if(m=="light"){c.innerHTML=`<div class="chips" id="lt"></div><p id="lp"></p>`;const f=v=>{light=v;if(U){U.night.value=v=="Night"?1:0;U.warm.value=v=="Shop"?1:0}ground();$("lp").textContent=v=="Night"?(cur.glow?"This print holds light and glows green.":"Street light only. Try Night bloom, it glows."):v=="Shop"?"Warm indoor bulbs shift colours towards yellow.":"Neutral daylight, the truest colour.";wake()};chips($("lt"),["Day","Shop","Night"],light,f);f(light)}
  ground();wake()}
-function doWash(){const w=wash/50,wear=[.16,.20,.42][meth];$("wn").textContent=wash;$("halfT").textContent=`After ${wash}`;$("wt").textContent=`Shirt colour about ${Math.round(100-w*18)}%, print about ${Math.round(100-w*wear*100-(meth==1?w*10:0))}%, length ${(w*1.8).toFixed(1)} cm shorter. Simulation.`;if(G3){G3.U.wash.value=w;G3.U.meth.value=meth}wake()}
 const chest=()=>92*Math.sqrt(body.w/(body.h/100)**2/22.5)*Math.sqrt(body.h/175);
 function pick(){save("body",body);const c=chest()+ease;size=Object.keys(SZ).reduce((a,b)=>Math.abs(SZ[b][0]*2-c)<Math.abs(SZ[a][0]*2-c)?b:a);save("size",size);sizes();prices();szChips();fit()}
 function fit(){const c=chest(),z=SZ[size],gap=Math.round(z[0]*2-c),hh=body.h/175;$("hn").textContent=body.h+" cm";$("kn").textContent=body.w+" kg";
@@ -659,7 +652,7 @@ function wake(){idle=0;awake=performance.now();if(!raf&&G3&&vis){last=awake;raf=
 function tick(t){raf=0;if(!vis)return;const dt=Math.min(.033,(t-last)/1000||.016);last=t;const S=G3.S,U=G3.U,e=calm?1:1-Math.exp(-dt*6),y0=S.yaw;
  S.yaw+=(S.ty-S.yaw)*(drag=="turn"?(calm?1:.4):e);S.pitch+=(S.tp-S.pitch)*e;S.dist+=(S.td-S.dist)*e;S.tgt.lerp(S.tt,e);
  const air=calm||mode=="zoom"?0:Math.max(VO.loud()*2.6,1-(t-awake)/9000,0);if(calm&&!S.grab)G3.still();else G3.cloth(dt,calm||S.duo?0:S.yaw-y0,air);
- U.split.value=mode=="wash"?G3.re.domElement.width/2:-1;G3.draw();
+ G3.draw();
  idle=Math.abs(S.ty-S.yaw)+Math.abs(S.tp-S.pitch)+Math.abs(S.td-S.dist)+S.tgt.distanceTo(S.tt)<.003&&!S.grab&&!air&&(calm||S.move<.05)?idle+1:0;if(idle<4)raf=requestAnimationFrame(tick)}
 cv.addEventListener("pointerdown",e=>{if(!G3||e.button)return;stopPull();px=e.clientX;py=e.clientY;mv=0;drag="turn";if(duo()){const k=under(G3.hit(e));drag=k?"slide":"";if(k){pick1=k;if(mode=="place")placePanel();G3.layer("sel",LY[k]);note()}}if(G3.S.photo&&$("cv").classList.contains("brush"))brush(e);if(mode=="pull"){const h=G3.hit(e);if(h){drag="pull";pd=h.distance;G3.pin(h)}}cv.setPointerCapture(e.pointerId);wake()});
 cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py,S=G3.S;mv+=Math.abs(dx)+Math.abs(dy);px=e.clientX;py=e.clientY;const u=2*G3.HF*(drag=="pull"?pd:S.dist)/cv.clientHeight;
@@ -847,9 +840,6 @@ $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)b.dataset.t=="bag"
 const ownFirst=()=>{openTool("design");if(cur!=OWN)show(OWN,OWN.cols.includes(col)?col:mcol);face=voiceOn()?"b":"a";editing()};
 document.addEventListener("click",e=>{if(e.target.closest('a[href="#make"]')){e.preventDefault();ownFirst();$("stage").scrollIntoView()}});if(location.hash=="#make")setTimeout(ownFirst,0);
 const spy=()=>{const y=innerHeight*.45,on=$("shop").getBoundingClientRect().top<=y?"shop":tool=="design"?"make":"stage",end=$("shop").getBoundingClientRect().bottom<y;for(const b of $("tabs").children)b.setAttribute("aria-current",!end&&b.dataset.t==on);const a=$("add").getBoundingClientRect();$("bar").classList.toggle("off",$("stage").getBoundingClientRect().bottom<140||(a.top<innerHeight-130&&a.bottom>70))};addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);
-/* ----- opening: the shirt goes through 50 washes once, then turns back to new ----- */
-let demo=0;const stopDemo=()=>{if(demo){cancelAnimationFrame(demo);demo=0;wash=50}};for(const x of["pointerdown","keydown","wheel","touchstart"])addEventListener(x,e=>{if(demo){const m=e.target.closest?.("[data-m]");stopDemo();if(!m&&mode=="wash"&&!e.target.closest?.("#ctl"))setMode("turn")}},{capture:true,passive:true});
-function openDemo(){try{if(sessionStorage.jhk_demo)return;sessionStorage.jhk_demo=1}catch{}if(calm||!G3||mode!="turn"||scrollY>80||document.hidden)return;wash=1;setMode("wash");const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0-700)/3600)),w=Math.max(1,Math.round(50*k*k*(3-2*k)));if(w!=wash){wash=w;if($("wr"))$("wr").value=w;doWash()}if(t-t0<6600)demo=requestAnimationFrame(f);else{demo=0;wash=50;setMode("turn");turnTo(-.35)}};demo=requestAnimationFrame(f)}
 
 /* ----- start ----- */
 $("chart").innerHTML=Object.entries(SZ).map(([k,v])=>`<tr><td>${k}</td>${v.map(x=>`<td>${x} cm</td>`).join("")}</tr>`).join("");
@@ -865,7 +855,7 @@ tags();sizes();places();drawBag();show(cur);setMode("turn");route();
  else{cv.hidden=true;$("modes").hidden=$("ctl").hidden=true;$("load").hidden=false;$("load").textContent="3D needs WebGL, which is off in this browser. You can still shop below."}
  if(/^#voice/i.test(location.hash))route();
  for(const c of document.querySelectorAll(".card")){const d=D.find(x=>x.id==c.dataset.id);snap(c.querySelector("canvas"),d.id,d.cols[0],"front",calmer(d.g));await new Promise(r=>setTimeout(r,16))}
- setWords($("txt").value,"txt");snap($("dc"),"camel","White","front");drawCode();if(scanD)drawScan(...scanD);spy();setTimeout(()=>{if(!$("scan").open&&!/^#voice/i.test(location.hash)&&mode!="voice")openDemo()},500);
+ setWords($("txt").value,"txt");snap($("dc"),"camel","White","front");drawCode();if(scanD)drawScan(...scanD);spy();
 })();
 }
 </script>

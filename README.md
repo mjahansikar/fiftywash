@@ -1,6 +1,6 @@
 # Fiftywash
 
-A T-shirt shop where people test the shirt before they buy it: turn it, stretch it, zoom in to the thread, wash it 50 times, and see it on a body like theirs or on their own photo.
+A T-shirt shop where people test the shirt before they buy it: turn it, stretch it, zoom in to the thread, and see it on a body like theirs or on their own photo.
 
 It is a plain website. There is nothing to build or install: open `index.html` through any web server or GitHub Pages.
 
@@ -33,7 +33,7 @@ Everything in these files can be read by anyone who opens the website. Never put
 1. Buy a domain and put it in `SITE`. A printed scan code can never be changed, so print none before this.
 2. Add the WhatsApp number.
 3. Replace the sample prices, delivery times and return rules.
-4. Wash real samples and correct the wash figures.
+4. Wash real samples before promising anything about washing.
 5. Card, Apple Pay and UPI need a payment provider and a small server. They are shown but do not work yet.
 
 ## Files
