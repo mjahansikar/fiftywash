@@ -56,7 +56,7 @@ Everything in these files can be read by anyone who opens the website. Never put
 3. Add a line to `voices/list.json`, for example: `"MAA2026": {"file": "maa.wav", "words": "Happy birthday", "shape": "Heart"}`. The name uses 3 to 16 capital letters and digits. Shapes: Bars, Ribbon, Ring, Heart.
 4. Open `#voice-MAA2026` after the shop's address. The shirt and its code are ready.
 
-This repo is public, so anyone can find and play these voices. Add only voices whose owner agreed. Open `#voice-live` to check that live voices work on the internet connection you are using.
+This repo is public, so anyone can find and play these voices. Add only voices whose owner agreed. Open `check.html` on the laptop and on a phone to see whether live voices work on the internet you are using.
 
 ## AI drawing while testing
 
