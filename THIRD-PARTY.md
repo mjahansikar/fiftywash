@@ -13,5 +13,7 @@
 | Anton, Pacifico, Lalezar, Baloo Bhaijaan 2, Reem Kufi, Aref Ruqaa, Rakkas, Noto Nastaliq Urdu, Rozha One, Kalam, Yatra One, loaded from Google Fonts | their designers | SIL Open Font License |
 | Permanent Marker, loaded from Google Fonts | Font Diner | Apache License 2.0 |
 | PeerJS 1.5.5 (`peerjs.min.js`), and its free public connection service for live voices | PeerJS contributors | MIT |
+| MQTT.js 5.18.1 (`mqtt.min.js`) | MQTT.js contributors | MIT |
+| Public MQTT test services: broker.emqx.io, broker.hivemq.com, mqtt.eclipseprojects.io | EMQ, HiveMQ, Eclipse Foundation | their terms, testing only |
 
 "QR Code" is a registered trademark of DENSO WAVE. Gildan is a trademark of its owner; this shop is not affiliated with it.

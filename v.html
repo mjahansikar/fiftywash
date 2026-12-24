@@ -28,23 +28,27 @@ footer{text-align:center}:focus-visible{outline:4px solid #fff;outline-offset:3p
 <audio id="a" playsinline></audio>
 <script src="voice.js?v=4"></script>
 <script src="peerjs.min.js?v=4"></script>
+<script src="mqtt.min.js?v=5"></script>
+<script src="relay.js?v=5"></script>
 <script>
-const $=i=>document.getElementById(i),a=$("a"),id=(/^#v-([A-Z0-9]{3,16})$/i.exec(location.hash)||[])[1]?.toUpperCase();let conn=null,peer=null,told=false,done=false,timer=0;
+const $=i=>document.getElementById(i),a=$("a"),id=(/^#v-([A-Z0-9]{3,16})$/i.exec(location.hash)||[])[1]?.toUpperCase();let conn=null,peer=null,told=false,done=false,timer=0,road=null;
 const PLAY="M7 4v16l13-8z",STOP="M6 5h12v14H6z";
 function paint(p){VO.draw("#22122b",p);const c=$("c");c.width=VO.k.width;c.height=VO.k.height;c.getContext("2d").drawImage(VO.k,0,0)}
 async function show(m,bytes,type){done=true;clearTimeout(timer);if(m.words)$("w").textContent=m.words;if(VO.shapes.includes(m.shape))VO.shape=m.shape;a.src=URL.createObjectURL(new Blob([bytes],{type:type||"audio/wav"}));try{await VO.picture(bytes.slice(0))}catch{}paint(-1);$("go").disabled=false;$("re").hidden=true;$("s").textContent=m.message||"Press play. Turn your volume up."}
-function sorry(t){if(done)return;clearTimeout(timer);peer?.destroy();peer=null;$("s").textContent=t;$("re").hidden=false}
+function sorry(t){if(done)return;clearTimeout(timer);peer?.destroy();peer=null;road?.end();road=null;$("s").textContent=t;$("re").hidden=false}
 async function get(){$("re").hidden=true;$("s").textContent="Getting the voice";if(!id)return $("s").textContent="This link has no voice in it.";
  /* a finished voice, kept with the website */
  try{const q=await fetch("voices/list.json",{cache:"no-store"});if(q.ok){const m=(await q.json())[id];if(m){const f=await fetch("voices/"+m.file);if(!f.ok)throw 0;return show(m,await f.arrayBuffer(),f.headers.get("content-type")||"")}}}catch{return sorry("The voice didn't load. Check your internet and try again.")}
- /* or a live one, straight from the screen that made the code */
- if(typeof Peer=="undefined")return sorry("The voice didn't load. Check your internet and try again.");
- timer=setTimeout(()=>sorry("The two devices couldn't reach each other. Put both on the same Wi-Fi, or both on mobile data, and try again."),25000);
- peer=new Peer(self.PEER_TEST);peer.on("open",()=>{conn=peer.connect("fiftywash-"+id,{reliable:true});conn.on("data",m=>{if(m?.a)show(m,m.a instanceof ArrayBuffer?m.a:new Uint8Array(m.a).buffer)})});
- peer.on("error",e=>sorry(e.type=="peer-unavailable"?"This voice plays live from the screen that made the code, and that screen is closed now.":"The voice didn't load. Check your internet and try again."))}
+ /* or a live one from the screen that made the code: straight across if the network allows it, or locked through a relay */
+ let gone=false;timer=setTimeout(()=>sorry(gone?"This voice plays live from the screen that made the code, and that screen is closed now.":"The voice didn't arrive. Check the internet on both devices and try again."),30000);
+ const take=(m,by)=>{if(done||!m?.a)return;tell=by;show(m,m.a instanceof ArrayBuffer?m.a:new Uint8Array(m.a).buffer)};
+ RELAY.ask(id,m=>take(m,()=>road?.heard())).then(x=>{road=x}).catch(()=>{});
+ if(typeof Peer!="undefined"){peer=new Peer(self.PEER_TEST);peer.on("open",()=>{conn=peer.connect("fiftywash-"+id,{reliable:true});conn.on("data",m=>{take(m,()=>conn.send("played"));road?.end()})});
+  peer.on("error",e=>{if(e.type=="peer-unavailable"){gone=true;clearTimeout(timer);timer=setTimeout(()=>sorry("This voice plays live from the screen that made the code, and that screen is closed now."),8000)}})}}
+let tell=()=>{};
 $("go").onclick=()=>{if(a.paused){a.currentTime=0;a.play().catch(()=>{$("s").textContent="Your phone couldn't play this sound."})}else{a.pause();stop()}};
 function stop(){$("i").setAttribute("d",PLAY);$("go").setAttribute("aria-label","Play the voice");paint(-1)}
-a.onplay=()=>{$("i").setAttribute("d",STOP);$("go").setAttribute("aria-label","Stop");if(!told){told=true;try{conn?.send("played")}catch{}}const f=()=>{if(a.paused)return;paint(a.currentTime/(a.duration||1));requestAnimationFrame(f)};f()};a.onended=stop;
+a.onplay=()=>{$("i").setAttribute("d",STOP);$("go").setAttribute("aria-label","Stop");if(!told){told=true;try{tell()}catch{}}const f=()=>{if(a.paused)return;paint(a.currentTime/(a.duration||1));requestAnimationFrame(f)};f()};a.onended=stop;
 $("re").onclick=get;paint(-1);get();
 </script>
 </body>

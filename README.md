@@ -44,7 +44,7 @@ Everything in these files can be read by anyone who opens the website. Never put
 - `pose.js`, `outline.js` find the shoulders and the outline in a photo. They run in the visitor's browser and the photo is never uploaded
 - `qr.js` draws the scan codes
 - `voice.js` records a voice or opens a voice note and draws it as a print. The sound stays in the visitor's browser and is not sent with the order
-- `v.html` the page a voice code opens. `live.js` sends a new voice straight from the shop's page to the phone that scanned, while that page stays open
+- `v.html` the page a voice code opens. `live.js` sends a new voice straight from the shop's page to the phone that scanned, while that page stays open. Where a network blocks that, `relay.js` passes the voice, encrypted, through public MQTT test services. Both are for demos: use your own server for customers
 - `voices/` finished voices that play at any time
 - `voice.html` the first voice demo, on its own page
 - `tools/` how the shirt shape was made: `mesh.py` cuts the pattern, `sim.c` drapes it, `pack.py` writes `tee.js`

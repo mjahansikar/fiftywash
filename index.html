@@ -446,7 +446,9 @@ const sheet=id=>{const k=document.createElement("canvas");k.width=k.height=1024;
 <script src="shirt.js?v=4"></script>
 <script src="voice.js?v=4"></script>
 <script src="peerjs.min.js?v=4"></script>
-<script src="live.js?v=4"></script>
+<script src="mqtt.min.js?v=5"></script>
+<script src="relay.js?v=5"></script>
+<script src="live.js?v=5"></script>
 
 <script>
 {
@@ -733,7 +735,7 @@ const isLive=()=>forceLive||!savedId||savedId=="HELLO"&&(ART.OWN.text.trim()!="H
 LIVE.pack=()=>({words:ART.OWN.text.trim(),message:$("qMsg").value.trim(),shape:VO.shape,a:VO.wav()});
 function bigCode(){const u=codeUrl(),k=qrCanvas(u,16),c=$("bC"),live=isLive(),st=LIVE.state;c.width=c.height=k.width;c.getContext("2d").drawImage(k,0,0);$("bO").href=u;$("bF").hidden=!!window.claude;$("bR").hidden=!(live&&st=="failed");
  $("bS").textContent=!live?"Ready. Point a phone at the code.":st=="ready"?LIVE.heard?`Played on ${LIVE.heard} phone${LIVE.heard>1?"s":""}`:"Ready. Point a phone at the code.":st=="failed"?window.claude?"Live voices work on the GitHub site, not here.":"No connection. Check the internet on this device.":"Getting ready";
- $("bN").textContent=live?"Live test. The voice goes straight from this device to the phone and is stored nowhere, so keep this page open. Anyone who scans can hear it.":savedId=="HELLO"?"This is the sample tune. Record a voice and the code will play that instead.":"This voice is saved with the website, so the code works any time."}
+ $("bN").textContent=live?"Live test. The voice goes from this device to the phone, locked on the way and never saved, so keep this page open. Anyone who scans can hear it.":savedId=="HELLO"?"This is the sample tune. Record a voice and the code will play that instead.":"This voice is saved with the website, so the code works any time."}
 LIVE.on=()=>{if($("big").open)bigCode()};
 const hearIt=()=>{VO.stop();flyOut();voUse();if(!$("qrOn").checked){$("qrOn").checked=true;$("qrBox").hidden=false}if(pl=="back"&&qPos=="Middle of back")qSpot("Lower back");drawCode();turnTo(LY.code.s<0?Math.PI+.12:-.12);if(!$("big").open)$("big").showModal();bigCode()};
 /* flies in until the code on the cloth is big enough for a phone */
