@@ -26,8 +26,8 @@ footer{text-align:center}:focus-visible{outline:4px solid #fff;outline-offset:3p
 <div><p id="s" role="status">Getting the voice</p><button id="re" hidden>Try again</button></div></main>
 <footer><a href="./#voice">Put a voice on your own shirt</a></footer>
 <audio id="a" playsinline></audio>
-<script src="voice.js"></script>
-<script src="peerjs.min.js"></script>
+<script src="voice.js?v=4"></script>
+<script src="peerjs.min.js?v=4"></script>
 <script>
 const $=i=>document.getElementById(i),a=$("a"),id=(/^#v-([A-Z0-9]{3,16})$/i.exec(location.hash)||[])[1]?.toUpperCase();let conn=null,peer=null,told=false,done=false,timer=0;
 const PLAY="M7 4v16l13-8z",STOP="M6 5h12v14H6z";

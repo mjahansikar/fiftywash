@@ -24,6 +24,8 @@ It is a plain website. There is nothing to build or install: open `index.html` t
 
 To edit on GitHub: open the file, press the pencil, change the line, press **Commit changes**.
 
+After changing a `.js` file, raise the number in `?v=4` next to its name in `index.html` and `v.html`. Otherwise visitors may see the old file for a few minutes.
+
 Everything in these files can be read by anyone who opens the website. Never put passwords, payment keys or customer names in them.
 
 ## Before taking real orders
