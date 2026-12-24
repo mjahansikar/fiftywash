@@ -62,7 +62,7 @@ This repo is public, so anyone can find and play these voices. Add only voices w
 
 Drawings come free from [Pollinations](https://pollinations.ai), with no key and no account. It allows about one picture every 45 seconds, up to 768 x 768 pixels, sometimes with a watermark. That is fine for testing but too small for a sharp print. The description a visitor types is sent to Pollinations.
 
-For cleaner drawings you can paste your own paid Claude API key on the page, under **Make your own print**. It is kept in that one browser. **Never put a key in a file in this repo.**
+For cleaner drawings you can paste your own paid Claude API key on the page, under **Design**, in the shirt panel. It is kept in that one browser. **Never put a key in a file in this repo.**
 
 Before real customers come, set `AI_TEST` to `false` in `shop-data.js` and use a small server with a paid image service.
 
